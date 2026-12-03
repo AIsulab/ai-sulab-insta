@@ -1,0 +1,69 @@
+{
+  "id": "2026-12-03-modu-ai",
+  "brand": "AI SULAB",
+  "category": "AI NEWS | 국내",
+  "source": "출처 · 과학기술정보통신부, 정책브리핑 (2026.12.02)",
+  "dm_keyword": null,
+  "slides": [
+    {
+      "type": "cover",
+      "visual": "cover",
+      "title": "12월 15일,\n전 국민 무료 AI가 온다",
+      "subtitle": "SKT·카카오·KT '모두의 AI' 한 번에 정리"
+    },
+    {
+      "type": "body",
+      "visual": "intro",
+      "num": 1,
+      "title": "'모두의 AI'가 뭔가요?",
+      "body": "국산 AI 모델로 만든 대국민 AI 서비스예요.\n과기정통부가 12월 2일 공동 브랜드를 확정했고,\nSKT·카카오·KT가 15일에 각자 서비스를 동시에 내놔요."
+    },
+    {
+      "type": "body",
+      "visual": "phone",
+      "num": 2,
+      "title": "SKT 에이닷올",
+      "body": "가장 큰 특징은 접근성이에요.\n평소 쓰는 전화·문자로도 AI를 이용할 수 있게\n만든 서비스예요."
+    },
+    {
+      "type": "body",
+      "visual": "chat",
+      "num": 3,
+      "title": "카카오 톡톡박사",
+      "body": "늘 쓰던 카카오톡 안에서 캐릭터 '복심이'와 함께\n묻고, 챙기고, 신청까지 한 번에\n처리하는 방식이에요."
+    },
+    {
+      "type": "body",
+      "visual": "tv",
+      "num": 4,
+      "title": "KT 이음큐브",
+      "body": "부동산·쇼핑 같은 생활 관심사를 도와주고,\nTV로도 만날 수 있는 서비스예요."
+    },
+    {
+      "type": "body",
+      "visual": "train",
+      "num": 5,
+      "title": "말로 하는 KTX 예매",
+      "body": "\"내일 오전 서울에서 부산 가는 KTX 두 자리 찾아줘\"\n이렇게 말하면 조회·예약·결제·발권까지.\n코레일이 예매 API를 열었고, 출시에 맞춰 선보이는 게 목표예요."
+    },
+    {
+      "type": "body",
+      "visual": "gauge",
+      "num": 6,
+      "title": "성능은 어느 정도?",
+      "body": "정부는 해외 유료 생성형 AI 대비\n90% 이상 성능을 확보했다고 평가해요.\n다만 복잡한 추론은 아직 격차가 있다는 분석도 함께 나왔어요.",
+      "source": "출처 · 과학기술정보통신부 발표, 뉴스트리 (2026.12.02)"
+    },
+    {
+      "type": "cta",
+      "visual": "cta",
+      "title": "15일, 셋 중\n뭐부터 써볼까요?",
+      "body": "저장해두고 15일에 꺼내 보세요 📌\n매일 쉬운 AI 소식은 @ai.sulab에서"
+    }
+  ],
+  "caption_ko": "12월 15일, 전 국민이 무료로 쓰는 국산 AI가 나와요 🇰🇷\n\nSKT 에이닷올, 카카오 톡톡박사, KT 이음큐브.\n세 회사가 '모두의 AI'라는 이름으로 같은 날 동시에 출시해요. 전화·문자, 카카오톡, TV처럼 이미 쓰는 곳에서 바로 쓸 수 있는 게 핵심이에요.\n\n저장해두고 15일에 꺼내 보세요 📌",
+  "caption_en": "Korea's free national AI service launches Dec 15 🇰🇷\n\nSKT, Kakao and KT each launch their own assistant on the same day under one shared brand, 'Modu-ui AI' (AI for Everyone). All three are built on Korean AI models and work where people already are: phone calls and texts, KakaoTalk, and TV.\n\nSave this for Dec 15 📌",
+  "caption_footer": "Editor ・ SULAB\nSource ・ 각 이미지 하단 표기\nContent curated by @ai.sulab",
+  "hashtags": "#모두의AI #에이닷올 #톡톡박사 #이음큐브 #AI뉴스 #인공지능 #AI트렌드 #수랩",
+  "dm_page": "https://claude.ai/artifact/K6zL6TeL7DYEbTpGSFHpTt"
+}

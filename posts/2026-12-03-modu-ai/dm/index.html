@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두의 AI 한 장 정리</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE: 친절한 생활 가이드, 짧고 정확하게
+   IDEA: 휴대폰 화면에서 바로 쓰는 '한 장짜리 안내 카드'
+   PICTURE: 세 서비스를 나란히 놓은 비교 카드 + 질문 복사 목록
+   COLOUR and TYPE: SULAB 브랜드 — 잉크 블랙, 흰 바탕, 라임 포인트 / Noto Sans KR
+   LAYOUT: 한 열, 모바일 우선, 표는 휴대폰에서 세로 카드로 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#0e0e0e,#f2f2f2);--sub:light-dark(#5b5b5b,#a9a9a9);--line:light-dark(#e6e6e6,#262626);--card:light-dark(#f5f5f2,#171717);--lime:#c6ff3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(5vw,18px)}
+header{background:#0e0e0e;color:#fff;padding:40px 0 34px}
+.brand{font-weight:900;font-size:14px;letter-spacing:.08em}.brand b{color:var(--lime)}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.12;font-weight:900;margin:22px 0 12px;text-wrap:balance;letter-spacing:-.02em}
+.date{display:inline-block;background:var(--lime);color:#0e0e0e;font-weight:900;font-size:15px;padding:4px 12px;border-radius:8px}
+.lead{color:#cfcfcf;margin:14px 0 0;font-size:16px}
+h2{font-size:24px;line-height:1.25;margin:40px 0 14px;font-weight:900;letter-spacing:-.01em}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border-radius:18px;padding:18px 16px;border:1px solid var(--line)}
+.co{font-size:13px;color:var(--sub);font-weight:700}
+.nm{font-size:22px;font-weight:900;margin:4px 0 10px}
+.where{display:inline-block;font-size:13px;font-weight:700;background:var(--ink);color:var(--bg);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.card p{margin:12px 0 0;font-size:15px;color:var(--sub)}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.facts b{font-weight:700}
+.facts span{color:var(--sub)}
+.qs{list-style:none;margin:0;padding:0;counter-reset:q}
+.qs li{counter-increment:q;display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.qs li::before{content:counter(q);flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:13px}
+.qs .t{flex:1;font-weight:500}
+.qs small{display:block;color:var(--sub);font-size:13px;font-weight:400}
+button{flex:none;font:700 14px "Noto Sans KR",sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+button.ok{background:var(--lime);color:#0e0e0e;border-color:var(--lime)}
+.note{background:var(--card);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--sub);margin-top:16px}
+footer{margin:44px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><b>AI</b> SULAB</div>
+  <h1>모두의 AI<br>한 장 정리</h1>
+  <span class="date">2026.12.15 출시</span>
+  <p class="lead">SKT·카카오·KT가 같은 날 내놓는 대국민 AI 서비스 3종을 비교하고, 출시 날 바로 써볼 질문 10개를 모았어요.</p>
+</div></header>
+
+<main class="wrap">
+  <h2>세 서비스 한눈에 비교</h2>
+  <div class="cards" id="cards"></div>
+
+  <h2>공통으로 알아둘 것</h2>
+  <ul class="facts">
+    <li><b>출시일</b><span>2026년 12월 15일, 세 서비스 동시 출시</span></li>
+    <li><b>브랜드</b><span>공동 브랜드 '모두의 AI'와 각 서비스 이름을 함께 표시</span></li>
+    <li><b>기반 기술</b><span>국산 AI 모델로 개발</span></li>
+    <li><b>KTX 예매</b><span>말로 열차 조회·예약·결제·발권. 코레일이 예매 API를 열었고, 출시에 맞춰 선보이는 것이 목표</span></li>
+    <li><b>성능</b><span>정부는 해외 유료 생성형 AI 대비 90% 이상으로 평가. 복잡한 추론은 아직 격차가 있다는 분석도 있음</span></li>
+  </ul>
+
+  <h2>출시 날 바로 써볼 질문 10개</h2>
+  <ul class="qs" id="qs"></ul>
+  <div class="note">질문은 세 서비스 어디서든 시험해 볼 만한 예시예요. 서비스마다 할 수 있는 일과 답변 품질은 다를 수 있으니, 정확한 기능은 15일 공식 출시 안내를 확인하세요.</div>
+</main>
+
+<footer><div class="wrap">
+  출처 · 과학기술정보통신부 발표, 대한민국 정책브리핑 (2026.12.02)<br>
+  <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977036">정책브리핑 원문 보기</a> · https://www.korea.kr<br><br>
+  Content curated by @ai.sulab
+</div></footer>
+
+<script>
+{
+  const services = [
+    {co:'SKT', nm:'에이닷올', where:'전화·문자', desc:'익숙한 전화와 문자로도 AI를 쓸 수 있는 게 특징이에요.'},
+    {co:'카카오', nm:'톡톡박사', where:'카카오톡', desc:'카카오톡 안에서 캐릭터 \'복심이\'와 함께 묻고, 챙기고, 신청까지 한 번에.'},
+    {co:'KT', nm:'이음큐브', where:'TV에서도', desc:'부동산·쇼핑 같은 생활 관심사를 돕고, TV로도 만날 수 있어요.'}
+  ];
+  const qs = [
+    ['내일 오전 서울에서 부산 가는 KTX 두 자리 찾아줘','정부 발표에 나온 대화형 예매 예시'],
+    ['이 문자 스미싱인지 확인해줘: (받은 문자 붙여넣기)','의심 문자 확인'],
+    ['이 공문 내용을 쉬운 말로 풀어서 설명해줘','어려운 안내문 이해'],
+    ['연말정산 준비할 서류 체크리스트 만들어줘','연말 할 일'],
+    ['전세 계약할 때 꼭 확인할 것 5가지 알려줘','생활 관심사'],
+    ['부모님 선물로 5만 원 이하 추천해줘','쇼핑'],
+    ['냉장고에 계란, 두부, 김치가 있는데 저녁 메뉴 추천해줘','오늘 뭐 먹지'],
+    ['이번 주말 날씨에 맞춰 옷차림 알려줘','날씨·일상'],
+    ['다음 주 할 일을 요일별 목록으로 정리해줘','일정 정리'],
+    ['주말에 아이와 갈 만한 실내 장소 추천해줘','가족 나들이']
+  ];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('cards').innerHTML = services.map(s =>
+    `<div class="card"><div class="co">${esc(s.co)}</div><div class="nm">${esc(s.nm)}</div><span class="where">${esc(s.where)}</span><p>${esc(s.desc)}</p></div>`).join('');
+  document.getElementById('qs').innerHTML = qs.map((q, i) =>
+    `<li><div class="t">${esc(q[0])}<small>${esc(q[1])}</small></div><button type="button" data-i="${i}">복사</button></li>`).join('');
+  document.getElementById('qs').addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    try { await navigator.clipboard.writeText(qs[b.dataset.i][0]); b.textContent = '복사됨'; b.classList.add('ok'); }
+    catch { b.textContent = '길게 눌러 복사'; }
+    setTimeout(() => { b.textContent = '복사'; b.classList.remove('ok'); }, 1600);
+  });
+}
+</script>
+</body>
+</html>
