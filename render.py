@@ -9,6 +9,7 @@ ROOT = pathlib.Path(__file__).parent
 FONT_DIR = ROOT / "node_modules/pretendard/dist/web/static/woff2"
 ACCENT = "#C6FF3D"   # SULAB 라임
 INK = "#0E0E0E"
+SPARK = '<svg viewBox="0 0 24 24" style="width:.95em;height:.95em;vertical-align:-.12em;margin-right:.45em"><path d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z" fill="#C6FF3D"/></svg>'
 PAPER = "#F2F0EA"
 
 def esc(t):
@@ -140,7 +141,7 @@ def cover(s, c, i, n):
             for k, (nm, sub) in enumerate(cards)) + f'<div class="cv" style="animation-delay:.8s,2.2s;position:absolute;left:50%;top:470px;transform:translateX(-50%);background:{ACCENT};color:{INK};font-weight:900;font-size:110px;letter-spacing:-.04em;padding:4px 42px;border-radius:32px">12.15</div>'
     return f"""{bg}
     <div style="position:absolute;left:0;right:0;bottom:0;height:720px;background:linear-gradient(transparent,#000000e6 55%)"></div>
-    <div style="position:absolute;left:0;right:0;top:56px;text-align:center" class="brand"><b>AI</b> SULAB</div>
+    <div style="position:absolute;left:0;right:0;top:56px;text-align:center" class="brand">{SPARK}<b>AI</b> SULAB</div>
     <div class="cvt" style="animation-delay:1.1s;position:absolute;left:72px;right:72px;bottom:120px">
       <div class="pill" style="border:2px solid #ffffffaa;color:#fff;font-size:24px;font-weight:600">{esc(c['category'])}</div>
       <div style="font-weight:900;font-size:96px;line-height:1.15;letter-spacing:-.04em;margin-top:30px">{esc(s['title'])}</div></div>
@@ -152,7 +153,7 @@ def body(s, c, i, n):
     <div class="panel"><div class="num">{s['num']}</div>
       <div class="title">{esc(s['title'])}</div>
       <div class="body">{esc(s['body'])}</div></div>
-    <div class="foot"><span>{esc(s.get('source', c['source']))}</span><span class="brand" style="font-size:20px;color:#fff">AI SULAB</span></div>"""
+    <div class="foot"><span>{esc(s.get('source', c['source']))}</span><span class="brand" style="font-size:20px;color:#fff">{SPARK}AI SULAB</span></div>"""
 
 def cta(s, c, i, n):
     COMMENT_BOX = (f"""<div class="cvt" style="animation-delay:.8s;position:absolute;left:72px;right:72px;top:860px;background:#1B1B1B;border:2px solid #ffffff1f;border-radius:30px;padding:34px 40px;display:flex;align-items:center;gap:24px">
@@ -160,14 +161,14 @@ def cta(s, c, i, n):
       <div style="flex:1;font-size:34px;font-weight:600;color:#888">댓글 달기… <span class="kw" style="color:#fff;background:{ACCENT}22;border:2px solid {ACCENT};border-radius:12px;padding:2px 16px;color:{ACCENT};font-weight:800">{esc(c['dm_keyword'])}</span></div>
       <div class="pill" style="background:{ACCENT};color:{INK}">게시</div></div>""") if c.get("dm_keyword") else ""
     return f"""
-    <div style="position:absolute;left:0;right:0;top:56px;text-align:center" class="brand"><b>AI</b> SULAB</div>
+    <div style="position:absolute;left:0;right:0;top:56px;text-align:center" class="brand">{SPARK}<b>AI</b> SULAB</div>
     <div class="cvt" style="animation-delay:.2s;position:absolute;left:72px;right:72px;top:220px">
       <div style="font-weight:900;font-size:104px;line-height:1.15;letter-spacing:-.04em">{esc(s['title'])}</div>
       <div style="font-weight:600;font-size:36px;line-height:1.6;color:#BDBDBD;margin-top:44px">{esc(s['body'])}</div></div>
     {COMMENT_BOX}
     <div class="cvt" style="animation-delay:1.2s;position:absolute;left:72px;top:{1050 if c.get("dm_keyword") else 720}px;display:flex;gap:16px">
       <div class="pill" style="background:#ffffff14;color:#fff">📌 저장</div><div class="pill" style="background:#ffffff14;color:#fff">↗ 공유</div><div class="pill" style="background:#ffffff14;color:#fff">+ 팔로우 @ai.sulab</div></div>
-    <div class="foot"><span>Content curated by @ai.sulab</span><span class="brand" style="font-size:20px;color:#666">AI SULAB</span></div>"""
+    <div class="foot"><span>Content curated by @ai.sulab</span><span class="brand" style="font-size:20px;color:#666">{SPARK}AI SULAB</span></div>"""
 
 TYPES = {"cover": cover, "body": body, "cta": cta}
 
