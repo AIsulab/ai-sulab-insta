@@ -181,7 +181,7 @@ def render_video(pg, hp, mp4, seconds=6, fps=30):
             pg.evaluate(f"document.getAnimations().forEach(a=>{{a.pause();a.currentTime={t}}})")
             pg.screenshot(path=f"{td}/{f:04d}.jpg", type="jpeg", quality=92)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", f"{td}/%04d.jpg",
-                        "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                        "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest", "-c:v", "libx264", "-profile:v", "high", "-level", "4.0", "-pix_fmt", "yuv420p", "-b:v", "3M", "-maxrate", "3.5M", "-bufsize", "7M", "-g", "60", "-x264-params", "open-gop=0:scenecut=0", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
                         "-movflags", "+faststart", str(mp4)], check=True)
 
 def main(post_dir):
