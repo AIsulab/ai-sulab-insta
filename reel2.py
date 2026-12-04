@@ -31,7 +31,7 @@ CSS = R.BASE_CSS.replace("width:1080px;height:1350px", f"width:{W}px;height:{H}p
 @keyframes grow{{from{{width:0}}to{{width:100%}}}}
 .hdr{{position:absolute;left:60px;right:60px;top:210px;display:flex;justify-content:space-between;align-items:center;z-index:9}}
 .cat{{font-weight:700;font-size:26px;color:#cfcfcf;border:2px solid #ffffff40;border-radius:40px;padding:8px 22px}}
-.vbox{{position:absolute;left:44px;top:290px;width:992px;height:680px;border-radius:44px;overflow:hidden;background:{PAPER}}}
+.vbox{{position:absolute;left:44px;top:290px;width:992px;height:680px;border-radius:44px;overflow:hidden;background:{PAPER};color:{INK}}}
 .vbox .visual{{top:0;left:0;transform:scale(.9185);transform-origin:0 0;border-radius:0}}
 .txt{{position:absolute;left:72px;right:150px;top:1020px}}
 .step{{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:30px;color:{INK};background:{ACCENT};border-radius:40px;padding:8px 22px}}
