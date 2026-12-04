@@ -55,6 +55,9 @@ body{{width:1080px;height:1350px;font-family:P,sans-serif;background:{INK};color
 .cv{animation:pop .8s cubic-bezier(.2,.8,.2,1) both,float 3.4s ease-in-out infinite}
 .cvt{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
 .kw{display:inline-block;animation:pulse 1.2s ease-in-out 1.6s infinite}
+@keyframes nudge{0%,100%{translate:0 0}50%{translate:10px 0}}
+.swipe{display:inline-flex;align-items:center;gap:10px;font-weight:800;border-radius:40px}
+.swipe i{font-style:normal;display:inline-block;animation:nudge 1s ease-in-out infinite}
 """
 
 # ---------- 상단 비주얼 (CSS/SVG 일러스트) ----------
@@ -145,10 +148,11 @@ def cover(s, c, i, n):
     <div class="cvt" style="animation-delay:1.1s;position:absolute;left:72px;right:72px;bottom:120px">
       <div class="pill" style="border:2px solid #ffffffaa;color:#fff;font-size:24px;font-weight:600">{esc(c['category'])}</div>
       <div style="font-weight:900;font-size:96px;line-height:1.15;letter-spacing:-.04em;margin-top:30px">{esc(s['title'])}</div></div>
-    <div class="foot" style="bottom:56px"><span>{esc(c['source'])}</span><span></span></div>"""
+    <div class="foot" style="bottom:56px"><span>{esc(c['source'])}</span><span class="swipe" style="background:{ACCENT};color:{INK};font-size:28px;padding:14px 26px">옆으로 넘기기 <i>→</i></span></div>"""
 
 def body(s, c, i, n):
-    return f"""
+    swipe = f'<div class="swipe" style="position:absolute;right:40px;top:40px;z-index:6;background:#0E0E0Ecc;color:#fff;font-size:24px;padding:12px 22px">{i:02d} / {n:02d} · 넘기기 <i style="color:{ACCENT}">→</i></div>' if i < n else ''
+    return f"""{swipe}
     <div class="visual">{('<img src="file://'+str(s['image'])+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">') if s.get('image') else VISUALS[s['visual']]()}{'' if s['visual'] in ('intro','gauge') else '''<div style="position:absolute;right:40px;bottom:24px;font-size:18px;font-weight:600;color:#00000066">예시 이미지</div>'''}</div>
     <div class="panel"><div class="num">{s['num']}</div>
       <div class="title">{esc(s['title'])}</div>
