@@ -194,11 +194,15 @@ def main(post_dir):
     c = json.loads((post_dir / "content.json").read_text())
     out = post_dir / "slides"; out.mkdir(exist_ok=True)
     n = len(c["slides"])
+    css, types = BASE_CSS, TYPES
+    if c.get("theme") == "guide":
+        import guide
+        css, types = guide.CSS, guide.TYPES
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
         for i, s in enumerate(c["slides"], 1):
-            doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{BASE_CSS}</style></head><body>{TYPES[s['type']](s, c, i, n)}</body></html>"
+            doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{css}</style></head><body>{types[s['type']](s, c, i, n)}</body></html>"
             hp = out / f"{i:02d}.html"; hp.write_text(doc)
             pg.goto(f"file://{hp.resolve()}"); pg.wait_for_timeout(300)
             pg.evaluate("document.getAnimations().forEach(a=>{a.pause();a.currentTime=5000})")

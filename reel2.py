@@ -9,14 +9,20 @@
 사용법: python3 reel2.py posts/<게시물 폴더>
 결과: posts/<게시물 폴더>/reel.mp4 (+ reel_cover.jpg)
 """
-import json, sys, pathlib, subprocess, tempfile, wave
+import json, sys, pathlib, subprocess, tempfile, wave, re
 import numpy as np
 from playwright.sync_api import sync_playwright
 import render as R
+import guide as G
 
 W, H, FPS = 1080, 1920, 30
 XF = 0.4  # 전환 길이(초)
 INK, ACCENT, PAPER, SPARK, esc = R.INK, R.ACCENT, R.PAPER, R.SPARK, R.esc
+
+def _guide_css():
+    css = G.CSS.split("*{margin:0;padding:0;box-sizing:border-box}",1)[1]
+    css = re.sub(r"body\{[^}]*\}", "", css, count=1)
+    return css.replace(".txt{", ".gtxt{").replace(".foot{", ".gfoot{").replace(".brand{", ".gbrand{").replace(".pill{", ".gpill{")
 
 CSS = R.BASE_CSS.replace("width:1080px;height:1350px", f"width:{W}px;height:{H}px") + f"""
 .prog{{position:absolute;left:56px;right:56px;top:176px;display:flex;gap:8px;z-index:9}}
@@ -38,7 +44,7 @@ CSS = R.BASE_CSS.replace("width:1080px;height:1350px", f"width:{W}px;height:{H}p
 @keyframes wipe{{from{{clip-path:inset(0 100% 0 0)}}to{{clip-path:inset(0 0 0 0)}}}}
 .wipe{{animation:wipe .55s cubic-bezier(.7,0,.2,1) both}}
 @keyframes beat{{0%,100%{{scale:1}}50%{{scale:1.06}}}}
-"""
+""" + _guide_css()
 
 def prog(i, n, dur):
     segs = "".join(
@@ -72,7 +78,24 @@ def scene_hook(s, c, i, n, dur):
       <div class="u src" style="animation-delay:1.2s">{esc(c["source"])}</div>
     </div>"""
 
+def scene_guide_hook(s, c, i, n, dur):
+    return f"""<div style="position:absolute;inset:0;background:radial-gradient(1000px 900px at 50% 30%,#33461a,#0E0E0E 70%);animation:zoomin {dur}s linear both"></div>
+    {prog(i, n, dur)}{hdr(c)}
+    <div class="cv" style="animation-delay:0s,1s;position:absolute;left:310px;top:330px;width:460px;height:460px;border-radius:120px;background:linear-gradient(145deg,#2a2a2a,#121212);box-shadow:0 40px 90px #000a,0 0 0 2px #ffffff14;display:flex;align-items:center;justify-content:center;font-size:250px">{s.get('icon','✨')}</div>
+    <div class="dark" style="position:absolute;left:66px;right:60px;top:900px">
+      <div class="u" style="animation-delay:.3s;font-weight:900;font-size:100px;line-height:1.16;letter-spacing:-.045em">{G.hl(s['title'])}</div>
+      <div class="u src" style="animation-delay:.9s">{esc(c["source"])}</div></div>"""
+
 def scene_body(s, c, i, n, dur):
+    if c.get("theme") == "guide":
+        lines = [l for l in s["body"].split("\n") if l.strip()]
+        return f"""{prog(i, n, dur)}{hdr(c)}
+    <div class="vbox" style="background:#F4F1E8"><div class="pat"></div><div style="position:absolute;left:36px;right:36px;top:40px;bottom:40px">{G.DEMOS[s["visual"]](s)}</div></div>
+    <div class="txt dark">
+      <div class="u step" style="animation-delay:.15s">{s['num']} / {n-2}</div>
+      <div class="u t1" style="animation-delay:.25s">{G.hl(s['title'])}</div>
+      <div class="u b1" style="animation-delay:.42s">{' '.join(G.hl(l) for l in lines[:-1])} <b style="color:#fff">{G.hl(lines[-1]) if lines else ''}</b></div>
+    </div>"""
     vis = R.VISUALS[s["visual"]]()
     tag = '' if s["visual"] in ("intro", "gauge") else '<div style="position:absolute;right:30px;bottom:22px;font-size:20px;font-weight:600;color:#00000066;z-index:3">예시 이미지</div>'
     return f"""{prog(i, n, dur)}{hdr(c)}
@@ -85,16 +108,22 @@ def scene_body(s, c, i, n, dur):
     </div>"""
 
 def scene_cta(s, c, i, n, dur):
-    chips = [("에이닷올", "SKT", "#E9F7C9"), ("톡톡박사", "카카오", "#FFF1C2"), ("이음큐브", "KT", "#DCEBFF")]
-    cs = "".join(f'<div class="cv" style="animation-delay:{.5+k*.15}s,{1.5+k*.3}s;flex:1;background:#fff;color:{INK};border-radius:30px;padding:30px 26px;transform:rotate({(-3,2,-2)[k]}deg)">'
+    chips = c.get("cta_chips") or []
+    cs = "".join(f'<div class="cv" style="animation-delay:{.5+k*.15}s,{1.5+k*.3}s;flex:1;background:#fff;color:{INK};border-radius:30px;padding:30px 26px;transform:rotate({(-3,2,-2)[k%3]}deg)">'
                  f'<div class="pill" style="background:{col};font-size:22px">{co}</div><div style="font-weight:800;font-size:44px;margin-top:26px">{nm}</div></div>'
-                 for k, (nm, co, col) in enumerate(chips))
+                 for k, (nm, co, col) in enumerate(chips[:3]))
+    lines = [l for l in s["body"].split("\n") if l.strip()]
+    kw = c.get("dm_keyword")
+    dm = (f'''<div class="u" style="animation-delay:1s;margin-top:60px;background:#1B1B1B;border:2px solid #ffffff1f;border-radius:30px;padding:30px 36px;display:flex;align-items:center;gap:22px">
+      <div style="font-size:40px">💬</div><div style="flex:1;font-size:38px;font-weight:700;color:#bbb">댓글에 <span style="color:{ACCENT};border:2px solid {ACCENT};border-radius:12px;padding:0 14px">{esc(kw)}</span></div>
+      <div class="pill" style="background:{ACCENT};color:{INK};font-size:26px">DM 발송</div></div>''') if kw else ""
     return f"""<div style="position:absolute;inset:0;background:radial-gradient(900px 800px at 50% 80%,#24310f,#0E0E0E 70%)"></div>
     {prog(i, n, dur)}{hdr(c)}
-    <div style="position:absolute;left:72px;right:72px;top:330px">
-      <div class="u" style="animation-delay:.1s;font-weight:900;font-size:120px;line-height:1.12;letter-spacing:-.045em">{esc(s['title'])}</div>
-      <div style="display:flex;gap:22px;margin-top:70px">{cs}</div>
-      <div class="u" style="animation-delay:1.1s;font-weight:700;font-size:46px;margin-top:80px">저장해두고 15일에 꺼내 보세요 📌</div>
+    <div class="dark" style="position:absolute;left:72px;right:72px;top:330px">
+      <div class="u" style="animation-delay:.1s;font-weight:900;font-size:120px;line-height:1.12;letter-spacing:-.045em">{G.hl(s['title'])}</div>
+      {f'<div style="display:flex;gap:22px;margin-top:70px">{cs}</div>' if cs else ''}
+      <div class="u" style="animation-delay:1.1s;font-weight:700;font-size:46px;margin-top:70px">{esc(lines[0]) if lines else ''}</div>
+      {dm}
       <div class="u" style="animation-delay:1.4s;margin-top:40px;display:inline-block;background:{ACCENT};color:{INK};font-weight:900;font-size:44px;padding:20px 40px;border-radius:60px"><span style="display:inline-block;animation:beat 1s ease-in-out 2s infinite">+ 팔로우 @ai.sulab</span></div>
       <div class="u" style="animation-delay:1.6s;font-weight:600;font-size:32px;color:#9a9a9a;margin-top:30px">매일 쉬운 AI 소식</div>
     </div>"""
@@ -105,7 +134,8 @@ def scenes(c):
     out = []
     for i, s in enumerate(sl):
         d = durs.get(s["type"]) or round(3.2 + len(s["body"]) / 45, 1)
-        fn = {"cover": scene_hook, "cta": scene_cta}.get(s["type"], scene_body)
+        hook = scene_guide_hook if c.get("theme") == "guide" else scene_hook
+        fn = {"cover": hook, "cta": scene_cta}.get(s["type"], scene_body)
         out.append((d, fn(s, c, i, n, d)))
     return out
 

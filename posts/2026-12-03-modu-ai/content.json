@@ -65,5 +65,24 @@
   "caption_en": "Korea's free national AI service launches Dec 15 🇰🇷\n\nSKT, Kakao and KT each launch their own assistant on the same day under one shared brand, 'Modu-ui AI' (AI for Everyone). All three are built on Korean AI models and work where people already are: phone calls and texts, KakaoTalk, and TV.\n\nSave this for Dec 15 📌",
   "caption_footer": "Editor ・ SULAB\nSource ・ 각 이미지 하단 표기\nContent curated by @ai.sulab",
   "hashtags": "#모두의AI #에이닷올 #톡톡박사 #이음큐브 #AI뉴스 #인공지능 #AI트렌드 #수랩",
-  "dm_page": "https://claude.ai/artifact/K6zL6TeL7DYEbTpGSFHpTt"
+  "dm_page": "https://claude.ai/artifact/K6zL6TeL7DYEbTpGSFHpTt",
+  "cta_chips": [
+    [
+      "에이닷올",
+      "SKT",
+      "#E9F7C9"
+    ],
+    [
+      "톡톡박사",
+      "카카오",
+      "#FFF1C2"
+    ],
+    [
+      "이음큐브",
+      "KT",
+      "#DCEBFF"
+    ]
+  ],
+  "theme": "news",
+  "pillar": "NEWS"
 }
