@@ -114,6 +114,7 @@ DEMOS = {"prompt": d_prompt, "steps": d_steps, "chat": d_chat, "window": d_windo
 def cover(s, c, i, n):
     icon = s.get("icon", "✨")
     tool = esc(c.get("tool", "AI"))
+    label = esc(c.get("category") or f"AI GUIDE | {c.get('tool', 'AI')}")
     deco = "".join(
         f'<svg class="p" style="animation-delay:{.2+k*.15}s,0s;position:absolute;left:{x}px;top:{y}px;width:{w}px;opacity:{o}" viewBox="0 0 24 24"><path d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z" fill="{ACCENT}"/></svg>'
         for k, (x, y, w, o) in enumerate([(150, 220, 70, .9), (860, 170, 46, .7), (880, 560, 90, .8), (120, 600, 40, .6)]))
@@ -123,10 +124,10 @@ def cover(s, c, i, n):
         <div style="font-size:230px;line-height:1;animation:float 3.4s ease-in-out 1s infinite">{icon}</div></div>
       <div style="position:absolute;left:0;right:0;top:56px;text-align:center" class="brand">{SPARK}<b>AI</b> SULAB</div>
       <div class="u" style="animation-delay:.6s;position:absolute;left:72px;right:72px;bottom:150px">
-        <div class="pill" style="border:2px solid #ffffffaa;color:#fff;font-weight:700">AI GUIDE | {tool}</div>
+        <div class="pill" style="border:2px solid #ffffffaa;color:#fff;font-weight:700">{label}</div>
         <div style="font-weight:900;font-size:92px;line-height:1.16;letter-spacing:-.04em;margin-top:28px">{hl(s['title'])}</div></div>
-      <div class="foot" style="color:#9a9a9a;bottom:56px"><span>{esc(c['source'])}</span>
-        <span style="display:inline-flex;gap:10px;background:{ACCENT};color:{INK};font-size:28px;font-weight:800;padding:14px 26px;border-radius:40px">옆으로 넘기기 <i style="font-style:normal;animation:nudge 1s infinite">→</i></span></div></div>"""
+      <div class="foot" style="color:#9a9a9a;bottom:56px"><span style="margin-right:24px">{esc(c['source'])}</span>
+        <span style="display:inline-flex;flex-shrink:0;white-space:nowrap;gap:10px;background:{ACCENT};color:{INK};font-size:28px;font-weight:800;padding:14px 26px;border-radius:40px">옆으로 넘기기 <i style="font-style:normal;animation:nudge 1s infinite">→</i></span></div></div>"""
 
 def body(s, c, i, n):
     lines = [l for l in s["body"].split("\n") if l.strip()]

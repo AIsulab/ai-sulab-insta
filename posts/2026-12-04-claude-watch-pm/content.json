@@ -1,0 +1,110 @@
+{
+  "id": "2026-12-04-claude-watch-pm",
+  "theme": "guide",
+  "pillar": "NEWS",
+  "brand": "AI SULAB",
+  "tool": "클로드",
+  "category": "AI NEWS | 클로드",
+  "source": "출처 · Anthropic 도움말, MacRumors(2026.12.1)",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "⌚",
+      "title": "클로드가\n==애플워치==에 들어왔어요"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "무료 플랜도 ==바로==",
+      "sub": "Free부터 ==Enterprise==까지",
+      "stat": "0",
+      "unit": "원",
+      "label": "무료 플랜에서도 사용 가능",
+      "chips": [
+        "Free",
+        "Pro·Max",
+        "Team·Enterprise"
+      ],
+      "body": "Claude for Apple Watch가 12월 1일 나왔어요.\nFree·Pro·Max·Ultra·Team·Enterprise 모든 플랜에서 써요.\n기업(Enterprise)은 관리자가 켜야 쓸 수 있어요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "steps",
+      "title": "==설치==는 이렇게",
+      "sub": "아이폰 앱만 ==최신==으로",
+      "app": "Claude",
+      "steps": [
+        "아이폰 Claude 앱 업데이트·로그인",
+        "워치에 없으면 'Watch' 앱에서 설치",
+        "아이폰 근처에서 워치의 Claude 실행"
+      ],
+      "body": "워치는 watchOS 26 이상이어야 해요.\n아이폰 Claude 앱을 최신으로 올리고 로그인하면 준비 끝.\n처음 실행은 아이폰 가까이에서 해 주세요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "chat",
+      "title": "손목에서 ==말로== 대화",
+      "sub": "새 대화도, ==최근 대화==도",
+      "app": "Claude · Apple Watch",
+      "chat": [
+        [
+          "me",
+          "오후 회의 전에 챙길 것 정리해 줘"
+        ],
+        [
+          "ai",
+          "자료, 질문 목록, 이동 시간 ==3가지==만 챙기세요"
+        ]
+      ],
+      "body": "워치의 Claude는 음성 대화로 바로 시작해요.\n새 세션을 열거나 최근 대화를 골라 이어서 말하면 돼요.\n목소리·언어·속도·모델도 대화 중에 바꿀 수 있어요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "window",
+      "title": "작업 ==승인==도 손목에서",
+      "sub": "허용·거절을 ==탭 한 번==에",
+      "app": "Claude · Apple Watch",
+      "menu": [
+        "새 세션",
+        "최근 대화",
+        "설정"
+      ],
+      "pick": 0,
+      "panel": [
+        "연결된 도구 사용 요청",
+        "==한 번 허용==",
+        "항상 허용 · 거절"
+      ],
+      "body": "Claude가 연결된 도구를 쓰려 하면 워치에 카드가 떠요.\n한 번 허용, 항상 허용, 거절 중에 고르면 돼요.\n위치·캘린더·미리 알림은 읽기만 하고 바꾸진 못해요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "stat",
+      "title": "아이폰 없이도 ==OK==",
+      "sub": "Wi‑Fi·셀룰러면 ==혼자== 동작",
+      "stat": "14",
+      "unit": "일",
+      "label": "약 14일마다 아이폰 근처에서 다시 로그인",
+      "chips": [
+        "Wi‑Fi",
+        "셀룰러",
+        "watchOS 26+"
+      ],
+      "body": "한 번 로그인하면 Wi‑Fi나 셀룰러로 워치만 따로 써요.\n다만 약 14일마다 아이폰 근처에서 다시 로그인해야 해요.\n산책·운동 중에도 손목으로 물어보면 돼요."
+    },
+    {
+      "type": "cta",
+      "title": "손목 위 AI,\n오늘 켜 볼까요?",
+      "body": "저장해두고 워치에서 바로 켜 보세요 📌\n매일 가장 빠른 AI 소식은 @ai.sulab에서"
+    }
+  ],
+  "caption_ko": "이제 손목에서 클로드랑 말로 대화해요 ⌚\n\nAnthropic이 12월 1일 Claude for Apple Watch를 내놨어요. 무료 플랜 포함 모든 플랜에서 쓸 수 있고, 워치에서 바로 음성 대화를 시작하거나 최근 대화를 이어서 할 수 있어요.\n\n아이폰 Claude 앱을 최신 버전으로 올리고 로그인한 뒤, 아이폰 근처에서 워치의 Claude를 열면 끝이에요. 워치에 앱이 없으면 아이폰 'Watch' 앱에서 설치하면 돼요.\n\n⚠️ 알아 둘 것\n· watchOS 26 이상이 필요해요.\n· 약 14일마다 아이폰 근처에서 다시 로그인해야 해요.\n· 캘린더·미리 알림은 읽기만 되고, 워치에서 만들거나 고칠 수는 없어요.\n· 기업(Enterprise) 플랜은 기본으로 꺼져 있어 관리자가 켜야 해요.\n\n📋 복사용\nsupport.claude.com → 'Use Claude for Apple Watch'",
+  "caption_en": "Claude is now on Apple Watch ⌚\n\nAnthropic launched Claude for Apple Watch on Dec 1. It works on every plan including Free, starts straight into voice mode, lets you approve tool actions from your wrist, and runs without your iPhone nearby over Wi‑Fi or cellular. Requires watchOS 26+.",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Anthropic Help Center, MacRumors\nContent curated by @ai.sulab",
+  "hashtags": "#클로드 #Claude #애플워치 #AppleWatch #AI뉴스 #AI툴 #인공지능 #수랩"
+}
