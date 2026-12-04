@@ -16,7 +16,7 @@ AI SULAB은 새로 나온 AI 서비스와 툴, 바로 써먹는 활용법을 누
 매일 새 쇼츠가 올라와요. 구독하고 알림을 켜 두세요.
 
 📷 인스타그램 @ai.sulab — 카드뉴스로 더 자세히
-💼 AI 자동화·홈페이지 제작 문의: https://litt.ly/sulab
+📩 제휴·문의: https://litt.ly/sulab
 
 ## 링크
 - 인스타그램: https://www.instagram.com/ai.sulab/
