@@ -62,6 +62,14 @@
 
 ## 4. 만들기
 
+처음 여는 작업 환경이면 준비부터:
+```
+git clone https://github.com/AIsulab/ai-sulab-insta && cd ai-sulab-insta
+npm install                                   # Pretendard 글꼴
+pip install --break-system-packages playwright numpy pillow && python3 -m playwright install --with-deps chromium
+which ffmpeg || (apt-get update && apt-get install -y ffmpeg fonts-noto-color-emoji fonts-noto-cjk)
+```
+
 ```
 python3 build.py posts/<폴더>        # caption.txt, slides/NN.png·mp4, reel.mp4, reel_cover.jpg
 ```
