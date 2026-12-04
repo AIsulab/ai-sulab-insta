@@ -189,12 +189,15 @@ def music(total, cuts):
             add(env(tone(m2f(ch[(b*2) % 3] + 12), beat * .45, .035), .005, .2), bt)
             add(env(tone(m2f(ch[(b*2+1) % 3] + 12), beat * .45, .03), .005, .2), bt + beat / 2)
         t += bar; k += 1
-    for ct in cuts:  # 전환 휙 소리
-        d = .45; n_ = int(SR * d); x = rng.standard_normal(n_)
-        f = np.linspace(.02, .4, n_); y = np.zeros(n_); acc = 0
+    for ct in cuts:  # 전환 효과음: 짧고 가벼운 '슉' + 맑은 '톡'
+        d = .22; n_ = int(SR * d); x = rng.standard_normal(n_)
+        f = np.linspace(.15, .6, n_); y = np.zeros(n_); acc = 0
         for i_ in range(n_): acc += f[i_] * (x[i_] - acc); y[i_] = acc
-        y *= np.sin(np.linspace(0, np.pi, n_)) ** 2 * .35
-        add(y, max(0, ct - d * .6))
+        y = np.diff(y, prepend=0) * np.sin(np.linspace(0, np.pi, n_)) ** 3 * .5  # 고음 쪽만 남겨 가볍게
+        add(y, max(0, ct - d * .5))
+        pt = np.arange(int(SR * .12)) / SR
+        ph = 2*np.pi*np.cumsum(700 + 900*(1 - np.exp(-pt*40))) / SR  # 700→1600Hz로 올라가는 톡
+        add((np.sin(ph) + .25*np.sin(2*ph)) * np.exp(-pt*38) * .32, ct)
     out = out[:int(SR * total)]
     fade = int(SR * 1.2); out[-fade:] *= np.linspace(1, 0, fade)
     out[:int(SR*.05)] *= np.linspace(0, 1, int(SR*.05))
