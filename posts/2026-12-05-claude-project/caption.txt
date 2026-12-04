@@ -1,18 +1,18 @@
-가게 소개를 매번 다시 설명하던 일, 이제 한 번이면 돼요 🗂️
+AI에게 내 소개를 매번 다시 하던 일, 이제 한 번이면 돼요 🗂️
 
-클로드 '프로젝트'에 가게 이름·말투·메뉴를 지침으로 적고 메뉴판 파일을 올려 두면, 그 안에서 여는 대화는 전부 우리 가게 직원처럼 답해요.
+클로드 '프로젝트'에 내 역할·말투·글 규칙을 지침으로 적고 참고 자료를 올려 두면, 그 안에서 여는 대화는 전부 나만의 전용 비서처럼 답해요.
 
 무료 계정도 5개까지 만들 수 있어서 결제 없이 오늘 바로 시작할 수 있어요.
 
-💬 댓글에 '프로젝트' 남겨 주시면 가게용 프로젝트 지침 템플릿 3종을 DM으로 보내드려요.
+💬 댓글에 '프로젝트' 남겨 주시면 상황별 프로젝트 지침 템플릿 3종을 DM으로 보내드려요.
 
 ⚠️ 알아 둘 것
 · 자료가 많을 때 더 넓게 찾아 주는 기능(RAG)은 유료 플랜에서 돼요.
 · 프로젝트를 동료와 같이 쓰는 기능은 Team·Enterprise 플랜 전용이에요.
-· 메뉴 가격이 바뀌면 지침과 자료도 같이 고쳐 주세요.
+· 회사 기밀이나 개인정보가 담긴 파일은 올리기 전에 한 번 더 확인하세요.
 
 📋 복사용
-너는 [가게 이름]의 직원이야. 손님에게는 존댓말로 짧고 따뜻하게 답해. 대표 메뉴는 [메뉴], 영업은 [시간], [휴무일] 휴무야.
+너는 내 [업무] 비서야. 나는 [직업]이고, 글은 [말투]로 짧게 써. 결론을 먼저 쓰고, 과장된 표현은 빼 줘.
 
 Editor ・ SULAB
 Source ・ Anthropic Help Center
@@ -20,12 +20,12 @@ Content curated by @ai.sulab
 
 -
 
-Stop re-explaining your shop to AI every time 🗂️
+Stop re-introducing yourself to AI every time 🗂️
 
-Put your shop name, tone and menu into a Claude Project's instructions and upload your menu file. Every chat inside that project answers like your own staff. Free accounts can create up to five projects.
+Put your role, tone and writing rules into a Claude Project's instructions and upload your reference files. Every chat inside that project answers like your own assistant. Free accounts can create up to five projects.
 
 Editor ・ SULAB
 Source ・ Credited at the bottom of each image
 Content curated by @ai.sulab
 
-#클로드 #Claude #AI활용 #소상공인 #AI꿀팁 #업무자동화 #수랩
+#클로드 #Claude #AI활용 #AI꿀팁 #프롬프트 #생산성 #AI툴 #수랩
