@@ -1,0 +1,61 @@
+{
+  "voice": "Microsoft ko-KR-SunHiNeural synthetic voice",
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "요즘 어떤 에이아이 스킬을 쓸까요? 오늘은 세 가지를 골랐습니다.",
+      "input_seconds": 5.256,
+      "tempo": 1,
+      "clip_seconds": 6.4
+    },
+    {
+      "scene": 2,
+      "text": "스킬스 닷 에스에이치의 최근 이십사 시간 설치 지표에서 확인했습니다.",
+      "input_seconds": 5.136,
+      "tempo": 1,
+      "clip_seconds": 6.4
+    },
+    {
+      "scene": 3,
+      "text": "파인드 스킬스. 영상 같은 작업으로 검색하면 관련 스킬을 찾아볼 수 있습니다.",
+      "input_seconds": 6.408,
+      "tempo": 1.0504918032786887,
+      "clip_seconds": 6.4
+    },
+    {
+      "scene": 4,
+      "text": "에이전트 브라우저. 페이지를 읽고, 요소를 클릭하고, 결과를 다시 확인합니다.",
+      "input_seconds": 6.696,
+      "tempo": 1.097704918032787,
+      "clip_seconds": 6.4
+    },
+    {
+      "scene": 5,
+      "text": "하이퍼프레임즈. 에이치티엠엘로 영상 프로젝트를 만들고, 엠피포로 렌더링합니다.",
+      "input_seconds": 6.84,
+      "tempo": 1.1213114754098361,
+      "clip_seconds": 6.4
+    },
+    {
+      "scene": 6,
+      "text": "검색, 웹 작업, 영상 제작. 맡길 작업에 맞는 도구부터 고르세요.",
+      "input_seconds": 6.288,
+      "tempo": 1.0308196721311476,
+      "clip_seconds": 6.4
+    },
+    {
+      "scene": 7,
+      "text": "영상 스킬 지침을 추가하는 공식 명령입니다. 실행 환경은 별도로 확인하세요.",
+      "input_seconds": 6.312,
+      "tempo": 1.0347540983606558,
+      "clip_seconds": 6.4
+    },
+    {
+      "scene": 8,
+      "text": "전체 탑 쓰리 순위가 아닌 편집 선정입니다. 원문 링크는 캡션에서 확인하세요.",
+      "input_seconds": 6.288,
+      "tempo": 1.0308196721311476,
+      "clip_seconds": 6.4
+    }
+  ]
+}

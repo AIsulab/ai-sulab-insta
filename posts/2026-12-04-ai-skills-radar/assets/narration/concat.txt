@@ -1,0 +1,8 @@
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/assets/narration/01.wav'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/assets/narration/02.wav'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/assets/narration/03.wav'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/assets/narration/04.wav'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/assets/narration/05.wav'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/assets/narration/06.wav'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/assets/narration/07.wav'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/assets/narration/08.wav'

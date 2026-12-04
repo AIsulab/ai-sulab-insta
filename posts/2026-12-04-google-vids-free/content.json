@@ -1,0 +1,45 @@
+{
+  "topic": "Google Vids 무료 생성 범위와 실제 사용법",
+  "publication_status": "draft_requires_user_review",
+  "redistribution_allowed": false,
+  "caption_ko": "구글 계정이 있다면 AI 영상, 여기서 만들어보세요.\n\nGoogle 공식 안내: Google Vids에서 월 3개, 클립당 최대 15초까지 무료 생성할 수 있어요.\n\n만드는 순서\n① 브라우저에서 vids.new 접속 → Google 로그인\n② 「세로 동영상 만들기」 → 「AI 동영상 만들기」\n③ 장면 + 움직임 + 카메라 동작 입력\n④ 생성 설정의 길이·화질 확인 → 생성\n\n이번 영상은 직접 생성한 실제 결과입니다. 설정은 720p·10초였고, 결과도 약 10초였습니다. 공식 안내의 ‘최대 15초’와 구분해주세요. 무료 잔여량은 계정에서 따로 확인하세요.\n\n입력 예시: 눈 내리는 종이 도시에서 빨간 종이 기차가 달린다. 카메라가 천천히 전진하다 위로 올라가 도시 전체를 보여준다. 따뜻한 창문 불빛, 부드러운 움직임, 자막·로고 없음.\n\n이 글은 Gemini 앱/API의 무료 한도 안내가 아닙니다. 11월 5일 발표된 기능을 12월 3일 Google 공식 월간 정리에서 확인하고, 12월 4일 직접 사용했습니다. 제공 조건은 변경될 수 있습니다.\n\n저장해두고 나만의 장면으로 바꿔보세요.\n제작 · AI SULAB",
+  "caption_en": "Make AI videos in Google Vids: Google says a Google account can generate up to three videos per month at no cost, up to 15 seconds each.\n\nOpen vids.new → sign in → create a portrait video → generate an AI video. Describe the scene, action and camera movement, then check generation settings.\n\nThis is our actual generated sample: 720p, about 10 seconds. The official maximum is 15 seconds; our sample is not 15 seconds. Check your account's remaining allowance. This is not the Gemini app/API quota.\n\nAnnounced Nov 5, featured in Google's Dec 3 roundup, tested Dec 4, 2026. Availability and terms may change.",
+  "slides": [
+    {
+      "title": "이런 AI 영상, 구글에서 무료로"
+    },
+    {
+      "title": "무료 범위는 월 3개 · 최대 15초"
+    },
+    {
+      "title": "만드는 곳은 vids.new"
+    },
+    {
+      "title": "이 순서로 클릭하면 됩니다"
+    },
+    {
+      "title": "무엇을 쓸까? 장면 + 동작 + 카메라"
+    },
+    {
+      "title": "설정 확인 후 생성 → 결과 확인"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://blog.google/products-and-platforms/products/workspace/omni-1-2-flash-google-vids/",
+      "checked_at": "2026-12-04T18:50:00+09:00"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+      "checked_at": "2026-12-04T18:50:00+09:00"
+    }
+  ],
+  "sample": {
+    "generated_with": "Google Vids",
+    "width": 720,
+    "height": 1280,
+    "duration_seconds": 10.026667,
+    "setting": "Omni 720p portrait 10s"
+  },
+  "editorial_note": "Nov 5 announcement, Dec 3 roundup; not a launch today. Account remaining quota not verified."
+}

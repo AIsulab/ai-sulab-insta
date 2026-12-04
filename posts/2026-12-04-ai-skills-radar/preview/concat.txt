@@ -1,0 +1,8 @@
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/preview/portrait-01.mp4'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/preview/portrait-02.mp4'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/preview/portrait-03.mp4'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/preview/portrait-04.mp4'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/preview/portrait-05.mp4'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/preview/portrait-06.mp4'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/preview/portrait-07.mp4'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-ai-skills-radar/preview/portrait-08.mp4'

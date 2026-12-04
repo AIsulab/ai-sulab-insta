@@ -1,0 +1,12 @@
+{
+  "structure_preflight": "passed",
+  "decode_full_36s": "passed",
+  "video": "H264 1080x1920 36s; AAC Korean narration",
+  "visually_checked": [
+    "six static cards",
+    "six decoded reel scenes",
+    "actual generated source frame"
+  ],
+  "source_evidence": "assets/official-announcement.txt",
+  "published": false
+}

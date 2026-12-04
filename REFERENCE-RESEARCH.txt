@@ -1,0 +1,253 @@
+  Session         ma5hYvtjHRVifCOl
+  Title           Instagram AI 계정 리서치 및 포지셔닝 분석
+  Status          idle
+  Type            persistent
+  Updated         2026-12-04T08:07:19.000Z
+
+요청하신 대로 게시물은 더 열지 않고 지금까지 확인한 내용으로 정리했습니다. 7개 계정 모두 로그인된 Instagram에서 볼 수 있었고, 계정마다 프로필과 최근 게시물 2~4개를 확인했습니다. 게시, 좋아요, 팔로우, DM, 수정은 하나도 하지 않았습니다.
+
+- **확인 시점:** 2026-12-04 16:50~17:05(KST). 게시 시각은 KST입니다.
+- **수치 표기:** 아이콘 옆에 보인 숫자를 "좋아요 · 댓글 · 리포스트 · 공유" 순서로 적었습니다.
+  - "숨김": 계정 주인이 좋아요 수를 숨겼습니다.
+  - "-": 그 시점에 숫자가 보이지 않았습니다.
+
+---
+
+## A. 관찰 내용
+
+### 1. prompt_what [접근 가능]
+https://www.instagram.com/prompt_what/
+
+- **프로필:**
+  - 게시물 555, 팔로워 27만, 팔로잉 12. 인증 배지가 있습니다.
+  - 바이오: "Kling, Higgsfield, invideo, Openart CPP / 바로 써먹는 AI 트렌드 & 제작 노하우 / 브랜드를 위한 AI 캠페인 비주얼"
+  - 하이라이트: AI 뉴스, 가이드, 영상, 위클리, 트렌드, 이미지
+- **포지셔닝:** AI 소식과 툴 사용법을 다루고, 브랜드 캠페인 제작도 하는 크리에이터 겸 스튜디오입니다.
+- **형식:**
+  - 캐러셀이 중심이고 릴스도 섞습니다.
+  - 표지는 마스코트나 인물 사진에 `AI NEWS`/`AI GUIDE` 라벨과 두 줄 헤드라인을 올리는 구성입니다.
+  - 캡션은 한국어와 영어를 같이 쓰고 "Edit / Source"로 끝납니다.
+  - 상단에 고정 게시물 3개가 있습니다.
+- **최근 게시물:**
+  - https://www.instagram.com/prompt_what/p/DghHMGZEc13/
+    - 12/4 15:57, 199 · 147 · 26
+    - 표지: "클로드 채팅창에서 제미나이 쓸 수 있음"
+    - CTA: 아무 댓글이나 남기면 DM 발송
+  - https://www.instagram.com/prompt_what/p/Dgg1g7YkeRD/
+    - 12/4 13:22, **협찬 광고**(VIVID), 30 · 3 · 7
+    - 표지: "귀여운 패트와 매트 내 AI 영상에 캐스팅하기"
+  - https://www.instagram.com/prompt_what/p/DgfEvHGEcI0/
+    - 12/3 20:57, 271 · 366 · 22
+    - 표지: "지금 쓰는 GPT 구독 그대로 AI 비서 하나 드릴게요"
+    - CTA: 댓글 '닷'을 남기면 프롬프트 9개 발송
+  - (참고) https://www.instagram.com/prompt_what/reel/DghA3lwT202/
+    - 12/4 15:02, 12 · 6 · 2 · 6
+    - Pollo AI MCP를 소개하는 릴스입니다.
+- **자료 유도 경로:** link.promptwhatstudio.com
+  - 메뉴: 댓글 자료실, 무료 스킬·도구, 전용 혜택, 자체 제작 맥 앱
+  - 페이지에 "12월 4일 기준 팔로워 27.0만, 최근 30일 조회수 1,467만, 협업 브랜드 40곳+"가 적혀 있습니다.
+  - 공식 파트너로 클링, 힉스필드, 인비디오, 오픈아트, 드리미나를 표기합니다.
+
+### 2. thesanskaarsingh [접근 가능]
+https://www.instagram.com/thesanskaarsingh/
+
+- **프로필:**
+  - 게시물 883, 팔로워 141.8만, 팔로잉 1030
+  - 바이오: "World's Largest AI Creator, Ex ISRO & TedX / Coding, AI & Smart tools / Made 31M+ views for AI Brands!…" (뒷부분은 펼치지 못했습니다)
+  - 링크: linktr.ee 외 1개
+  - 고정 게시물 4개는 TEDx 강연, 잡지 기사 같은 경력 증빙입니다.
+- **포지셔닝:** 영어권 개인 브랜드형 AI 크리에이터입니다. 요즘은 Claude 관련 게시물이 많습니다.
+- **최근 게시물:**
+  - https://www.instagram.com/thesanskaarsingh/p/Dgg9hh6EwAJ/
+    - 12/4 14:32, 좋아요 숨김 · 67 · 15
+    - 표지: 트윗 캡처 형식의 "5 Apps you should use instead of doomscrolling in 2027"
+    - CTA: 댓글 "Apps"
+  - https://www.instagram.com/thesanskaarsingh/reel/DgfbLaWTAIU/
+    - 12/4 00:15, the.natasha.ai와 공동 게시, 숨김 · 79 · 1
+    - 내용: Seedance로 만든 영상
+    - CTA: 댓글 "Prompt"
+  - https://www.instagram.com/thesanskaarsingh/p/DgfLBcQk-hI/
+    - 12/3 21:52, 숨김 · 263 · 14
+    - 표지: "Hire Claude As Your CMO. 7 workflows…"
+    - CTA: 댓글 "Growth"
+- **자료 유도 경로:** Linktree에 게시물 제목과 같은 이름의 가이드 링크가 수십 개 있습니다. 예: Hire Claude As Your CMO, 50 Claude Commands.
+
+### 3. readasesang.ai [접근 가능]
+https://www.instagram.com/readasesang.ai/
+
+- **프로필:**
+  - 게시물 19, 팔로워 5,681, 팔로잉 14
+  - 바이오: "AI 강의 | 어렵지 않게 알려드려요 / ChatGPT · Claude · Gemini / 유튜브 리드어세상"
+- **형식:**
+  - 얼굴이 나오는 릴스와 문서형 캐러셀을 섞어 올립니다.
+  - "Claude 모션 N탄" 같은 시리즈물이 있습니다.
+- **최근 게시물:**
+  - https://www.instagram.com/readasesang.ai/p/DggSRqto4jR/
+    - 12/4 08:14, 7 · 58 · -
+    - 표지: "클로드로 글 쓰면 왜 다 똑같은 티가 날까요? 5 SKILLS"
+    - CTA: 댓글 '리드'를 남기면 SKILL.md 5개 발송. "팔로우해야 DM 발송"이라고 적혀 있습니다.
+  - https://www.instagram.com/readasesang.ai/reel/DgcHKjNJQHe/
+    - 12/2 17:22, 7 · 20 · 1 · 9
+    - 표지: "클로드 코드 토큰 아끼는 공식 명령어"
+  - https://www.instagram.com/readasesang.ai/p/Dgbs5DRI2S3/
+    - 12/2 13:31, 1 · 6
+    - 표지: "「사진 편집해 줘」는 이제 그만하세요"
+    - 내용: 프롬프트 10개
+- **자료 유도 경로:** 유튜브 @readasesang과 이메일입니다.
+
+### 4. reborn.ax [접근 가능]
+https://www.instagram.com/reborn.ax/
+
+- **프로필:**
+  - 게시물 492, 팔로워 1.4만, 팔로잉 41
+  - 바이오: "AI자동화 | 파인튜닝 제작소 / 순정 AI는 기성복입니다…"
+  - 프로필에 "AI로 생성한 프로필" 표시가 붙어 있습니다.
+- **형식:** 최근 게시물은 전부 릴스입니다. 표지는 큰 숫자나 3D 장면에 짧은 문구를 얹습니다.
+- **최근 게시물:**
+  - https://www.instagram.com/reborn.ax/reel/DggXySWMpb-/
+    - 12/4 09:03, 21 · 14 · 2 · 12
+    - 표지: "THE WORLD'S FIRST 145B / 이번 주 AI 소식 6가지 1분 정리"
+    - CTA: 댓글 「AIWEEK」. 캡션에 "각 회사와 제휴 관계가 아닙니다"라는 고지가 있습니다.
+  - https://www.instagram.com/reborn.ax/reel/Dge3Ycsut8X/
+    - 12/3 19:01, 6 · 14 · 1
+    - 표지: "이 마을, 전부 내 AI 비서"
+    - 내용: 자사 서비스 '자비스웹' 홍보. 가격(그림 1장 6원, 영상 5초 150원)을 함께 적었습니다.
+  - https://www.instagram.com/reborn.ax/reel/Dgdy3-PB4si/
+    - 12/3 09:02, 11 · 38 · 2 · 21
+    - 표지: "앤트로픽 무료 강좌 딱 3개만 들어라"
+    - CTA: 댓글 「강좌」
+- **자료 유도 경로:** rebornlabs.kr/reborn을 열면 /hub로 이동하고, 유료 상품 단계가 보입니다.
+  - 무료 → 스킬팩 3,900원~ → 쇼핑쇼츠 55만 원 → AI 건물주 컴퓨터 330만 원~
+- **게시 시각:** 09:02, 09:03, 19:01처럼 정각 직후에 몰려 있습니다. 이 시각만으로 자동 게시를 쓰는지는 알 수 없습니다.
+
+### 5. clauder.kr [접근 가능]
+https://www.instagram.com/clauder.kr/
+
+- **프로필:**
+  - 게시물 17, 팔로워 2.6만, 팔로우 1
+  - 바이오: "클로드, 처음이어도 괜찮아요 / 복붙하면 끝나는 프롬프트·AI꿀팁 / 강의팔이 보다 빡친 현업자가 공짜로 다 풀어요"
+- **형식:**
+  - Claude만 다룹니다.
+  - 주황색 픽셀 마스코트와 `CLAUDE TIP`/`Claude Guide`/`Claude News` 라벨, 강조색을 넣은 두 줄 헤드라인을 씁니다.
+- **최근 게시물:**
+  - https://www.instagram.com/clauder.kr/reel/DgcDxWNh7lX/
+    - 12/2 16:51, 숨김 · 16 · 2
+    - 내용: 드리미나 파트너 게시물(#DreaminaPartner)
+    - 표지: "사진 1장으로 고퀄 광고 뚝딱 만드는 법"
+    - CTA: 댓글 '드리미나'
+  - https://www.instagram.com/clauder.kr/p/DgZtenfk7SM/
+    - 12/1 18:57, 91 · 140 · 12
+    - 표지: "미정부가 막았던 괴물 AI 미토스 켜는 법"
+    - CTA: 댓글 '미토스'
+  - https://www.instagram.com/clauder.kr/p/DgYxLz3kwCs/ (고정 게시물)
+    - 12/1 10:10, 1천 · 798 · 124
+    - 표지: "몰라서 놓치는 클로드 신기능 5가지"
+    - CTA: 댓글 '신기능'
+- **자료 유도 경로:**
+  - 바이오 링크는 드리미나 블프 링크와 clauder.kr 두 개입니다.
+  - clauder.kr에는 댓글 키워드별 가이드 모음과 미디어킷이 있습니다.
+  - 미디어킷에는 게시물별 조회수와 참여율이 공개돼 있고, 운영 시작 시점은 "2026년 10월"로 적혀 있습니다.
+
+### 6. ai.trend.kr [접근 가능]
+https://www.instagram.com/ai.trend.kr/
+
+- **프로필:**
+  - 게시물 1,002, 팔로워 29.1만, 팔로잉 0
+  - 이름: "AI TREND KOREAㅣ에트매거진"
+  - 바이오: "놓치면 안 될 AI 트렌드, 에트 매거진"
+  - 하이라이트: AI 뉴스, AI 트렌드, AI 주간 베스트, AI 활용법, DM 발송 공지
+- **형식:**
+  - 잡지 형식입니다. 표지 위쪽에 "AI TREND", 라벨은 `AI TOOLS | VIDEO`처럼 붙입니다.
+  - 캡션 끝에 "Editor ・ kiki/saebyuk / Source ・ / Content curated by"를 넣고 한국어와 영어를 같이 씁니다.
+- **최근 게시물:**
+  - https://www.instagram.com/ai.trend.kr/p/DghN0MVEate/
+    - 12/4 16:54, #광고(VIVID), 숨김 · 2 · 2
+    - 확인 시점에 올라온 지 8분 된 게시물이었습니다.
+  - https://www.instagram.com/ai.trend.kr/p/DggwNKpEXSd/
+    - 12/4 12:36, #광고(Higgsfield), 숨김 · 49 · 12
+    - 표지: "급이 다른 시댄스 2.5 사용방법, 제대로 알려드림"
+    - CTA: 댓글 '영상'
+  - https://www.instagram.com/ai.trend.kr/p/DggjBbDkjzy/
+    - 12/4 10:41, 312 · 708 · 37
+    - 표지: "챗GPT로 만드는 리코 감성 필터 프롬프트"
+    - CTA: 아무 댓글이나 남기면 DM 발송
+- **자료 유도 경로:** litt.ly/ai.trend.kr 메뉴는 협업 제안, AI TREND 자료실, 마누스 크레딧 받기입니다.
+
+### 7. ai.sulab [접근 가능, 본인 계정]
+https://www.instagram.com/ai.sulab/
+
+- **프로필:**
+  - 게시물 2, 팔로워 2,547, **팔로잉 4,125**
+  - 바이오: "놓치면 손해인 AI 소식, 매일 쉽게 정리해요 / AI 뉴스 · 툴 활용법 · 실무 팁 / 소상공인·1인사업자 눈높이로… / AI 자동화·홈페이지 제작 문의"
+  - 하이라이트: AI 뉴스, AI 트렌드, 주간 베스트, 활용 팁, 공지
+- **게시물:**
+  - https://www.instagram.com/ai.sulab/p/Dged3qwGshi/
+    - 12/3 15:17, 캐러셀, 좋아요 1 · 댓글 0
+  - https://www.instagram.com/ai.sulab/reel/DghAxunqvxw/
+    - 12/4 15:01, 릴스, 수치 표시 없음
+  - 두 게시물은 주제가 같습니다.
+    - 표지: 검정 바탕에 연두색 강조, "12월 15일, 전 국민 무료 AI가 온다"
+    - CTA: "저장해두고 15일에 꺼내 보세요". 댓글 키워드는 없습니다.
+- **자료 유도 경로:** litt.ly/sulab 메뉴는 협업 제안, 자료실, 마누스 2,500 크레딧 초대 링크입니다. 페이지 제목은 "써보고 고른 AI 활용법"이라 바이오 문구와 다릅니다.
+
+![ai.sulab 프로필](C:\Users\DESKSUB\.aside\u\0\sessions\2026-12-04_ma5hYvtjHRVifCOl\tmp\repl-display-LTbQNlyQfTbtdHJC.jpeg)
+
+### 계정을 가로질러 보인 점
+- **ai.sulab이 ai.trend.kr과 거의 같은 틀입니다.** 하이라이트 이름, "Editor/Source/Content curated by" 캡션 형식, 한국어·영어 병기, litt.ly 메뉴 구성이 사실상 같고, 바이오 문구("놓치면 안 될 AI 트렌드")도 비슷합니다.
+- **같은 주제가 겹칩니다.** 해커톤 우승자의 ECC 세팅을 prompt_what, clauder, ai.trend.kr이 모두 다뤘고, VIVID 광고는 prompt_what과 ai.trend.kr에 같은 날 올라왔습니다.
+- **댓글 키워드로 DM을 받는 방식이 표준입니다.** 6개 경쟁 계정이 모두 씁니다. readasesang.ai는 팔로우해야 DM을 보낸다고 적었습니다.
+- **주제가 Claude와 툴 사용법에 쏠려 있습니다.** 확인한 범위에서 국내 정책이나 서비스 소식을 다룬 건 ai.sulab의 '모두의 AI' 게시물뿐이었습니다. 다만 표본이 계정당 2~4개라 단정하기는 어렵습니다.
+
+---
+
+## B. 제안 (관찰이 아닌 제 판단입니다)
+
+### 편집 방향: "검증하는 AI 데스크, 한국 기준"
+- **경쟁 계정과 다르게 갈 지점:** 경쟁 계정은 "무료로 풀렸다, 무제한, 괴물 AI"처럼 과장된 표지와 툴 사용법이 중심입니다. ai.sulab은 이렇게 차별화하는 걸 제안합니다.
+  - 모든 소식에 **상태 배지**를 붙입니다: 출시됨, 발표만, 베타, 루머.
+  - 소식마다 **한국에서 쓸 수 있는지, 가격, 날짜**를 함께 적습니다.
+- **고정 코너 다섯 가지:**
+  1. 오늘 바뀐 것 3가지 (데일리)
+  2. 국내 AI 레이더: 정부, 통신 3사, 네이버·카카오 소식과 한국어 지원 여부
+  3. 써보고 판정: 화제가 된 주장을 직접 써 보고 판정
+  4. 날짜형 캘린더: "12/15 출시"처럼 저장하게 만드는 콘텐츠
+  5. 주간 정리
+- **바이오:** 소상공인 문구와 "홈페이지 제작 문의"는 빼고, 문의는 litt.ly 안으로 옮깁니다.
+- **ai.trend.kr과 겹치는 요소 정리:** 하이라이트 이름, 캡션 서명, litt.ly 구성을 바꿉니다.
+- **표지 공식:** 날짜나 숫자 + 나에게 생기는 변화 + 상태 배지
+- **CTA:**
+  - 기본은 저장과 공유로 둡니다.
+  - 댓글 키워드는 "출처 묶음이나 요약 PDF"를 줄 때만 쓰고, 팔로우를 조건으로 걸지 않습니다.
+  - 광고는 항상 표기합니다.
+- **자료 유도 경로:** litt.ly에서 게시물별 출처 아카이브 페이지로, 다시 주간 뉴스레터로 이어지게 해 직접 관리하는 채널을 만듭니다.
+- **팔로잉 수:** 팔로잉(4,125)이 팔로워(2,547)보다 많은 상태입니다. 천천히 정리하는 걸 검토해 보세요.
+
+### 자동화에 필요한 것
+경쟁 계정이 자동화를 쓰는지는 확인하지 않았습니다. 아래는 ai.sulab에 필요한 요소입니다.
+
+1. **소스 수집**
+   - 대상: 공식 블로그·RSS(OpenAI, Anthropic, Google, Meta, 국내 기업, 과기정통부), 보도자료, GitHub 트렌드
+   - 수집 시각을 남기고 중복을 걸러냅니다.
+2. **선별 점수**
+   - 기준: 일반 사용자에게 주는 영향, 새로움, 1차 출처로 검증되는지
+   - 경쟁 6개 계정이 24시간 안에 같은 주제를 다뤘는지 확인하는 단계를 둡니다.
+3. **사실 검증**
+   - 캡션의 주장마다 1차 출처 URL이 있어야 합니다.
+   - 날짜, 가격, 국내 제공 여부를 확인하고 상태 배지를 정합니다.
+   - 정정 기록을 남깁니다.
+4. **초안 작성**
+   - 표지 후보 3개, 슬라이드 문구, 캡션을 만듭니다(영어 병기는 선택).
+   - 과장 금지어 목록을 둡니다.
+5. **디자인**
+   - 1080×1350 캐러셀 템플릿과 브랜드 색·글꼴 규칙을 정합니다.
+   - 이미지 출처를 표기하고 저작권을 확인합니다.
+   - 슬라이드를 릴스로 변환합니다.
+6. **사람 승인**
+   - 게시 전에 반드시 사람이 승인합니다.
+   - 게시는 Instagram Graph API 공식 게시 기능과 예약 기능을 씁니다. API 게시 한도는 별도로 확인이 필요합니다.
+7. **댓글 DM**
+   - 쓴다면 공식 Instagram 메시징 API의 비공개 답장 기능으로만 구현합니다.
+   - 비공식 자동화 툴은 쓰지 않습니다.
+8. **성과 분석**
+   - 게시물별 저장, 공유, 도달, 팔로우 전환을 주간 대시보드로 봅니다.
+   - 표지 문구는 A/B로 비교합니다.

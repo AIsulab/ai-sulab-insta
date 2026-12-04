@@ -1,0 +1,5 @@
+Google Vids 무료 AI 영상: 공식 안내는 월 3개·최대 15초.
+vids.new → 세로 동영상 → AI 동영상 만들기
+직접 만든 샘플은 720p·10초입니다. Gemini 앱 한도와 구분하세요.
+11/5 발표, 12/3 공식 정리 재확인.
+https://blog.google/products-and-platforms/products/workspace/omni-1-2-flash-google-vids/

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "effective_date": "2026-12-04",
+  "account": "ai.sulab",
+  "scope": "ai.sulab 전용. 프레스원 사업·고객·콘텐츠·자동화와 연결하지 않는다.",
+  "dm_provider": "Litt.ly Instagram automation",
+  "positioning": "AI의 변화를 이해하고 직접 써보게 만드는 한국어 AI 미디어",
+  "audience": "새로운 AI 도구와 활용법에 관심 있는 일반 이용자",
+  "bio_draft": "AI 뉴스부터 바로 쓰는 프롬프트까지\n직접 따라 하는 AI 툴 · 영상 · 자동화\n저장하고 꺼내 쓰는 AI 가이드 ↓",
+  "pillars": ["AI NEWS", "AI GUIDE", "PROMPT", "AI CREATE", "AI WORKFLOW"],
+  "initial_mix": {"guide": 40, "news": 25, "prompt": 15, "create": 10, "workflow": 10},
+  "mix_note": "운영 초기 가설이며 성과를 보장하는 비율이 아님. 게시 성과를 수집한 뒤 조정.",
+  "primary_channel": "instagram",
+  "quality_rules": [
+    "공식 출처 URL과 확인 시각을 기록한다",
+    "직접 테스트하지 않은 결과를 사용 후기처럼 말하지 않는다",
+    "가격·무료 범위·국가·버전·이용 조건을 확인한다",
+    "모든 게시물은 한 가지 독자 효용을 전달한다",
+    "댓글 자료 제공은 실제 자료와 전달 연결이 검증된 경우에만 쓴다",
+    "다른 계정의 원고·이미지·영상·고유 캐릭터를 복제하지 않는다"
+  ]
+}

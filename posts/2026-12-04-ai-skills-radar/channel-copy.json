@@ -1,0 +1,30 @@
+{
+  "instagram": {
+    "media": "4:5 animated carousel, 8 × 6.4 sec",
+    "copy_file": "caption.txt"
+  },
+  "threads": {
+    "text": "오늘의 AI 스킬 3개.\n\n• find-skills: 필요한 스킬 검색\n• agent-browser: AI의 웹페이지 읽기·조작\n• HyperFrames: HTML로 만들고 MP4로 렌더링\n\n12/4 skills.sh 24시간 설치 표시는 15.8K·21.4K·13.1K였어요. GitHub 별 수나 전체 TOP3가 아니라 편집 선정입니다.\n\n스킬 지침과 실행 도구는 별도일 수 있어요. 공식 원문과 내 환경을 확인하고 써보세요.\nhttps://skills.sh/trending",
+    "media": "PNG carousel; self-contained Korean post"
+  },
+  "x": {
+    "posts": [
+      "오늘의 AI 스킬 레이더.\nfind-skills: 작업에 맞는 스킬 검색\nagent-browser: 웹페이지 읽기·조작\nHyperFrames: HTML → MP4\n\n12/4 skills.sh 24h 설치 지표에서 골랐습니다. 전체 TOP3·GitHub 별 순위가 아닙니다.",
+      "검색부터 해보려면:\nnpx skills find video\n\n영상 스킬 지침을 추가하려면:\nnpx skills add heygen-com/hyperframes\n\n코딩 에이전트용이며 실행 환경은 별도 확인하세요.\nhttps://github.com/heygen-com/hyperframes"
+    ],
+    "media": "first post: 01–04 PNG; reply: 05–08 PNG"
+  },
+  "youtube": {
+    "title": "AI 스킬 3개: 찾기·브라우저·영상 | 12월 4일 레이더 #shorts",
+    "description": "요즘 AI 스킬, 어디서부터 봐야 할까요?\n\n12월 4일 skills.sh 24시간 설치 지표와 공식 GitHub에서 확인한 3개를 골랐어요.\n\n① find-skills / Vercel\n필요한 작업으로 스킬을 검색해요.\n예: npx skills find video\n\n② agent-browser / Vercel\nAI가 웹페이지를 읽고 요소를 조작하는 CLI예요. 페이지를 읽고 → 실행하고 → 결과를 다시 확인하는 방식이에요.\n\n③ HyperFrames / HeyGen\nHTML·CSS·JavaScript로 영상 프로젝트를 만들고 MP4로 렌더링해요.\n스킬 추가: npx skills add heygen-com/hyperframes\n\n확인 당시 24시간 설치 표시는 각각 15.8K·21.4K·13.1K였어요. GitHub 별 개수와는 다른 지표이며, 전체 순위 TOP3가 아닌 편집 선정입니다. 순위와 수치는 바뀔 수 있어요.\n\n코딩 에이전트용 스킬과 실행 도구는 구분해주세요. 스킬 추가만으로 모든 환경 설정이 끝나는 것은 아닙니다.\n\n화면은 공식 사용 흐름을 재구성한 설명 그래픽입니다. HyperFrames 장면의 모션은 SULAB이 만든 시각 예시이며 해당 도구의 실행 결과를 녹화한 것이 아닙니다.\n\n제작 · AI SULAB\n\n— English —\n\nThree AI tools and skills to explore, selected from the skills.sh 24-hour leaderboard and official GitHub repositories on Dec 4.\n\nfind-skills searches for skills by task. agent-browser lets coding agents read and interact with web pages. HyperFrames creates video projects with HTML, CSS and JavaScript and renders MP4.\n\nThe displayed 24-hour installs were 15.8K, 21.4K and 13.1K. These are not GitHub stars or an overall top-three ranking. Counts change. Skills and the tools they describe may require separate setup.\n\nVisuals reconstruct documented workflows. The motion example is original SULAB artwork, not a recording of HyperFrames output.\n\nSources\nhttps://skills.sh/trending\nhttps://github.com/vercel-labs/skills\nhttps://github.com/vercel-labs/agent-browser\nhttps://github.com/heygen-com/hyperframes\n\n#AI #클로드 #AI스킬 #GitHub #AI툴",
+    "media": "9:16 dedicated composition; 51.2 sec"
+  },
+  "tiktok": {
+    "caption": "AI 스킬, 필요한 작업으로 골라보세요. 검색은 find-skills, 웹 작업은 agent-browser, 영상은 HyperFrames.\n12/4 skills.sh 설치 지표에서 편집 선정. GitHub 별 순위·전체 TOP3 아님. 화면은 설명용 재구성.\n#AI #클로드 #AI스킬 #AI툴",
+    "media": "9:16; concise Korean copy"
+  },
+  "naver": {
+    "title": "12월 4일 AI 스킬 레이더: find-skills·agent-browser·HyperFrames 역할과 공식 사용 경로",
+    "file": "guide.html"
+  }
+}

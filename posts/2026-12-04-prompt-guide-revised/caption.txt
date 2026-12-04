@@ -1,0 +1,36 @@
+AI한테 “잘 써줘”라고만 말하고 있나요?
+
+이번에는 독서모임 공지라는 하나의 상황으로, 요청을 구체화하는 5줄을 보여드려요.
+
+① 대상 — 누가 읽는 글인가요?
+② 상황 — 어떤 사실을 전달하나요?
+③ 조건 — 어떤 말투와 제한이 필요한가요?
+④ 형식 — 어떤 순서와 길이로 받을까요?
+⑤ 검토 — 빠진 정보는 어떻게 처리할까요?
+
+7번째 카드의 예시를 복사하고 내 상황에 맞게 바꿔보세요. 한 번에 다 쓰기 어렵다면 대상과 형식부터 추가해도 좋아요.
+
+화면은 가상 상황을 설명하기 위한 연출이며 특정 AI의 실제 응답이 아닙니다. 결과는 모델·입력에 따라 달라져요. 개인정보와 비밀 값은 빼고, 사실은 직접 확인하세요.
+
+저장해두고 다음 요청에 꺼내 쓰세요.
+제작 · AI SULAB / 자체 제작 프롬프트 가이드
+
+— English —
+
+Still asking AI to “write it well”?
+
+Use five lines to make your request clearer:
+1. Audience: Who will read it?
+2. Context: What facts should it include?
+3. Constraints: What tone and limits matter?
+4. Format: What structure and length do you need?
+5. Review: How should missing details be handled?
+
+Swipe to card 7 for a complete example. Adapt it to your task, or start with just the audience and format.
+
+The visuals illustrate a fictional scenario, not an actual response from an AI service. Results vary. Remove private information and verify facts yourself.
+
+Save this for your next prompt.
+Created by AI SULAB · Original prompt guide
+
+#AI #프롬프트 #AI활용 #인공지능 #수랩

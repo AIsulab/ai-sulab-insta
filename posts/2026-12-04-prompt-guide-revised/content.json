@@ -1,0 +1,86 @@
+{
+  "id": "2026-12-04-prompt-guide-revised",
+  "brand": "AI SULAB",
+  "category": "PROMPT LAB | AI 요청 설계",
+  "source": "AI SULAB 자체 제작 · 가상 상황 예시",
+  "sources": [
+    {
+      "url": "https://github.com/AIsulab/ai-sulab-insta",
+      "checked_at": "2026-12-04T18:00:00+09:00"
+    }
+  ],
+  "dm_keyword": null,
+  "dm_page": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "“잘 써줘” 대신\n이 5줄을 붙여보세요",
+      "body": "답변을 다시 고치기 전에,\n내 요청에 빠진 정보부터 채워보세요.",
+      "visual": "cover",
+      "num": 0,
+      "pill": "대상 · 상황 · 조건 · 형식 · 검토"
+    },
+    {
+      "type": "body",
+      "title": "같은 공지, 요청은 다르게",
+      "body": "“독서모임 공지 써줘”에는 독자와 일정이 없어요.\n누가 읽고, 언제 무엇을 하는지 먼저 알려주세요.\nAI가 추측할 빈칸을 줄이는 게 시작이에요.",
+      "visual": "compare",
+      "num": 1,
+      "pill": "왜 답이 막연할까요?"
+    },
+    {
+      "type": "body",
+      "title": "01. 읽을 사람을 정하세요",
+      "body": "독서모임 공지라면 “처음 참여하는 사람”처럼요.\n독자의 배경을 알려주면 설명할 기준이 생겨요.\n직함보다 누가 읽는지를 구체적으로 적어보세요.",
+      "visual": "audience",
+      "num": 2,
+      "pill": "대상 / AUDIENCE"
+    },
+    {
+      "type": "body",
+      "title": "02. 사실과 맥락을 주세요",
+      "body": "일정·진행 방식·목적처럼 이미 아는 정보를 적어요.\n아직 정하지 않은 정보는 빈칸으로 남겨두세요.\n장소와 링크를 AI가 지어내게 두지 마세요.",
+      "visual": "context",
+      "num": 3,
+      "pill": "상황 / CONTEXT"
+    },
+    {
+      "type": "body",
+      "title": "03. 원하는 조건을 적으세요",
+      "body": "“친근한 존댓말”처럼 말투를 먼저 정하세요.\n“없는 비용·링크는 만들지 마”처럼 제한도 적어요.\n막연한 “좋게”를 확인할 수 있는 조건으로 바꿔요.",
+      "visual": "constraints",
+      "num": 4,
+      "pill": "조건 / CONSTRAINTS"
+    },
+    {
+      "type": "body",
+      "title": "04. 받을 모양을 정하세요",
+      "body": "제목·본문·준비물처럼 결과의 순서를 지정해요.\n“본문 5문장”처럼 분량도 함께 알려주세요.\n단, 원하는 형식이 나왔는지는 직접 읽어보세요.",
+      "visual": "format",
+      "num": 5,
+      "pill": "형식 / FORMAT"
+    },
+    {
+      "type": "body",
+      "title": "05. 검토까지 요청하세요",
+      "body": "빠진 정보는 “확인 필요”로 남기게 요청해요.\n위 5줄의 대상과 상황만 내 내용으로 바꿔보세요.\n프롬프트가 사실 확인을 대신하지는 않아요.",
+      "visual": "prompt",
+      "num": 6,
+      "pill": "검토 / REVIEW · 복사해서 쓰는 예시"
+    },
+    {
+      "type": "cta",
+      "title": "다음 요청에는\n이 5줄부터 꺼내 쓰세요",
+      "body": "한 번에 다 쓰기 어렵다면\n대상과 형식, 두 가지부터 시작해보세요.",
+      "visual": "end",
+      "num": 7,
+      "pill": "저장해두고 다시 보기"
+    }
+  ],
+  "caption_ko": "AI한테 “잘 써줘”라고만 말하고 있나요?\n\n이번에는 독서모임 공지라는 하나의 상황으로, 요청을 구체화하는 5줄을 보여드려요.\n\n① 대상 — 누가 읽는 글인가요?\n② 상황 — 어떤 사실을 전달하나요?\n③ 조건 — 어떤 말투와 제한이 필요한가요?\n④ 형식 — 어떤 순서와 길이로 받을까요?\n⑤ 검토 — 빠진 정보는 어떻게 처리할까요?\n\n7번째 카드의 예시를 복사하고 내 상황에 맞게 바꿔보세요. 한 번에 다 쓰기 어렵다면 대상과 형식부터 추가해도 좋아요.\n\n화면은 가상 상황을 설명하기 위한 연출이며 특정 AI의 실제 응답이 아닙니다. 결과는 모델·입력에 따라 달라져요. 개인정보와 비밀 값은 빼고, 사실은 직접 확인하세요.\n\n저장해두고 다음 요청에 꺼내 쓰세요.\n제작 · AI SULAB / 자체 제작 프롬프트 가이드",
+  "caption_en": "Still asking AI to “write it well”?\n\nUse five lines to make your request clearer:\n1. Audience: Who will read it?\n2. Context: What facts should it include?\n3. Constraints: What tone and limits matter?\n4. Format: What structure and length do you need?\n5. Review: How should missing details be handled?\n\nSwipe to card 7 for a complete example. Adapt it to your task, or start with just the audience and format.\n\nThe visuals illustrate a fictional scenario, not an actual response from an AI service. Results vary. Remove private information and verify facts yourself.\n\nSave this for your next prompt.\nCreated by AI SULAB · Original prompt guide",
+  "caption_footer": "Created by AI SULAB · Original editorial guide",
+  "hashtags": "#AI #프롬프트 #AI활용 #인공지능 #수랩",
+  "publication_status": "rejected_by_user_do_not_publish",
+  "superseded_by": "2026-12-04-ai-skills-radar"
+}

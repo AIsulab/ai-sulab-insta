@@ -1,0 +1,40 @@
+요즘 AI 스킬, 어디서부터 봐야 할까요?
+
+12월 4일 skills.sh 24시간 설치 지표와 공식 GitHub에서 확인한 3개를 골랐어요.
+
+① find-skills / Vercel
+필요한 작업으로 스킬을 검색해요.
+예: npx skills find video
+
+② agent-browser / Vercel
+AI가 웹페이지를 읽고 요소를 조작하는 CLI예요. 페이지를 읽고 → 실행하고 → 결과를 다시 확인하는 방식이에요.
+
+③ HyperFrames / HeyGen
+HTML·CSS·JavaScript로 영상 프로젝트를 만들고 MP4로 렌더링해요.
+스킬 추가: npx skills add heygen-com/hyperframes
+
+확인 당시 24시간 설치 표시는 각각 15.8K·21.4K·13.1K였어요. GitHub 별 개수와는 다른 지표이며, 전체 순위 TOP3가 아닌 편집 선정입니다. 순위와 수치는 바뀔 수 있어요.
+
+코딩 에이전트용 스킬과 실행 도구는 구분해주세요. 스킬 추가만으로 모든 환경 설정이 끝나는 것은 아닙니다.
+
+화면은 공식 사용 흐름을 재구성한 설명 그래픽입니다. HyperFrames 장면의 모션은 SULAB이 만든 시각 예시이며 해당 도구의 실행 결과를 녹화한 것이 아닙니다.
+
+제작 · AI SULAB
+
+— English —
+
+Three AI tools and skills to explore, selected from the skills.sh 24-hour leaderboard and official GitHub repositories on Dec 4.
+
+find-skills searches for skills by task. agent-browser lets coding agents read and interact with web pages. HyperFrames creates video projects with HTML, CSS and JavaScript and renders MP4.
+
+The displayed 24-hour installs were 15.8K, 21.4K and 13.1K. These are not GitHub stars or an overall top-three ranking. Counts change. Skills and the tools they describe may require separate setup.
+
+Visuals reconstruct documented workflows. The motion example is original SULAB artwork, not a recording of HyperFrames output.
+
+Sources
+https://skills.sh/trending
+https://github.com/vercel-labs/skills
+https://github.com/vercel-labs/agent-browser
+https://github.com/heygen-com/hyperframes
+
+#AI #클로드 #AI스킬 #GitHub #AI툴

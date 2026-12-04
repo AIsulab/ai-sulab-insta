@@ -1,0 +1,30 @@
+{
+  "status": "draft_requires_user_review",
+  "publish_allowed": false,
+  "channels": {
+    "instagram": {
+      "format": "6-image portrait carousel or 36-second vertical reel",
+      "copy": "channels/instagram.txt"
+    },
+    "threads": {
+      "format": "native short explanatory text with generated sample",
+      "copy": "channels/threads.txt"
+    },
+    "x": {
+      "format": "short post with generated sample; verify final character count before posting",
+      "copy": "channels/x.txt"
+    },
+    "tiktok": {
+      "format": "36-second 9:16 narrated MP4",
+      "copy": "channels/tiktok.txt"
+    },
+    "youtube_shorts": {
+      "format": "36-second 9:16 narrated MP4 with separate title and description",
+      "copy": "channels/youtube.txt"
+    },
+    "naver_blog": {
+      "format": "long guide with actual English prompt and images",
+      "copy": "channels/naver.txt"
+    }
+  }
+}

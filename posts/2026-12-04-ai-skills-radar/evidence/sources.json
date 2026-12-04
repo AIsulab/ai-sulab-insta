@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-04T18:19:46.057904+09:00",
+  "skills_sh_snapshot": [
+    {
+      "name": "find-skills",
+      "repo": "vercel-labs/skills",
+      "rank": 7,
+      "installs": "15.8K",
+      "stars": 42281,
+      "job": "필요한 스킬 검색"
+    },
+    {
+      "name": "agent-browser",
+      "repo": "vercel-labs/agent-browser",
+      "rank": 5,
+      "installs": "21.4K",
+      "stars": 55416,
+      "job": "웹페이지 읽기·조작"
+    },
+    {
+      "name": "HyperFrames",
+      "repo": "heygen-com/hyperframes",
+      "rank": 15,
+      "installs": "13.1K",
+      "stars": 95588,
+      "job": "HTML → MP4 영상"
+    }
+  ],
+  "sources": [
+    {
+      "name": "skills.sh Trending (24h)",
+      "url": "https://www.skills.sh/trending",
+      "metric": "24-hour installs, rounded values shown by source",
+      "observed": "2026-12-04T18:12:00+09:00"
+    },
+    {
+      "name": "Vercel Skills",
+      "url": "https://github.com/vercel-labs/skills"
+    },
+    {
+      "name": "Vercel Agent Browser",
+      "url": "https://github.com/vercel-labs/agent-browser"
+    },
+    {
+      "name": "HeyGen HyperFrames",
+      "url": "https://github.com/heygen-com/hyperframes"
+    }
+  ],
+  "repos": [
+    {
+      "full_name": "vercel-labs/skills",
+      "html_url": "https://github.com/vercel-labs/skills",
+      "description": "The open agent skills tool - npx skills",
+      "stargazers_count": 42283,
+      "updated_at": "2026-12-04T09:13:28Z",
+      "pushed_at": "2026-12-04T04:58:31Z"
+    },
+    {
+      "full_name": "vercel-labs/agent-browser",
+      "html_url": "https://github.com/vercel-labs/agent-browser",
+      "description": "Browser automation CLI for AI agents",
+      "stargazers_count": 55416,
+      "updated_at": "2026-12-04T09:08:24Z",
+      "pushed_at": "2026-12-04T06:12:29Z"
+    },
+    {
+      "full_name": "heygen-com/hyperframes",
+      "html_url": "https://github.com/heygen-com/hyperframes",
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "stargazers_count": 95591,
+      "updated_at": "2026-12-04T09:19:50Z",
+      "pushed_at": "2026-12-04T09:17:45Z"
+    }
+  ]
+}

@@ -1,33 +1,39 @@
-# AI SULAB 인스타그램 자동화 (@ai.sulab)
+# AI SULAB (@ai.sulab) — 완전 자동화 AI 콘텐츠 성장 파이프라인 v2
 
-매일 AI 소식을 캐러셀(이미지·영상)로 만들어 @ai.sulab에 올리는 저장소입니다.
+매일 최신 AI 뉴스·실전 툴 가이드·클로드/바이브코딩·자동화 워크플로우를 **자동 수집 → 원고 생성 → 움직이는 캐러셀(8장) & 9:16 릴스 렌더링 → GitHub 푸시 → Make/SNS 자동 게시**까지 무인으로 실행하는 저장소입니다.
 
-## 구조
-- `render.py` — `content.json` 하나로 1080×1350 슬라이드 PNG와 6초 MP4를 만드는 렌더러
-- `posts/<날짜-주제>/content.json` — 게시물 원본(원고·출처·캡션·해시태그)
-- `posts/<날짜-주제>/slides/` — 완성된 슬라이드 (인스타 업로드용 공개 주소로 사용)
-- `posts/<날짜-주제>/caption.txt` — 업로드용 캡션
-- `brand/` — 프로필·하이라이트 커버
+## 브랜드 방향 (v2 리셋)
+- **계정**: `@ai.sulab` (AI SULAB)
+- **포지셔닝**: 지금 당장 써먹는 최신 AI 툴 · 프롬프트 · 클로드/바이브코딩 · 자동화 워크플로우
+- **벤치마크 레퍼런스**:
+  - `@prompt_what` · `@ai.trend.kr` — 체감형 훅, 카테고리 칩, 시연 화면 중심 카드뉴스, 저장·댓글 키워드 유도
+  - `@readasesang.ai` · `@clauder.kr` · `@reborn.ax` · `@thesanskaarsingh` — 클로드 코드·MCP·바이브코딩·자동화 실전 레시피
+- **콘텐츠 4대 카테고리 (자동 로테이션)**:
+  1. `AI NEWS` — 오늘 발표된 AI 신기능·모델 업데이트 핵심 정리
+  2. `AI GUIDE` — 바로 따라 쓰는 AI 툴·프롬프트 실전 가이드
+  3. `CLAUDE TIP` — 클로드 코드·MCP·에이전트·바이브코딩 세팅
+  4. `AI WORKFLOW` — 노코드·스크립트 기반 업무/콘텐츠 자동화 레시피
 
-## 사용법
+## 파이프라인 구조
+- `fetch_trends.py` — 글로벌/국내 공식 AI RSS·Hacker News·GitHub Trending에서 최신 소재 자동 수집 & 중복 필터링
+- `generate_post.py` — 수집된 최고 소재 1건을 골라 레퍼런스 문법의 `content.json` + `caption.txt` 생성 (Gemini API / OpenAI API / 로컬 CLI 자동 지원)
+- `render.py` — **범용 데이터 기반 렌더러** (`content.json` → 1080×1350 PNG 8장 + 움직이는 MP4 8장)
+  - 6종 범용 비주얼 컴포넌트 지원: `cards`, `terminal`, `workflow`, `compare`, `metric`, `prompt_box`
+- `reel2.py` — **범용 9:16 릴스 렌더러 v2** (`content.json` → 1080×1920 `reel.mp4` + `reel_cover.jpg`, 전환 효과·자동 BGM/SFX·인스타 안전영역 준수)
+- `blog.py` — `content.json` → `blog.html` 생성
+- `payload.py` — Make 시나리오용 JSON 페이로드 생성 (캐러셀/릴스)
+- `auto_pipeline.py` — 수집 → 원고 → 렌더 → 블로그 → Git 커밋/푸시 → Make 웹훅 전송까지 **원클릭 무인 실행**
+- `.github/workflows/daily-auto.yml` — 매일 자동 실행되는 GitHub Actions 워크플로우
+
+## 빠른 실행
+```bash
+npm install
+pip install playwright numpy
+playwright install chromium
+
+# 전체 무인 파이프라인 1회 실행 (생성 + 렌더 + 푸시 + Make 트리거)
+python auto_pipeline.py
+
+# 로컬 테스트만 (푸시·업로드 제외)
+python auto_pipeline.py --dry-run
 ```
-npm i            # Pretendard 글꼴
-pip install playwright && playwright install chromium
-python3 render.py posts/<게시물 폴더> --video
-```
-
-자세한 운영 방법은 AUTOMATION.md(작성 예정)를 참고하세요.
-
-## 릴스 v2 (reel2.py)
-`python3 reel2.py posts/<폴더>` → 9:16 전용 장면 구성, 밀기 전환, 자동 생성 배경음·효과음, 첫 프레임부터 내용 표시, 인스타 UI 안전 영역 준수. 결과: reel.mp4, reel_cover.jpg
-
-## 참고 계정
-- @ai.trend.kr — 기본 세팅 레퍼런스
-- @prompt_what (프롬왓, 팔로워 27만) — 하이라이트 6분류(AI 뉴스·가이드·영상·위클리·트렌드·이미지), 표지 하단에 카테고리 칩 + 2줄 굵은 제목, 캡션 첫 줄은 "이제 ~됩니다/~해요" 식 체감형 훅, 툴 사용법·업데이트 소식 위주
-- @prompt_what 게시물 Df5qIsak2Ah (AI GUIDE, 좋아요 1.5천·댓글 2.4천) 구조:
-  - 표지: 3D 클레이풍 AI 이미지 전면 + 하단 "AI GUIDE" 칩 + 흰 굵은 2줄 제목(숫자 강조: "클로드 직원 72명")
-  - 본문: 밝은 크림 배경 + 옅은 아이콘 패턴, 왼쪽 위 번호 원(①②③), 제목 속 핵심어만 주황색, 그 아래 작은 알약 부제("명령 두 줄 + 확인 한 줄")
-  - 가운데: 실제 화면처럼 만든 시연 창(움직임) + 마스코트가 창 옆에서 빼꼼, 오른쪽 위 "설명용 연출" 표기
-  - 아래: 설명 3줄, 마지막 줄만 주황색 굵게(결론 한 줄)
-  - 숫자는 큰 인포그래픽(72명 / 327개 / 25개)
-  - 캡션: 한국어 → 영어 번역 → Edit/Source 표기

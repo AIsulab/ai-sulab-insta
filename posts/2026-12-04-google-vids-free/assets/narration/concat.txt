@@ -1,0 +1,6 @@
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-google-vids-free/assets/narration/1.wav'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-google-vids-free/assets/narration/2.wav'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-google-vids-free/assets/narration/3.wav'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-google-vids-free/assets/narration/4.wav'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-google-vids-free/assets/narration/5.wav'
+file 'C:/Users/DESKSUB/source/ai-sulab-insta/posts/2026-12-04-google-vids-free/assets/narration/6.wav'

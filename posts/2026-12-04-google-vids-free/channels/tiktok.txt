@@ -1,0 +1,13 @@
+구글 계정으로 AI 영상 만드는 방법 🎬
+vids.new → 세로 동영상 → AI 동영상 만들기
+공식 무료 범위: 월 3개·최대 15초 / 직접 생성 샘플: 720p·10초
+11/5 발표 기능, 12/4 테스트. 계정별 잔여량 확인!
+#AI영상 #GoogleVids #무료AI
+
+Make AI videos in Google Vids: Google says a Google account can generate up to three videos per month at no cost, up to 15 seconds each.
+
+Open vids.new → sign in → create a portrait video → generate an AI video. Describe the scene, action and camera movement, then check generation settings.
+
+This is our actual generated sample: 720p, about 10 seconds. The official maximum is 15 seconds; our sample is not 15 seconds. Check your account's remaining allowance. This is not the Gemini app/API quota.
+
+Announced Nov 5, featured in Google's Dec 3 roundup, tested Dec 4, 2026. Availability and terms may change.

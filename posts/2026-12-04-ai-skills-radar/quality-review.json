@@ -1,0 +1,188 @@
+{
+  "review_status": "draft, not approved for publication",
+  "source_evidence": "evidence/sources.json",
+  "motion_measurement": "Decoded central information board at 2 fps. Excludes the timeline progress indicator. Differences do not by themselves prove editorial quality.",
+  "slides": [
+    {
+      "slide": 1,
+      "seconds": 6.4,
+      "board_change_after_2_seconds": true,
+      "half_second_board_differences": [
+        26.912,
+        14.716,
+        4.799,
+        91.134,
+        0.007,
+        0.0,
+        0.0,
+        90.794,
+        0.007,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "slide": 2,
+      "seconds": 6.4,
+      "board_change_after_2_seconds": true,
+      "half_second_board_differences": [
+        6.662,
+        0.033,
+        3.939,
+        15.378,
+        0.004,
+        5.093,
+        0.673,
+        13.353,
+        0.008,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "slide": 3,
+      "seconds": 6.4,
+      "board_change_after_2_seconds": true,
+      "half_second_board_differences": [
+        0.814,
+        0.86,
+        1.017,
+        2.688,
+        4.207,
+        0.003,
+        3.506,
+        2.453,
+        0.0,
+        2.039,
+        1.702,
+        0.0
+      ]
+    },
+    {
+      "slide": 4,
+      "seconds": 6.4,
+      "board_change_after_2_seconds": true,
+      "half_second_board_differences": [
+        0.0,
+        0.0,
+        1.979,
+        0.381,
+        0.567,
+        0.636,
+        0.991,
+        0.381,
+        0.001,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "slide": 5,
+      "seconds": 6.4,
+      "board_change_after_2_seconds": true,
+      "half_second_board_differences": [
+        6.047,
+        5.325,
+        5.148,
+        5.121,
+        4.538,
+        4.465,
+        4.67,
+        4.996,
+        5.534,
+        5.72,
+        5.008,
+        4.618
+      ]
+    },
+    {
+      "slide": 6,
+      "seconds": 6.4,
+      "board_change_after_2_seconds": true,
+      "half_second_board_differences": [
+        4.137,
+        0.669,
+        4.373,
+        2.094,
+        4.065,
+        0.505,
+        0.0,
+        2.032,
+        0.001,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "slide": 7,
+      "seconds": 6.4,
+      "board_change_after_2_seconds": true,
+      "half_second_board_differences": [
+        0.756,
+        0.708,
+        0.66,
+        1.374,
+        1.355,
+        1.389,
+        0.647,
+        0.979,
+        0.717,
+        1.02,
+        0.002,
+        0.0
+      ]
+    },
+    {
+      "slide": 8,
+      "seconds": 6.4,
+      "board_change_after_2_seconds": true,
+      "half_second_board_differences": [
+        3.027,
+        0.001,
+        4.712,
+        12.083,
+        2.312,
+        4.845,
+        0.008,
+        11.559,
+        2.889,
+        0.357,
+        0.001,
+        0.0
+      ]
+    }
+  ],
+  "reel": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac"
+      }
+    ],
+    "format": {
+      "duration": "51.200000"
+    }
+  },
+  "readability": {
+    "heading_px": 83,
+    "main_description_px": [
+      40,
+      42
+    ],
+    "source_px": 26
+  },
+  "narration": "Generic Korean synthetic voice; timed separately per scene."
+}

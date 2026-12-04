@@ -1,0 +1,8 @@
+구글 계정으로 AI 영상 무료 생성하는 곳은 Google Vids예요.
+
+공식 안내는 월 3개·클립 최대 15초. vids.new → 세로 동영상 만들기 → AI 동영상 만들기 순서입니다.
+
+종이 도시를 달리는 기차를 직접 만들어봤고, 제 설정과 결과는 720p·10초였습니다. Gemini 앱의 한도와는 달라요.
+
+11/5 발표, 12/3 공식 정리에서 재확인.
+https://blog.google/products-and-platforms/products/workspace/omni-1-2-flash-google-vids/

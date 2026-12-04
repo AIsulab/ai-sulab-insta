@@ -1,0 +1,69 @@
+name: Daily AI SULAB Auto Pipeline
+
+on:
+  schedule:
+    # 매일 오전 09:00 KST (UTC 00:00) 자동 실행
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: '특정 주제를 직접 지정할 때 입력 (비워두면 최신 AI 트렌드 자동 수집)'
+        required: false
+        default: ''
+      skip_video:
+        description: 'PNG만 빠르게 렌더링할지 여부'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  daily-post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js & Pretendard font
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci || npm install
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python deps & ffmpeg
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install playwright numpy
+          playwright install chromium
+
+      - name: Configure git user
+        run: |
+          git config user.name "ai-sulab-bot"
+          git config user.email "bot@aisulab.local"
+
+      - name: Run AI SULAB auto pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MAKE_IG_CAROUSEL_WEBHOOK_URL: ${{ secrets.MAKE_IG_CAROUSEL_WEBHOOK_URL }}
+          MAKE_IG_REEL_WEBHOOK_URL: ${{ secrets.MAKE_IG_REEL_WEBHOOK_URL }}
+          MAKE_YT_SHORTS_WEBHOOK_URL: ${{ secrets.MAKE_YT_SHORTS_WEBHOOK_URL }}
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.topic }}" ]; then
+            ARGS="$ARGS --topic \"${{ github.event.inputs.topic }}\""
+          fi
+          if [ "${{ github.event.inputs.skip_video }}" = "true" ]; then
+            ARGS="$ARGS --no-video"
+          fi
+          eval python3 auto_pipeline.py $ARGS

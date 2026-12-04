@@ -1,0 +1,62 @@
+- title: "Create longer AI videos with Omni 1.2 in Google Vids" [url=https://blog.google/products-and-platforms/products/workspace/omni-1-2-flash-google-vids/]
+- main:
+  - article:
+    - region:
+      - navigation "Breadcrumb" [ref=e1]:
+        - list:
+          - listitem "News from Google" [ref=e2]:
+            - link "News from Google" [ref=e3]: "Home"
+          - listitem "Products & Platforms" [ref=e4]:
+            - link "Products & Platforms" [ref=e5]
+          - listitem "Products" [ref=e6]:
+            - link "Products" [ref=e7]
+          - listitem "Google Workspace" [ref=e8]:
+            - link "Google Workspace" [ref=e9]
+      - heading "Generate longer AI videos with Omni 1.2 Flash in Google Vids at no cost." [level=1]
+      - text: "Nov 05, 2026"
+      - button "Copy to clipboard" [ref=e10]: "Copied"
+    - region:
+      - paragraph:
+        - link "Google Vids" [ref=e11]
+        - text: ", our video creation and editing tool, now runs on Google's newest video generation model:"
+        - link "Omni 1.2 Flash" [ref=e12]
+        - text: ". Starting today, anyone with a Google account or Google Workspace subscription can generate up to three 15-second videos per month in Vids at no cost."
+      - text: "With Omni 1.2 in Google Vids, you can now bring your ideas to life in so many more ways:"
+      - list:
+        - listitem "Produce professional, quick-turn social content and promotional materials without a single cut." [ref=e13]: "Create your product promos in one go. Produce professional, quick-turn social content and promotional materials without a single cut."
+        - listitem "Upload reference images from anything — a trip, a school project, or learning materials — and your c" [ref=e14]: "Transform static imagery into engaging videos. Upload reference images from anything — a trip, a school project, or learning materials — and your characters and scenes will stay consistent, from the first frame to the last."
+        - listitem "With improved speech narration, your social clips, concept explainers, and teaser videos feel like s" [ref=e15]: "Make clips that sound more natural. With improved speech narration, your social clips, concept explainers, and teaser videos feel like something you recorded yourself."
+      - paragraph:
+        - text: "If you can describe it, you can make it. Try Google Vids out at"
+        - link "vids.new" [ref=e16]
+        - text: "."
+    - region:
+      - image "Omni 1.2 Flash in Google Vids"
+  - text: "Posted in:"
+  - navigation:
+    - list:
+      - listitem "Google Workspace" [ref=e17]:
+        - link "Google Workspace" [ref=e18]
+  - heading "Related stories" [level=2]
+  - region "Carousel" [ref=e19]:
+    - list [ref=e21] [scrollable]:
+      - listitem "Google Workspace - Small businesses, big results: How teams scale with AI - By Yulie Kwon Kim - Nov " [ref=e22]:
+        - link "Google Workspace - Small businesses, big results: How teams scale with AI - By Yulie Kwon Kim - Nov " [ref=e23]:
+          - text: "Google Workspace"
+          - heading "Small businesses, big results: How teams scale with AI" [level=3]
+          - text: "By\n          \n            \n            Yulie Kwon Kim"
+      - listitem "Google Workspace - Anyone can create a personal avatar of themselves in Google Vids, at no cost. - N" [ref=e24]:
+        - link "Google Workspace - Anyone can create a personal avatar of themselves in Google Vids, at no cost. - N" [ref=e25]:
+          - text: "Google Workspace"
+          - heading "Anyone can create a personal avatar of themselves in Google Vids, at no cost." [level=3]
+      - listitem "Company announcements - We’re bringing Adobe’s creative and productivity tools closer to your everyd" [ref=e26]:
+        - link "Company announcements - We’re bringing Adobe’s creative and productivity tools closer to your everyd" [ref=e27]:
+          - text: "Company announcements"
+          - heading "We’re bringing Adobe’s creative and productivity tools closer to your everyday Google apps." [level=3]
+      - listitem "Safety & Security - See who has access to your Gmail inbox in 2 minutes. - Oct 30, 2026" [ref=e28]:
+        - link "Safety & Security - See who has access to your Gmail inbox in 2 minutes. - Oct 30, 2026" [ref=e29]:
+          - text: "Safety & Security"
+          - heading "See who has access to your Gmail inbox in 2 minutes." [level=3]
+    - button "Previous item" [ref=e30] [disabled]
+    - button "Next item" [ref=e31]
+    - progressbar "Carousel Progress"

@@ -1,0 +1,37 @@
+{
+  "status": "REVIEW ONLY — no publish authorization assumed for replacement",
+  "instagram": {
+    "media": "slides/01.mp4–08.mp4, 4:5, 10 sec each",
+    "caption_file": "caption.txt",
+    "language": "Korean + English"
+  },
+  "threads": {
+    "media": "slides/01.png–08.png",
+    "text": "AI한테 “잘 써줘”라고만 하고 있다면, 이 5줄을 채워보세요.\n\n대상: 누가 읽나요?\n상황: 어떤 사실을 전달하나요?\n조건: 말투와 제한은?\n형식: 순서와 길이는?\n검토: 모르는 정보는 어떻게 처리하나요?\n\n카드 속 예시는 하나의 모임 공지를 구체화하는 흐름이에요. 마지막엔 “빠진 정보는 확인 필요로 표시하고 질문해줘”를 붙여보세요.\n\n설명용 가상 예시이며 실제 AI 응답은 아닙니다. 사실은 직접 확인하세요.",
+    "note": "하나의 완결된 한국어 글. 영어 반복으로 500자 초과시키지 않음"
+  },
+  "x": {
+    "media": "first post: slides/01.png–04.png; reply: slides/05.png–08.png",
+    "thread": [
+      "“독서모임 공지 써줘”에 빠진 5가지.\n누가 읽는지, 어떤 상황인지, 말투·제한, 순서·길이, 검토 기준.\n이 빈칸을 채우는 프롬프트 예시를 정리했어요.\n가상 상황을 설명하는 가이드이며 실제 AI 응답은 아닙니다.",
+      "복사해 쓰는 5줄:\n대상: 처음 참여하는 사람\n상황: 토요일 2시, 온라인 30분\n조건: 친근한 존댓말. 없는 비용·링크 금지\n형식: 제목+본문 5문장+준비물\n검토: 빠진 정보는 확인 필요로 표시하고 질문\n\n내 상황으로 바꾸고 사실은 직접 확인하세요."
+    ],
+    "note": "각 글 280자 이하, 첫 글이 독립적으로 읽히게. X에서 @ai.sulab 사용 금지"
+  },
+  "youtube": {
+    "media": "reel.mp4",
+    "title": "AI에게 “잘 써줘” 대신 넣을 5줄 | 프롬프트 예시 #shorts",
+    "description": "AI한테 “잘 써줘”라고만 말하고 있나요?\n\n이번에는 독서모임 공지라는 하나의 상황으로, 요청을 구체화하는 5줄을 보여드려요.\n\n① 대상 — 누가 읽는 글인가요?\n② 상황 — 어떤 사실을 전달하나요?\n③ 조건 — 어떤 말투와 제한이 필요한가요?\n④ 형식 — 어떤 순서와 길이로 받을까요?\n⑤ 검토 — 빠진 정보는 어떻게 처리할까요?\n\n7번째 카드의 예시를 복사하고 내 상황에 맞게 바꿔보세요. 한 번에 다 쓰기 어렵다면 대상과 형식부터 추가해도 좋아요.\n\n화면은 가상 상황을 설명하기 위한 연출이며 특정 AI의 실제 응답이 아닙니다. 결과는 모델·입력에 따라 달라져요. 개인정보와 비밀 값은 빼고, 사실은 직접 확인하세요.\n\n저장해두고 다음 요청에 꺼내 쓰세요.\n제작 · AI SULAB / 자체 제작 프롬프트 가이드\n\nStill asking AI to “write it well”?\n\nUse five lines to make your request clearer:\n1. Audience: Who will read it?\n2. Context: What facts should it include?\n3. Constraints: What tone and limits matter?\n4. Format: What structure and length do you need?\n5. Review: How should missing details be handled?\n\nSwipe to card 7 for a complete example. Adapt it to your task, or start with just the audience and format.\n\nThe visuals illustrate a fictional scenario, not an actual response from an AI service. Results vary. Remove private information and verify facts yourself.\n\nSave this for your next prompt.\nCreated by AI SULAB · Original prompt guide\n\n복사해서 수정할 프롬프트:\n대상: 독서모임에 처음 참여하는 사람이 읽는 공지예요.\n상황: 토요일 오후 2시, 온라인으로 30분 진행해요.\n조건: 친근한 존댓말로 써줘. 없는 장소·비용·링크는 만들지 마.\n형식: 제목 1개, 본문 5문장, 마지막에 준비물 목록을 써줘.\n검토: 빠진 정보는 ‘확인 필요’로 표시하고, 내게 질문해줘.",
+    "note": "세로 영상 전용. 상세 설명에 복사 가능한 원문과 영문 설명"
+  },
+  "tiktok": {
+    "media": "reel.mp4",
+    "caption": "AI 답변을 다시 고치기 전에, 질문의 빈칸부터 채워보세요. 대상·상황·조건·형식·검토, 5줄로 정리했어요.\n가상 상황을 설명하는 예시이며 실제 AI 응답은 아닙니다. 저장하고 내 요청에 맞게 바꿔보세요.\n#AI #프롬프트 #AI활용",
+    "note": "화면 하단·오른쪽 버튼 영역 비움, 불필요한 영어 반복 제외"
+  },
+  "naver": {
+    "title": "AI 프롬프트 작성법: “잘 써줘” 대신 대상·상황·조건·형식·검토 5줄 쓰기",
+    "body_file": "blog.html",
+    "note": "한국어 상세 설명, 실제 입력 예시, 이미지 8장, 복사 가능한 원문. 영어 요약은 하단 별도"
+  }
+}

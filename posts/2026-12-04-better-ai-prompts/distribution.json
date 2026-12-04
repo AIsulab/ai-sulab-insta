@@ -1,0 +1,47 @@
+{
+  "post_id": "2026-12-04-better-ai-prompts",
+  "asset_commit": "d97720a21a055f56638367d8f684679f7a870dd2",
+  "mode": "one_time_authorized_distribution",
+  "dm_enabled": false,
+  "channels": {
+    "instagram": {
+      "account": "ai.sulab",
+      "format": "8-image carousel",
+      "status": "published_before_revision",
+      "url": "https://www.instagram.com/ai.sulab/p/DghTG6Xk0Yr/"
+    },
+    "threads": {
+      "account": "ai.sulab",
+      "format": "8-image carousel",
+      "status": "published_before_revision",
+      "url": null,
+      "note": "Profile listing confirmed published at 2026-12-04 17:44 KST; canonical post URL not yet captured"
+    },
+    "x": {
+      "account": "aisulab",
+      "format": "video and short copy",
+      "status": "published_before_revision",
+      "url": "https://x.com/aisulab/status/2128772145102962905"
+    },
+    "tiktok": {
+      "account": "ai.sulab",
+      "format": "vertical video",
+      "status": "not_published_paused_for_quality",
+      "url": null
+    },
+    "youtube": {
+      "account": "ai-sulab",
+      "format": "Short",
+      "status": "not_published_paused_for_quality",
+      "url": null
+    },
+    "naver": {
+      "account": "qudgnwkd123",
+      "format": "blog with images and full prompt text",
+      "status": "not_published_paused_for_quality",
+      "url": null
+    }
+  },
+  "note": "Rejected content. Existing public posts remain unchanged pending a removal/replacement decision. New source-led package is review-only.",
+  "redistribution_allowed": false
+}
