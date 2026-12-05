@@ -1,3 +1,7 @@
 node_modules/
 posts/*/slides/*.html
 __pycache__/
+.sulab/
+.env
+.env.*
+!.env.example

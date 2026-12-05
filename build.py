@@ -19,6 +19,9 @@ def caption(post):
 
 def main(d):
     post = pathlib.Path(d)
+    content = json.loads((post / "content.json").read_text())
+    if content.get("theme", "news") not in ("news", "guide"):
+        raise ValueError("이 테마는 build.py에서 지원하지 않습니다. 녹화형은 tools/rec/ 전용 제작 경로를 확인하세요.")
     caption(post)
     subprocess.run([sys.executable, "render.py", str(post), "--video"], check=True)
     subprocess.run([sys.executable, "reel2.py", str(post)], check=True)

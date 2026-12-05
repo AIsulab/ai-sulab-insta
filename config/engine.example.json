@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "brand_id": "ai-sulab",
+  "timezone": "Asia/Seoul",
+  "publishing_enabled": false,
+  "providers_enabled": [],
+  "monthly_api_budget_krw": null,
+  "channels": ["instagram", "facebook", "youtube", "x", "threads", "naver_blog", "wordpress", "tiktok"]
+}

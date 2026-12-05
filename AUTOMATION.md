@@ -1,3 +1,31 @@
+# AI SULAB 2.0 자동화 운영 경계
+
+2026-12-05: 현재 개발 작업은 [PROJECT_MASTER.md](PROJECT_MASTER.md)와 [AGENTS.md](AGENTS.md)를 따른다. 아래 기존 운영서는 과거 방식의 기록이다. **실제 게시·운영 환경 변경은 사용자 명시 승인 전 실행하지 않는다.** 과거의 “승인 없이 바로 게시”와 published.json 존재만으로 현재 승인을 추정하지 않는다. 외부 예약/Make/Aside 설정은 이번 작업에서 변경하지 않았다.
+
+## 현재 실행 가능한 오프라인 명령
+```sh
+python3 -m sulab inventory
+python3 -m sulab check posts/2026-12-05-claude-projects-new
+python3 -m unittest discover -s tests -v
+python3 -m sulab claim --task P2-001 --owner Codex --branch codex/editorial --resource repository-write --ttl 1800
+python3 -m sulab leases
+python3 -m sulab release --task P2-001 --owner Codex --branch codex/editorial
+```
+이 명령은 게시·외부 API 호출·운영 스케줄 실행을 하지 않는다. inventory는 저장소 읽기, claim/release는 로컬 DB 쓰기다. lease 만료 전에 같은 claim으로 갱신한다. `--db`로 공통 DB를 지정할 수 있다. 별도 PC의 DB는 공유되지 않는다.
+
+news/guide 제작은 기존 build.py 경로를 유지한다. recorded는 tools/rec 전용이며 범용 빌드/블로그 생성에 넣지 않는다. 새 테스트는 임시 폴더로 출력하고 posts 바이너리를 덮어쓰지 않는다. 제작 도구 설치와 기존 명령은 아래 과거 기록을 참고하되 게시 단계는 실행하지 않는다.
+
+## 독립 자동화로 전환하기 전 (미구현)
+1. 외부 스케줄/Make blueprint·실행 이력과 현재 계정 인증 범위를 읽기 검증한다. 토큰은 Secrets/환경변수로만 주입한다.
+2. 채널/format/revision별 delivery ledger와 승인 아티팩트, 재실행 중복 방지·불확실 결과 조회를 구현한다.
+3. 공급자별 호출 비용/Make credits/렌더링 시간·저장공간을 계측하고 월 예산 한도와 차단을 테스트한다. config/engine.example.json은 설계 예시이며 아직 집행되지 않는다.
+4. 백오프·rate limit·최대 재시도·토큰 만료·예외 알림을 구현한다. 게시 응답 타임아웃은 unknown으로 두고 원격 기록 확인 전 재시도하지 않는다.
+5. GitHub Actions는 현재 없다. future CI는 외부 게시 없는 검사부터 PR 조건으로 설계한다. 운영 schedule 및 Vercel 배포는 별도 승인 후 연결한다. 미디어용 브랜치 push도 기존 외부 트리거 확인 전 자동 수행하지 않는다.
+
+---
+
+## 기존 운영서 (보존 기록, 현재 실행 승인 아님)
+
 # AI SULAB 매일 자동 운영 설명서
 
 이 문서 하나만 읽으면 누구든(Claude, 지피니, AGY) 같은 품질로 하루 게시물을 만들고 올릴 수 있게 쓴 운영 설명서다.

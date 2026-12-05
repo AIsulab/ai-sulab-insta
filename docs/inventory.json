@@ -1,0 +1,91 @@
+{
+  "mode": "offline",
+  "publish_allowed": false,
+  "channels": {
+    "instagram": "not_verified",
+    "facebook": "not_verified",
+    "youtube": "not_verified",
+    "x": "not_verified",
+    "threads": "not_verified",
+    "naver_blog": "not_verified",
+    "wordpress": "not_verified",
+    "tiktok": "not_verified"
+  },
+  "contents": [
+    {
+      "path": "posts/2026-12-03-modu-ai",
+      "errors": [],
+      "warnings": [
+        "official sources, facts, design and rights need human review"
+      ],
+      "publication_records": {
+        "instagram": {
+          "status": "recorded_unverified",
+          "url": "https://www.instagram.com/p/DgYxLz3kwCs/"
+        }
+      },
+      "source_verified": false,
+      "publish_allowed": false,
+      "id": "2026-12-03-modu-ai",
+      "theme": "news",
+      "slide_count": 8
+    },
+    {
+      "path": "posts/2026-12-04-claude-watch-pm",
+      "errors": [],
+      "warnings": [
+        "official sources, facts, design and rights need human review"
+      ],
+      "publication_records": {},
+      "source_verified": false,
+      "publish_allowed": false,
+      "id": "2026-12-04-claude-watch-pm",
+      "theme": "guide",
+      "slide_count": 7
+    },
+    {
+      "path": "posts/2026-12-05-claude-projects-new",
+      "errors": [],
+      "warnings": [
+        "official sources, facts, design and rights need human review"
+      ],
+      "publication_records": {
+        "instagram": {
+          "status": "unknown",
+          "url": null
+        },
+        "reel": {
+          "status": "recorded_unverified",
+          "url": "https://www.instagram.com/ai.sulab/reel/DgjQkyCBaod/"
+        },
+        "youtube": {
+          "status": "recorded_unverified",
+          "url": "https://youtube.com/shorts/bR3bauirL9E"
+        },
+        "facebook": {
+          "status": "recorded_unverified",
+          "url": "https://www.facebook.com/reel/1407200755819794/"
+        }
+      },
+      "source_verified": false,
+      "publish_allowed": false,
+      "id": "2026-12-05-claude-projects-new",
+      "theme": "recorded",
+      "slide_count": 7
+    },
+    {
+      "path": "drafts/2026-12-05-claude-project",
+      "errors": [],
+      "warnings": [
+        "official sources, facts, design and rights need human review"
+      ],
+      "publication_records": {},
+      "source_verified": false,
+      "publish_allowed": false,
+      "id": "2026-12-05-claude-project",
+      "theme": "guide",
+      "slide_count": 7
+    }
+  ],
+  "error_count": 0
+}
