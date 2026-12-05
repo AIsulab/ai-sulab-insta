@@ -31,3 +31,15 @@ python3 render.py posts/<게시물 폴더> --video
   - 아래: 설명 3줄, 마지막 줄만 주황색 굵게(결론 한 줄)
   - 숫자는 큰 인포그래픽(72명 / 327개 / 25개)
   - 캡션: 한국어 → 영어 번역 → Edit/Source 표기
+
+
+## AI SULAB 2.0 개발 기반
+
+공통 기준은 [PROJECT_MASTER.md](PROJECT_MASTER.md), 작업 규칙은 [AGENTS.md](AGENTS.md), 현재 상태는 [TASKS.md](TASKS.md)를 확인하세요. 2.0 기반은 외부 호출 없는 Python 표준 라이브러리 도구입니다.
+
+```sh
+python3 -m sulab inventory
+python3 -m unittest discover -s tests -v
+```
+
+구조 검사 통과는 출처 검증이나 게시 승인이 아닙니다. 채널 연결은 실제 검증 전까지 미검증입니다. recorded 원고는 `build.py`와 호환되지 않으며 전용 제작 경로를 사용합니다. [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md), [TEST_REPORT.md](TEST_REPORT.md)에 상세 분석과 검증 범위를 기록합니다.
