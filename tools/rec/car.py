@@ -58,3 +58,12 @@ def clip(src, out, segs, blur=None):
         bx, by, bw, bh, t0 = blur
         fc += f";[c]split[c1][c2];[c2]crop={bw}:{bh}:{bx}:{by},boxblur=12[bl];[c1][bl]overlay={bx}:{by}:enable='gte(t,{t0})'[cb]"; last = "[cb]"
     ff("-i", str(src), "-filter_complex", fc, "-map", last, "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", str(out))
+
+def igfix(path):
+    """인스타 캐러셀 업로드 규격: 무음 48kHz AAC 트랙, yuv420p(tv 범위), 3Mbps, closed GOP. 이게 없으면 'Media upload has failed with error code 0'."""
+    tmp = pathlib.Path(path).with_suffix(".ig.mp4")
+    ff("-i", str(path), "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a", "-shortest",
+       "-vf", "scale=in_range=auto:out_range=tv,format=yuv420p", "-color_range", "tv", "-c:v", "libx264", "-profile:v", "high", "-level", "4.0",
+       "-b:v", "3M", "-maxrate", "3M", "-bufsize", "6M", "-g", "60", "-x264-params", "open-gop=0", "-r", "30",
+       "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", str(tmp))
+    tmp.replace(path)
