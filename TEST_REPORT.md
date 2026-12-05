@@ -68,3 +68,35 @@
 | 실제 모델 API 호출·비용 | 어댑터·키 없음(D-4) |
 | 품질 점수와 실제 성과(저장·공유)의 상관 | 성과 데이터 수집 전(Phase 4) |
 | 플랫폼 규격 최신값(해시태그 상한 등) | 리서치 과제 R-1~R-7 |
+
+---
+
+## 추가 보고 — 2026-12-05 (Phase 1 마무리 작업)
+
+| ID | 범위 | 결과 | 근거 |
+|---|---|---|---|
+| T-8 | 영상 규격 점검 `engine/media.py` | ✅ 10개 통과 | tests/test_media.py |
+| T-9 | blog.py 수정(B-2·B-4) | ✅ | test_blog_for_guide_theme, test_blog_for_recorded_theme, test_blog_recorded_without_slide_text_has_no_sections |
+| T-10 | 품질 점검표 2번: 기능 이름을 구체 사실로 인정 | ✅ | test_feature_names_count_as_concrete |
+
+로컬 전체: **76 passed**.
+
+### B-1(인스타 영상 캐러셀 실패) 조사 결과
+- 12-05 실패 영상 7개: H.264 High · yuv420p · AAC 48kHz · 1080×1350 · 5~23초 · 약 0.8Mbps → **규격 점검 전부 통과**. 성공한 12-03 영상과 같은 규격.
+- Meta 오류 문서: 2207032 = "Create media fail, please try to re-create media"(새 컨테이너로 재시도 권장).
+- `error code 0`: Make 커뮤니티에 같은 증상(영상이 들어간 캐러셀) 보고만 있고 공식 원인·해결책 없음.
+- 결론: 원인 미확정. 규격 문제는 아닐 가능성이 높다. 대응 후보 = 시간 두고 새 컨테이너 재시도 → 실패 시 PNG 캐러셀 대체(D-2 결정 필요).
+- 부수 발견: 12-04 게시물 영상이 yuvj420p(풀 레인지) — 경고(B-9).
+
+### 데이터 변경
+- `posts/2026-12-05-claude-projects-new/content.json`: 슬라이드별 role·title·body·source 추가. 내용은 `tools/rec/build_car.py` 원문 그대로이고, 게시된 PNG 7장과 순서를 눈으로 대조했다.
+- 같은 폴더 `blog.html` 생성(이미지 주소는 main 커밋 `3e2f2a4` 고정). 이 환경에서는 jsDelivr 접속이 막혀 이미지 주소가 실제로 열리는지는 확인하지 못했다.
+- 4개 게시물에 `topic` 키 추가.
+
+### 품질 게이트 판정 변화
+| 게시물 | 이전 | 지금 | 이유 |
+|---|---|---|---|
+| 2026-12-05-claude-projects-new | PASS 24.6 | PASS 25.0 | 슬라이드 글이 생겨 본문 검사가 가능해졌고, 기능 이름 인정으로 통과 |
+| 2026-12-03-modu-ai | HOLD | HOLD | 본문 2·4번 장에 숫자·기능 이름 없음, ⚠️/📋 없음 |
+| 2026-12-04-claude-watch-pm | HOLD | HOLD | 본문 3·4번 장 |
+| drafts/2026-12-05-claude-project | HOLD | HOLD | 본문 4번 장 |

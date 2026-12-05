@@ -91,3 +91,10 @@ def test_title_formulas():
     assert quality.title_formulas("이번 주 AI 소식 5가지") == ["숫자 목록"]
     assert "무료·공짜" in quality.title_formulas("무료로 쓰는 법")
     assert quality.title_formulas("평범한 제목") == []
+
+
+def test_feature_names_count_as_concrete():
+    """LEARNINGS 1장: 기능 이름도 구체 사실. 따옴표·메뉴 경로로 쓴 이름을 인정한다."""
+    assert quality.has_concrete({"title": "지침은 한 번만", "body": "설정 › 메모리에 적어 두면 돼요"})
+    assert quality.has_concrete({"title": "x", "body": "'클래식 프로젝트'가 돼요"})
+    assert not quality.has_concrete({"title": "손목에서 말로 대화", "body": "음성으로 바로 시작해요"})

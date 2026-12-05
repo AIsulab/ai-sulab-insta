@@ -1,8 +1,6 @@
 """기존 1.x 스크립트 회귀 테스트: 2.0 작업이 기존 게시 흐름(payload.py·blog.py·build.caption)을 깨지 않는지."""
 import json
 
-import pytest
-
 import blog
 import build
 import payload
@@ -29,17 +27,27 @@ def test_build_caption_regenerates_identically(repo_post):
 def test_blog_for_guide_theme(repo_post):
     p = repo_post("drafts/2026-12-05-claude-project")
     title, body = blog.build(p.path, COMMIT)
-    assert title == "클로드에 나만의 ==전용 AI== 만드는 법"  # 기존 동작: 강조 표시가 제목에 남음 (TASKS.md B-4)
-    assert body.count("<h2>") == 5
+    assert title == "클로드에 나만의 전용 AI 만드는 법"  # B-4 수정: 강조 표시 제거
+    assert body.count("<h2>") == 5 and "==" not in body
 
 
-def test_blog_crashes_for_recorded_theme(repo_post):
-    """알려진 버그(TASKS.md B-2): recorded 테마는 표지 슬라이드에 title 이 없어 blog.py 가 KeyError 로 멈춘다.
-    그래서 posts/2026-12-05-claude-projects-new 에는 blog.html 이 없고 네이버 블로그 게시가 막힌다.
-    고치면 이 테스트를 '섹션이 만들어진다'로 바꾼다."""
+def test_blog_for_recorded_theme(repo_post):
+    """B-2 수정: recorded 테마는 최상위 title + 슬라이드 role/title/body 로 블로그를 만든다."""
     p = repo_post("posts/2026-12-05-claude-projects-new")
-    with pytest.raises(KeyError):
-        blog.build(p.path, COMMIT)
+    title, body = blog.build(p.path, COMMIT)
+    assert title == "클로드 프로젝트가 완전히 바뀌었어요"
+    assert body.count("<h2>") == 5 and "==" not in body
+    assert "<h2>2. 한 번 말했더니 스레드 3개가 동시에</h2>" in body
+    assert "/slides/03.png" in body
+
+
+def test_blog_recorded_without_slide_text_has_no_sections(make_post):
+    """슬라이드 글이 없는 옛 녹화 원고도 멈추지 않고 표지·요약만 만든다."""
+    data = {"id": "2026-12-10-rec", "theme": "recorded", "title": "녹화 ==제목==", "category": "AI NEWS",
+            "source": "출처 · X(2026.12.09)", "caption_ko": "훅\n\n요약", "hashtags": "#a",
+            "slides": [{"type": "video", "file": "slides/01.mp4"}, {"type": "video", "file": "slides/02.mp4"}]}
+    title, body = blog.build(make_post(data).path, COMMIT)
+    assert title == "녹화 제목" and "<h2>" not in body
 
 
 def test_content_json_ids_match_folders(repo_post):

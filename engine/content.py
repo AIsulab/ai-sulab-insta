@@ -71,7 +71,8 @@ class Post:
 
     @property
     def body_slides(self):
-        return [s for s in self.slides if s.get("type") == "body"]
+        # recorded 테마는 type=video 이고 role=body 로 본문 장을 표시한다
+        return [s for s in self.slides if s.get("type") == "body" or s.get("role") == "body"]
 
     @property
     def caption_ko(self):

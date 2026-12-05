@@ -7,6 +7,7 @@
   python3 -m engine status                               게시물 × 채널 상태표 + 품질 판정
   python3 -m engine can-publish posts/<폴더> <채널>       중복·재시도 가능 여부
   python3 -m engine record posts/<폴더> <채널> <상태> [--url U] [--error E] [--run-id R]
+  python3 -m engine media posts/<폴더> [--channel instagram_reel]  영상 규격 점검(ffprobe)
   python3 -m engine usage [--month YYYY-MM]              모델 사용량·비용
   python3 -m engine brands                               등록된 브랜드
 공통 옵션: --brand <id> (기본 ai-sulab)
@@ -125,6 +126,21 @@ def cmd_usage(a, b):
     return 0 if st != "block" else 4
 
 
+def cmd_media(a, b):
+    from . import media
+    res = media.check_post(a.post, a.channel)
+    bad = 0
+    for r in res:
+        mark = "FAIL" if r["errors"] else ("WARN" if r["warnings"] else "OK  ")
+        print(f"{mark} {r['file']}")
+        for e in r["errors"]:
+            print("   ✗", e)
+        for w in r["warnings"]:
+            print("   !", w)
+        bad += bool(r["errors"])
+    return 1 if bad else 0
+
+
 def cmd_brands(a, b):
     for x in brand_mod.list_brands():
         print(x)
@@ -145,6 +161,8 @@ def main(argv=None):
     p = sp.add_parser("record"); p.add_argument("post"); p.add_argument("channel"); p.add_argument("status", choices=ledger.STATUSES)
     p.add_argument("--url"); p.add_argument("--error"); p.add_argument("--run-id"); p.set_defaults(f=cmd_record)
     p = sp.add_parser("usage"); p.add_argument("--month"); p.set_defaults(f=cmd_usage)
+    p = sp.add_parser("media"); p.add_argument("post")
+    p.add_argument("--channel", default="instagram_carousel", choices=["instagram_carousel", "instagram_reel"]); p.set_defaults(f=cmd_media)
     p = sp.add_parser("brands"); p.set_defaults(f=cmd_brands)
     a = ap.parse_args(argv)
     b = brand_mod.load_brand(a.brand)

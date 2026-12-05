@@ -21,13 +21,14 @@
 
 | ID | 내용 | 근거 | 담당 | 상태 |
 |---|---|---|---|---|
-| B-1 | 인스타 영상 캐러셀 업로드 실패(`Media upload has failed with error code 0`, 12-05 2회; 12-03 `2207032` 1회) | Make 실행 기록 | GEM(R-2)→CDX | ⬜ |
-| B-2 | `blog.py` 가 recorded 테마에서 KeyError('title') — 12-05 게시물 blog.html 없음 → 네이버 블로그 게시 불가 | tests/test_legacy_scripts.py | CDX | ⬜ |
+| B-1 | 인스타 영상 캐러셀 업로드 실패(`Media upload has failed with error code 0`, 12-05 2회; 12-03 `2207032` 1회) | Make 실행 기록 | GEM(R-2)→CDX | 🟡 조사: 12-05 영상 7개 모두 규격 통과(engine media) → 규격 원인 아님. 2207032 는 Meta 문서상 '컨테이너 다시 생성' 권장 오류, code 0 은 해결책 없는 커뮤니티 사례뿐. 대응은 D-2 결정 대기 |
+| B-2 | `blog.py` 가 recorded 테마에서 KeyError('title') — 12-05 게시물 blog.html 없음 → 네이버 블로그 게시 불가 | tests/test_legacy_scripts.py | CC | ✅ 수정(슬라이드 role/title/body 지원) + 12-05 blog.html 생성(브랜치) |
 | B-3 | 유튜브: Make HTTP 파일 크기 초과로 reel.mp4 실패 → 수동 reel_small.mp4 | Make 실행 기록 | CDX | ⬜ (build 단계에서 작은 파일 자동 생성 필요) |
-| B-4 | `blog.py` 제목·소제목에 `==강조==` 표시가 그대로 남음 | test_blog_for_guide_theme | CDX | ⬜ |
-| B-5 | AUTOMATION.md 3장이 가이드 예시를 `posts/2026-12-05-claude-project` 로 안내하지만 실제 위치는 `drafts/` | 파일 구조 | CL | ⬜ |
+| B-4 | `blog.py` 제목·소제목에 `==강조==` 표시가 그대로 남음 | test_blog_for_guide_theme | CC | ✅ 수정 |
+| B-5 | AUTOMATION.md 3장이 가이드 예시를 `posts/2026-12-05-claude-project` 로 안내하지만 실제 위치는 `drafts/` | 파일 구조 | CC | ✅ 수정 |
 | B-6 | `posts/2026-12-04-claude-watch-pm` 에 published.json 없음 — 게시 여부 불명 | 저장소 | 대표/CL | ⬜ 확인 필요 |
 | B-7 | `render.py` 뉴스 비주얼 6종·표지 기본 배경, `reel2.py` 뉴스 훅이 '모두의 AI' 내용으로 하드코딩 → 새 뉴스는 guide 테마로 우회 중 | 코드 | CDX | ⬜ (P2-6) |
+| B-9 | 12-04 게시물 영상이 yuvj420p(풀 레인지) — 업로드 호환성 경고 | engine media | CDX | ⬜ (render.py 인코딩 옵션 확인) |
 | B-8 | `tools/rec/` 가 대표 PC 경로(`/c/Users/DESKSUB/...`)·Aside REPL 에 묶여 클라우드 재현 불가 | 코드 | CDX | ⬜ |
 
 ## 보안
@@ -46,11 +47,12 @@
 | P1-2 | engine: content 스키마·dedup·quality·channels·ledger·providers·CLI | CC | ✅ 단위 테스트 | TEST_REPORT T-1~T-4 |
 | P1-3 | 기존 스크립트 회귀·렌더 스모크 테스트 | CC | ✅ | T-5, T-6 |
 | P1-4 | GitHub Actions `engine-ci` 첫 실행 확인 | CC | ✅ | TEST_REPORT T-7 |
-| P1-5 | ig_carousel 실패 대응(원인 조사 → 영상 규격 조정 또는 PNG 대체) | GEM→CDX | ⬜ | B-1, D-2 |
+| P1-5 | ig_carousel 실패 대응(원인 조사 → 영상 규격 조정 또는 PNG 대체) | CC→CDX | 🟡 | 규격 점검 `engine media` 추가, 원인 규격 아님 확인. 남은 것: 새 컨테이너 재시도·PNG 대체(D-2) |
 | P1-6 | 미디어 저장 구조 결정·이전 계획 | 대표→CDX | ⛔ D-3 | |
-| P1-7 | B-2·B-4 수정(blog.py) + recorded 테마 슬라이드 글 content.json 저장 | CDX | ⬜ | |
+| P1-7 | B-2·B-4 수정(blog.py) + recorded 테마 슬라이드 글 content.json 저장 | CC | ✅ | test_legacy_scripts |
 | P1-8 | 운영 예약 작업에 AUTOMATION.md 9장 적용 | 대표 승인 | ⛔ D-1 | |
-| P1-9 | 기존 게시물에 `topic` 키 보강 | CL | ⬜ | |
+| P1-9 | 기존 게시물에 `topic` 키 보강 | CC | ✅ | 4건 |
+| P1-11 | 게시 전 영상 규격 점검(`engine media`) | CC | ✅ 단위 테스트 | TEST_REPORT T-8 |
 | P1-10 | 해시태그 상한 근거 확인 후 브랜드 설정 반영 | GEM(R-1) | ⬜ | |
 
 ## Phase 2 이후 (요약, ROADMAP.md 참고)

@@ -43,8 +43,8 @@
 | 카드뉴스/움직이는 캐러셀 렌더러 (`render.py`, `guide.py`) | ✅ | 이 세션에서 PNG 재렌더 성공(TEST_REPORT T-5). 뉴스 테마 비주얼·표지는 '모두의 AI' 전용 하드코딩 |
 | 릴스 렌더러 (`reel2.py`) | ✅(운영 산출물 존재) | 게시된 reel.mp4 존재. 이 세션에서는 재렌더 안 함. 훅 장면이 '모두의 AI' 하드코딩 |
 | 실제 화면 녹화 캐러셀 (`tools/rec/`) | 🟡 | 대표 PC(Windows·Aside) 경로 하드코딩, 클라우드 재현 불가 |
-| 블로그 원고 (`blog.py`) | 🟡 | guide/news 테마만 동작. recorded 테마에서 KeyError(버그 B-2), 제목에 `==` 남음(B-4) |
-| 인스타 캐러셀 게시 (Make ig_carousel) | 🟡 | 12-03 성공, **12-05 영상 캐러셀 2회 실패**(error code 0) |
+| 블로그 원고 (`blog.py`) | 🟡 | 2.0 브랜치에서 recorded 테마 오류(B-2)·`==` 잔존(B-4) 수정, 테스트 통과. main 미반영 |
+| 인스타 캐러셀 게시 (Make ig_carousel) | 🟡 | 12-03 성공, **12-05 영상 캐러셀 2회 실패**(error code 0). 영상 규격은 정상(`engine media`) → 원인 미확정 |
 | 인스타 릴스·페이스북 릴스·유튜브 쇼츠 (Make) | ✅ | 12-05 게시 주소 기록(published.json). 유튜브는 파일 크기 제한으로 reel_small.mp4 |
 | X·스레드·틱톡·네이버 블로그 (Aside) | 🟡 | 지시문(prompts/aside-operator.md) 존재, 게시 기록 파일 없음. 12-03 X·스레드 삭제 후 재게시 대기 |
 | 워드프레스 | ⬜ | sulab.shop DNS 없음(Make 실행 기록 ENOTFOUND) |

@@ -39,7 +39,7 @@ Aside(대표 PC 브라우저 에이전트, prompts/aside-operator.md) → 네이
 | `reel2.py` (245줄) | 9:16 릴스: 장면 구성, xfade 전환, numpy 합성 배경음·효과음 | **재사용**. `scene_hook` 뉴스 훅이 하드코딩(12.15 카드) |
 | `reel.py` | 1.0 릴스(캐러셀 이어 붙이기) | 대체됨(보관) |
 | `build.py` | 캡션 + render + reel2 한 번에 | **재사용**. recorded 테마는 지원 안 함 |
-| `blog.py` | content.json → blog.html | **재사용·보완 필요**: recorded 테마 KeyError(B-2), `==` 표시 잔존(B-4) |
+| `blog.py` | content.json → blog.html | **재사용**. 2.0 브랜치에서 recorded 테마(B-2)·`==` 잔존(B-4) 수정 |
 | `payload.py` | Make 캐러셀 입력(JSON) | **재사용**. 2.0 `engine/channels.py` 가 같은 규칙으로 8채널 확장 |
 | `tools/rec/*` | 실제 화면 녹화(Aside REPL·Windows 경로) → 캐러셀·릴스 합성 | 대표 PC 전용. 클라우드화는 Phase 2 이후 |
 | `references/` | 레퍼런스 분석 노트, 품질 점검표(LEARNINGS.md 4장) | **기준 문서로 유지**. 점검표를 엔진이 자동 판정(일부) |
@@ -90,6 +90,7 @@ engine/
   channels.py   8채널 규격·변환(dry-run 게시안), X 가중 글자 수
   ledger.py     채널별 게시 상태·재시도·중복 게시 방지, published.json 호환
   providers.py  모델 공급자 인터페이스·Mock·사용량/예산
+  media.py      게시 전 영상 규격 점검(ffprobe: 코덱·색 범위·HDR·화면비·길이·비트레이트·용량)
   __main__.py   CLI (validate/check/plan/status/can-publish/record/usage/brands)
 기존 렌더러(render/guide/reel2/build/blog/payload)  ← 엔진이 감싸서 호출, 수정 최소화
 ```
@@ -117,6 +118,7 @@ engine/
 **content.json** (기존 그대로 + 선택 필드)
 - 공통: `id`(=폴더명), `theme`(news|guide|recorded), `pillar`(NEWS|GUIDE|PROMPT|WEEKLY), `category`, `source`, `slides[]`, `caption_ko`, `caption_en`, `caption_footer`, `hashtags`
 - 2.0 추가(선택, 하위 호환): `topic` — 중복 판정 키, 예 `"claude/projects"`. 새 원고에는 넣는다.
+- recorded 테마 슬라이드: `type: video`, `file` 에 더해 `role`(cover|body|cta)·`num`·`title`·`body`·`source` — 영상 속 글을 그대로 적는다(블로그·품질 검사용).
 
 **publish_state.json** (2.0 신규, 게시물 폴더)
 ```json

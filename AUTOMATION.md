@@ -56,7 +56,7 @@
 
 ## 3. 원고 쓰기 — `posts/<YYYY-MM-DD>-<영문 슬러그>[-pm]/content.json`
 
-예시 두 개를 그대로 본떠 쓴다: 뉴스 `posts/2026-12-03-modu-ai/content.json`, 가이드 `posts/2026-12-05-claude-project/content.json`.
+예시 두 개를 그대로 본떠 쓴다: 뉴스 `posts/2026-12-03-modu-ai/content.json`, 가이드 `drafts/2026-12-05-claude-project/content.json`.
 
 - 장 수: 표지 1 + 본문 4~6 + 마무리 1 (최대 8장).
 - 제목: 숫자·혜택·대상 중 하나를 넣고, 핵심어 하나를 `==핵심어==`로 감싼다. 2줄 이내.
@@ -139,7 +139,10 @@ python3 build.py posts/<폴더>        # caption.txt, slides/NN.png·mp4, reel.m
    ```
    python3 -m engine plan posts/<폴더> --commit <커밋>   # 8채널 게시안(dry-run), 글자 수·첨부·중복 게시 여부
    python3 -m engine can-publish posts/<폴더> <채널>     # NO 면 그 채널은 실행하지 않는다
+   python3 -m engine media posts/<폴더>                  # 캐러셀 영상 규격(FAIL 이면 다시 인코딩 후 게시)
+   python3 -m engine media posts/<폴더> --channel instagram_reel
    ```
+   - 녹화(recorded) 테마는 슬라이드마다 `role`(cover/body/cta)·`title`·`body`·`source` 를 content.json 에 함께 적는다(블로그·품질 검사용).
 4. Make 실행마다 결과를 기록한다(실패도 기록):
    ```
    python3 -m engine record posts/<폴더> instagram_reel pending --run-id <Make 실행 ID>

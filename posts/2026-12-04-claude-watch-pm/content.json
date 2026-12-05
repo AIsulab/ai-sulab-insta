@@ -106,5 +106,6 @@
   "caption_ko": "이제 손목에서 클로드랑 말로 대화해요 ⌚\n\nAnthropic이 12월 1일 Claude for Apple Watch를 내놨어요. 무료 플랜 포함 모든 플랜에서 쓸 수 있고, 워치에서 바로 음성 대화를 시작하거나 최근 대화를 이어서 할 수 있어요.\n\n아이폰 Claude 앱을 최신 버전으로 올리고 로그인한 뒤, 아이폰 근처에서 워치의 Claude를 열면 끝이에요. 워치에 앱이 없으면 아이폰 'Watch' 앱에서 설치하면 돼요.\n\n⚠️ 알아 둘 것\n· watchOS 26 이상이 필요해요.\n· 약 14일마다 아이폰 근처에서 다시 로그인해야 해요.\n· 캘린더·미리 알림은 읽기만 되고, 워치에서 만들거나 고칠 수는 없어요.\n· 기업(Enterprise) 플랜은 기본으로 꺼져 있어 관리자가 켜야 해요.\n\n📋 복사용\nsupport.claude.com → 'Use Claude for Apple Watch'",
   "caption_en": "Claude is now on Apple Watch ⌚\n\nAnthropic launched Claude for Apple Watch on Dec 1. It works on every plan including Free, starts straight into voice mode, lets you approve tool actions from your wrist, and runs without your iPhone nearby over Wi‑Fi or cellular. Requires watchOS 26+.",
   "caption_footer": "Editor ・ SULAB\nSource ・ Anthropic Help Center, MacRumors\nContent curated by @ai.sulab",
-  "hashtags": "#클로드 #Claude #애플워치 #AppleWatch #AI뉴스 #AI툴 #인공지능 #수랩"
+  "hashtags": "#클로드 #Claude #애플워치 #AppleWatch #AI뉴스 #AI툴 #인공지능 #수랩",
+  "topic": "claude/apple-watch"
 }

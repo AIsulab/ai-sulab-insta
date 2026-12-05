@@ -31,6 +31,12 @@ TITLE_FORMULAS = {
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 PHONE_RE = re.compile(r"01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}")
 HANDLE_OK = re.compile(r"@ai\.sulab|@aisulab")
+# LEARNINGS.md 1장 '구체 사실' = 개수·날짜·금액·배수·기능 이름. 기능·메뉴 이름은 따옴표나 메뉴 경로(›)로 쓴다.
+CONCRETE_RE = re.compile(r"\d|['‘\"“][^'’\"”\n]{2,30}['’\"”]|›")
+
+
+def has_concrete(s):
+    return bool(CONCRETE_RE.search(s.get("title", "") + "\n" + s.get("body", "")))
 
 
 def _clamp(x):
@@ -89,8 +95,8 @@ def score_practicality(post):
         pts += 1; why.append("따라 하는 단계")
     bodies = post.body_slides
     if bodies:
-        ratio = sum(bool(re.search(r"\d", s.get("title", "") + s.get("body", ""))) for s in bodies) / len(bodies)
-        pts += 1.5 * ratio; why.append(f"숫자 있는 본문 장 {ratio:.0%}")
+        ratio = sum(has_concrete(s) for s in bodies) / len(bodies)
+        pts += 1.5 * ratio; why.append(f"숫자·기능 이름 있는 본문 장 {ratio:.0%}")
     elif re.search(r"\d", cap):
         pts += 1; why.append("캡션에 구체 숫자")
     return _clamp(pts), ", ".join(why) or "실천 정보 부족"
@@ -153,8 +159,9 @@ def checklist(post, hits, banned):
 
     out = [item(1, "표지 제목 공식 + 숫자/결과", "pass" if title_formulas(title) else "fail", "/".join(title_formulas(title)))]
     if bodies:
-        miss = [s.get("num") for s in bodies if not re.search(r"\d", s.get("title", "") + s.get("body", ""))]
-        out.append(item(2, "본문 장마다 숫자·구체 사실", "fail" if miss else "pass", f"숫자 없는 장: {miss}" if miss else ""))
+        miss = [s.get("num") for s in bodies if not has_concrete(s)]
+        out.append(item(2, "본문 장마다 숫자·구체 사실", "fail" if miss else "pass",
+                        f"숫자·기능 이름 없는 장: {miss}" if miss else ""))
     else:
         out.append(item(2, "본문 장마다 숫자·구체 사실", "manual", "녹화 테마: 영상 확인 필요"))
     if post.theme == "recorded":
