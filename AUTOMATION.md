@@ -1,5 +1,9 @@
 # AI SULAB 매일 자동 운영 설명서
 
+> **문서 상태 (2026-12-05)**: 이 문서는 지금 운영 중인 **1.x 매일 운영 설명서**이며 내용은 그대로 유효하다.
+> 2.0 엔진(`engine/`)을 운영에 연결하는 방법은 맨 아래 **9장**에 있다. 9장은 대표 승인 전까지 *선택 절차*이며 기존 1~8장을 바꾸지 않는다.
+> 전체 기준은 PROJECT_MASTER.md, 공통 AI 규칙은 AGENTS.md.
+
 이 문서 하나만 읽으면 누구든(Claude, 지피니, AGY) 같은 품질로 하루 게시물을 만들고 올릴 수 있게 쓴 운영 설명서다.
 계정: 인스타 @ai.sulab · 유튜브 @ai-sulab · 페이스북 페이지 '수튜디오' · X @aisulab · 스레드 @ai.sulab · 틱톡 · 네이버 블로그 이리스월드(AI 활용 카테고리)
 
@@ -118,3 +122,31 @@ python3 build.py posts/<폴더>        # caption.txt, slides/NN.png·mp4, reel.m
 - 인스타·페이스북 연결은 2027-02-01 만료 → 1월 말에 재연결.
 - 저장소: github.com/AIsulab/ai-sulab-insta (jsDelivr로 공개 배포)
 - Aside 지시문: `prompts/aside-operator.md`
+
+## 9. 2.0 엔진 연결 (Phase 1 — 운영 적용은 대표 승인 후)
+
+현재 상태: 🟡 엔진 코드·단위 테스트 완료(`claude/engine-2.0` 브랜치), **운영 예약 작업에는 아직 연결하지 않음.**
+승인되면 4~6장 사이에 아래 단계를 끼워 넣는다. 모든 명령은 저장소 루트에서 실행한다.
+
+1. 원고 작성 직후(3장 끝): `content.json` 에 `"topic": "<제품>/<기능>"` 을 넣는다(중복 판정 키).
+2. 만들기 전(4장 앞):
+   ```
+   python3 -m engine check posts/<폴더> --write    # PASS=0, HOLD=2 → quality.json 저장
+   ```
+   - HOLD: 만들지도 게시하지도 않는다. 원고와 quality.json 만 커밋하고 차단 사유를 보고한다(5장 보류 규칙과 같음).
+   - PASS: 출력의 "사람 확인 필요" 항목을 직접 확인하고 보고에 적는다.
+3. 게시 전(6장 3번 앞):
+   ```
+   python3 -m engine plan posts/<폴더> --commit <커밋>   # 8채널 게시안(dry-run), 글자 수·첨부·중복 게시 여부
+   python3 -m engine can-publish posts/<폴더> <채널>     # NO 면 그 채널은 실행하지 않는다
+   ```
+4. Make 실행마다 결과를 기록한다(실패도 기록):
+   ```
+   python3 -m engine record posts/<폴더> instagram_reel pending --run-id <Make 실행 ID>
+   python3 -m engine record posts/<폴더> instagram_reel success --url <게시 주소>
+   python3 -m engine record posts/<폴더> instagram_carousel failed --error "<오류 메시지>"
+   ```
+   - 채널 이름: instagram_carousel, instagram_reel, facebook_reel, youtube_short, x, threads, tiktok, naver_blog, wordpress
+   - success 는 published.json 에도 기존 형식으로 반영된다(인스타 성공 때만 새로 만듦 → Aside 트리거 보호). publish_state.json 도 커밋한다.
+5. 하루 상태 확인: `python3 -m engine status`
+

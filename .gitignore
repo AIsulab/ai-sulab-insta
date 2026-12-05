@@ -1,3 +1,5 @@
 node_modules/
 posts/*/slides/*.html
 __pycache__/
+.pytest_cache/
+data/usage/
