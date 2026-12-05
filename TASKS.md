@@ -45,7 +45,7 @@
 | P1-1 | 문서 10종 + 공통 규칙 단일화 | CC | ✅ | 이 브랜치 |
 | P1-2 | engine: content 스키마·dedup·quality·channels·ledger·providers·CLI | CC | ✅ 단위 테스트 | TEST_REPORT T-1~T-4 |
 | P1-3 | 기존 스크립트 회귀·렌더 스모크 테스트 | CC | ✅ | T-5, T-6 |
-| P1-4 | GitHub Actions `engine-ci` 첫 실행 확인 | CC | 🟡 | TEST_REPORT T-7 |
+| P1-4 | GitHub Actions `engine-ci` 첫 실행 확인 | CC | ✅ | TEST_REPORT T-7 |
 | P1-5 | ig_carousel 실패 대응(원인 조사 → 영상 규격 조정 또는 PNG 대체) | GEM→CDX | ⬜ | B-1, D-2 |
 | P1-6 | 미디어 저장 구조 결정·이전 계획 | 대표→CDX | ⛔ D-3 | |
 | P1-7 | B-2·B-4 수정(blog.py) + recorded 테마 슬라이드 글 content.json 저장 | CDX | ⬜ | |

@@ -54,7 +54,7 @@
 | 모델 실험·비용 관리 | ⬜→🟡 | **providers 인터페이스·사용량 기록 구현(Mock 만)**, 실제 모델 어댑터 없음 |
 | 대시보드·장애 알림 | ⬜ | `python3 -m engine status` 텍스트 표만 있음 |
 | 멀티 브랜드 | 🟡 | `config/brands/<id>.json` 구조 구현, 브랜드 1개 |
-| CI (GitHub Actions) | 🟡 | 기존에는 워크플로 없음 → 테스트 전용 `engine-ci.yml` 추가, GitHub 에서 실행 결과 확인 필요 |
+| CI (GitHub Actions) | ✅ | 기존에는 워크플로 없음 → 테스트 전용 `engine-ci.yml` 추가, 첫 실행 success (TEST_REPORT T-7) |
 
 ## 4. 목표 상태 (2.0 완성 시)
 

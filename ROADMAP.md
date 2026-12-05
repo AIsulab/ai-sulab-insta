@@ -32,7 +32,7 @@
 5. [x] 게시 기록: pending 재시도 차단, 실패 횟수 한도, published.json 호환 — 테스트
 6. [x] 모델 공급자 인터페이스 + Mock + 사용량·예산 상태 — 테스트
 7. [x] 기존 스크립트 회귀 테스트(payload·build.caption·blog) + 렌더 스모크(PNG)
-8. [ ] **GitHub Actions `engine-ci` 첫 실행 녹색 확인** (푸시 후 확인 — TEST_REPORT 참고)
+8. [x] GitHub Actions `engine-ci` 첫 실행 녹색 (unit·render-smoke, TEST_REPORT T-7)
 9. [ ] 대표 승인 후 운영 예약 작업에 `engine check`(HOLD 시 게시 중단)·`engine plan` 단계 추가 — **운영 변경이라 승인 필요**
 10. [ ] 실제 1회 운영에서 `engine record` 로 publish_state.json 기록 확인
 
