@@ -3,7 +3,9 @@
 사용법:
   python3 payload.py posts/<게시물 폴더> <커밋 해시>            # 영상 캐러셀(slides/NN.mp4)
   python3 payload.py posts/<게시물 폴더> <커밋 해시> --images   # 이미지 캐러셀(slides/NN.jpg)
-- 파일은 jsDelivr 공개 주소(커밋 고정)로 넘긴다.
+- 파일은 GitHub 원본(raw.githubusercontent.com, 커밋 고정) 주소로 넘긴다.
+  2026-12-10 확인: 같은 JPEG 이 jsDelivr 주소로는 인스타가 "Only photo or video can be accepted"(9004)로 거부했고,
+  raw.githubusercontent.com 주소로는 바로 게시됐다. 영상 캐러셀의 "error code 0" 도 같은 원인으로 본다.
 - thumb_offset=3000: 애니메이션이 끝난 3초 장면을 썸네일로 쓴다
   (0초는 글자가 나오기 전이라 피드에서 까맣게 보인다).
 - --images: 영상 캐러셀이 "Media upload has failed with error code 0"으로 실패할 때 쓰는 대체 경로.
@@ -16,7 +18,7 @@ REPO = "AIsulab/ai-sulab-insta"
 
 def build(post_dir, commit, images=False):
     post = pathlib.Path(post_dir)
-    base = f"https://cdn.jsdelivr.net/gh/{REPO}@{commit}/{post.as_posix()}/slides"
+    base = f"https://raw.githubusercontent.com/{REPO}/{commit}/{post.as_posix()}/slides"
     if images:
         files = [{"media_type": "IMAGE", "image_url": f"{base}/{p.name}"}
                  for p in sorted((post / "slides").glob("[0-9][0-9].jpg"))]

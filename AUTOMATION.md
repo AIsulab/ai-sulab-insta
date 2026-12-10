@@ -98,13 +98,13 @@ python3 build.py posts/<폴더>        # caption.txt, slides/NN.png·mp4·jpg, r
 1. 커밋·푸시: 작성자 `AI SULAB <211802239+AIsulab@users.noreply.github.com>`. 커밋 해시를 기록한다.
 2. `python3 blog.py posts/<폴더> <커밋>` → blog.html 생성 후 다시 커밋·푸시.
 3. Make 시나리오 10279287 "AI SULAB — 멀티채널 게시"를 채널별로 실행(입력은 `payload.py`가 만든 files + caption):
-   - `ig_carousel` : files = slides/NN.mp4 (thumb_offset 3000), caption — `python3 payload.py posts/<폴더> <커밋>`
-     - **실패하면 순서대로**(2026-12-10 결정): ① 실행 기록에서 게시 안 된 것을 확인 → ② 같은 영상 캐러셀을 다시 돌리지 말고 **이미지 캐러셀**로 올린다: `python3 payload.py posts/<폴더> <커밋> --images` (files = slides/NN.jpg) → ③ 그것도 실패하면 그때만 릴스를 피드에 공유(share_to_feed = true).
-     - 이유: 12/5·12/10 영상 캐러셀이 "Media upload has failed with error code 0"으로 4번 연속 실패. 영상 규격은 정상이고(12/3 성공본과 코덱·크기·구조 동일) 인스타가 영상 여러 개를 받다 시간 초과로 실패하는 문제로 보인다. 사진 캐러셀은 이 오류가 보고되지 않는다.
+   - `ig_carousel` : files = slides/NN.mp4 (thumb_offset 3000), caption — `python3 payload.py posts/<폴더> <커밋>` (주소는 **raw.githubusercontent.com**)
+     - **실패하면 순서대로**(2026-12-10 결정): ① 실행 기록에서 게시 안 된 것을 확인 → ② **사진 캐러셀**: `python3 payload.py posts/<폴더> <커밋> --images` (files = slides/NN.jpg) → ③ 그것도 실패하면 그때만 릴스를 피드에 공유(share_to_feed = true).
+     - 근거(12/10 제미나이 플러그인 게시): 같은 사진 캐러셀이 jsDelivr 주소로는 "Only photo or video can be accepted"(9004)로 거부됐고 raw.githubusercontent.com 주소로는 바로 성공했다. 12/5·12/10 영상 캐러셀 "error code 0" 4회 연속 실패도 jsDelivr 주소였다. 영상 캐러셀을 raw 주소로 올리는 것은 아직 실제로 확인되지 않았다.
    - `ig_reel` : video_url = reel.mp4 jsDelivr 주소, share_to_feed = false (캐러셀과 피드 중복 방지 — 캐러셀이 영상·이미지 어느 쪽으로든 올라갔으면 false), caption
    - `fb_reel` : video_url = reel.mp4, caption 첫 문단 + 해시태그
-   - `yt_short` : video_url = reel.mp4, title = 표지 제목 한 줄 + " #shorts", caption = 한국어 캡션
-   - 주소 형식: `https://cdn.jsdelivr.net/gh/AIsulab/ai-sulab-insta@<커밋>/posts/<폴더>/<파일>`
+   - `yt_short` : video_url = reel_small.mp4 의 **raw.githubusercontent.com** 주소(12/10 jsDelivr 주소는 403, raw 는 성공. Make 파일 크기 한도 때문에 작은 파일 사용), title = 표지 제목 한 줄 + " #shorts", caption = 한국어 캡션
+   - 주소 형식: 릴스(ig_reel·fb_reel)는 `https://cdn.jsdelivr.net/gh/AIsulab/ai-sulab-insta@<커밋>/posts/<폴더>/<파일>`(성공 확인), 캐러셀·유튜브는 `https://raw.githubusercontent.com/AIsulab/ai-sulab-insta/<커밋(40자)>/posts/<폴더>/<파일>`
    - 실행이 실패하면 다시 돌리기 전에 실행 기록부터 확인한다(이미 올라갔을 수 있음).
 4. 결과를 `posts/<폴더>/published.json`에 남기고 커밋: `{"instagram": "...", "reel": "...", "youtube": "...", "facebook": "...", "published_at": "..."}`
    - Aside(네이버 블로그·X·스레드·틱톡 담당)는 **published.json이 있는 폴더만** 올린다.
