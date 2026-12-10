@@ -63,7 +63,9 @@ def test_payload_images_fallback(repo_post, tmp_path):
     dst = tmp_path / "post"
     (dst / "slides").mkdir(parents=True)
     shutil.copy(src / "caption.txt", dst / "caption.txt")
-    for png in sorted((src / "slides").glob("0[12].png")):
+    from conftest import ROOT
+    real = ROOT / "posts/2026-12-04-claude-watch-pm/slides"
+    for png in sorted(real.glob("0[12].png")):
         shutil.copy(png, dst / "slides" / png.name)
     build.jpegs(dst)
     out = payload.build(dst, COMMIT, images=True)
