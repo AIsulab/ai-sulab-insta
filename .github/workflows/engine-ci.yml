@@ -1,0 +1,50 @@
+# AI SULAB Engine 2.0 — 테스트 전용 CI.
+# 게시·배포·외부 API 호출을 하지 않는다. Secrets 를 쓰지 않는다.
+name: engine-ci
+
+on:
+  push:
+    branches: ["claude/**", "engine-*", "dev/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engine-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pytest
+      - name: 엔진·기존 스크립트 단위 테스트 (렌더 스모크는 자동 건너뜀)
+        run: python -m pytest
+      - name: 저장소 게시물 스키마 검사
+        run: python -m engine validate posts/* drafts/*
+      - name: 품질 게이트 현황 (정보용, 실패로 막지 않음)
+        run: python -m engine status
+
+  render-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - run: npm ci
+      - run: pip install pytest playwright pillow numpy
+      - run: python -m playwright install --with-deps chromium
+      - name: 기존 렌더러 PNG 스모크 테스트
+        run: python -m pytest tests/test_render_smoke.py -rs
+        env: {REQUIRE_RENDER: "1"}

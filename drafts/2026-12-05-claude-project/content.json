@@ -100,5 +100,6 @@
   "caption_ko": "AI에게 내 소개를 매번 다시 하던 일, 이제 한 번이면 돼요 🗂️\n\n클로드 '프로젝트'에 내 역할·말투·글 규칙을 지침으로 적고 참고 자료를 올려 두면, 그 안에서 여는 대화는 전부 나만의 전용 비서처럼 답해요.\n\n무료 계정도 5개까지 만들 수 있어서 결제 없이 오늘 바로 시작할 수 있어요. 글쓰기·공부·콘텐츠처럼 하는 일마다 하나씩 나눠 두면 답이 섞이지 않아요.\n\n📋 복사용 지침 템플릿 3종 ([ ] 안만 바꿔 쓰세요)\n\n① 글쓰기 비서\n너는 내 글쓰기 비서야. 나는 [직업]이고, 글은 [쉬운 존댓말]로 짧게 써. 결론을 먼저 쓰고, 과장된 표현은 빼 줘.\n\n② 공부 도우미\n너는 내 [과목] 공부 도우미야. 올린 자료 안에서만 답하고, 설명은 중학생도 알 수 있게 해 줘. 요약 뒤에는 확인 문제 3개를 내 줘.\n\n③ 콘텐츠 비서\n너는 내 [인스타·블로그] 콘텐츠 비서야. 대상은 [독자]이고, 첫 줄은 궁금하게 만드는 한 문장으로 써. 올린 예전 글의 말투를 따라 해 줘.\n\n⚠️ 알아 둘 것\n· 자료가 많을 때 더 넓게 찾아 주는 기능(RAG)은 유료 플랜에서 돼요.\n· 프로젝트를 동료와 같이 쓰는 기능은 Team·Enterprise 플랜 전용이에요.\n· 회사 기밀이나 개인정보가 담긴 파일은 올리기 전에 한 번 더 확인하세요.\n\n📌 저장해 두고 새 프로젝트 만들 때 꺼내 쓰세요.",
   "caption_en": "Stop re-introducing yourself to AI every time 🗂️\n\nPut your role, tone and writing rules into a Claude Project's instructions and upload your reference files. Every chat inside that project answers like your own assistant. Free accounts can create up to five projects.",
   "caption_footer": "Editor ・ SULAB\nSource ・ Anthropic Help Center\nContent curated by @ai.sulab",
-  "hashtags": "#클로드 #Claude #AI활용 #AI꿀팁 #프롬프트 #생산성 #AI툴 #수랩"
+  "hashtags": "#클로드 #Claude #AI활용 #AI꿀팁 #프롬프트 #생산성 #AI툴 #수랩",
+  "topic": "claude/projects-howto"
 }

@@ -16,7 +16,15 @@ pip install playwright && playwright install chromium
 python3 render.py posts/<게시물 폴더> --video
 ```
 
-자세한 운영 방법은 AUTOMATION.md(작성 예정)를 참고하세요.
+자세한 운영 방법은 AUTOMATION.md 를 참고하세요.
+
+## 2.0 (Autonomous Media Engine, 개발 중 — `claude/engine-2.0` 브랜치)
+기준 문서: PROJECT_MASTER.md · 구조: ARCHITECTURE.md · 계획: ROADMAP.md · 작업: TASKS.md · AI 공통 규칙: AGENTS.md
+```
+python3 -m pytest                          # 테스트
+python3 -m engine check posts/<폴더>        # 품질 게이트
+python3 -m engine plan posts/<폴더> --commit <해시>   # 8채널 게시안(dry-run)
+```
 
 ## 릴스 v2 (reel2.py)
 `python3 reel2.py posts/<폴더>` → 9:16 전용 장면 구성, 밀기 전환, 자동 생성 배경음·효과음, 첫 프레임부터 내용 표시, 인스타 UI 안전 영역 준수. 결과: reel.mp4, reel_cover.jpg

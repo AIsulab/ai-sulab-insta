@@ -1,5 +1,9 @@
 # AI SULAB 매일 자동 운영 설명서
 
+> **문서 상태 (2026-12-11)**: 완전 자동 운영 설명서. 매일 08:00·19:00(KST) 클라우드 예약 작업이 이 문서대로 실행한다.
+> 2.0 품질 엔진(`engine/`) 검수는 **9장**에 있고 **매 회차 필수**다(2026-12-11 대표 지시: "손대지 않아도 되는 고도화된 자동화").
+> 전체 기준은 PROJECT_MASTER.md, 공통 AI 규칙은 AGENTS.md.
+
 이 문서 하나만 읽으면 누구든(Claude, 지피니, AGY) 같은 품질로 하루 게시물을 만들고 올릴 수 있게 쓴 운영 설명서다.
 계정: 인스타 @ai.sulab · 유튜브 @ai-sulab · 페이스북 페이지 '수튜디오' · X @aisulab · 스레드 @ai.sulab · 틱톡 · 네이버 블로그 이리스월드(AI 활용 카테고리)
 
@@ -52,7 +56,7 @@
 
 ## 3. 원고 쓰기 — `posts/<YYYY-MM-DD>-<영문 슬러그>[-pm]/content.json`
 
-예시 두 개를 그대로 본떠 쓴다: 뉴스 `posts/2026-12-03-modu-ai/content.json`, 가이드 `posts/2026-12-05-claude-project/content.json`.
+예시 두 개를 그대로 본떠 쓴다: 뉴스 `posts/2026-12-03-modu-ai/content.json`, 가이드 `drafts/2026-12-05-claude-project/content.json`.
 
 - 장 수: 표지 1 + 본문 4~6 + 마무리 1 (최대 8장).
 - 제목: 숫자·혜택·대상 중 하나를 넣고, 핵심어 하나를 `==핵심어==`로 감싼다. 2줄 이내.
@@ -109,7 +113,7 @@ python3 build.py posts/<폴더>        # caption.txt, slides/NN.png·mp4·jpg, r
 4. 결과를 `posts/<폴더>/published.json`에 남기고 커밋: `{"instagram": "...", "reel": "...", "youtube": "...", "facebook": "...", "published_at": "..."}`
    - Aside(네이버 블로그·X·스레드·틱톡 담당)는 **published.json이 있는 폴더만** 올린다.
 
-## 7. 기록과 개선 (매주 일요일)
+## 7. 기록과 개선 (매주 일요일, 주간 점검 예약 작업이 자동 실행)
 
 - 스프레드시트 '자동화 파이프라인' 시트에 게시물별 주제·기둥·시간·주소·저장·댓글을 적는다.
 - 기둥별 평균 저장·댓글, 가장 잘된 3건의 제목 패턴을 정리해 다음 주 주제 선택에 반영한다.
@@ -120,3 +124,24 @@ python3 build.py posts/<폴더>        # caption.txt, slides/NN.png·mp4·jpg, r
 - 인스타·페이스북 연결은 2027-02-01 만료 → 1월 말에 재연결.
 - 저장소: github.com/AIsulab/ai-sulab-insta (jsDelivr로 공개 배포)
 - Aside 지시문: `prompts/aside-operator.md`
+
+## 9. 2.0 품질 엔진 (매 회차 필수, 2026-12-11부터)
+
+모든 명령은 저장소 루트에서. 엔진은 파이썬 표준 라이브러리만 쓰므로 따로 설치할 것이 없다.
+
+1. 원고 작성 직후(3장 끝): `content.json` 에 `"topic": "<제품>/<기능>"` 을 넣는다(예: `"gemini/plugins"`). 중복 판정 키다.
+2. 만들기 전(4장 앞) 품질 검사:
+   ```
+   python3 -m engine check posts/<폴더> --write    # PASS=0, HOLD=2 → quality.json 저장
+   ```
+   - HOLD 면 **차단 사유를 원고에서 고치고 다시 검사**한다(최대 2번). 흔한 사유: 본문 장에 숫자나 '따옴표로 감싼 기능 이름' 같은 구체 사실이 없음, 캡션에 '⚠️ 알아 둘 것'·'📋 복사용' 없음, 금지 표현.
+   - 사실을 지어내서 통과시키지 않는다. 출처에서 확인한 숫자·메뉴 이름만 넣는다.
+   - 2번 고쳐도 HOLD 거나 '중복' 판정이면 그 주제는 버리고 2장 순서로 다른 주제를 고른다. 그래도 안 되면 원고와 quality.json 만 커밋하고 게시하지 않은 이유를 보고한다.
+   - PASS 면 출력의 "사람 확인 필요" 항목(출처 대조, 릴스 첫 1초 등)을 직접 확인하고 보고에 적는다.
+3. 만든 뒤(4장 끝) 영상 규격 확인: `python3 -m engine media posts/<폴더>` — FAIL 이면 build.py 를 다시 돌리고, 그래도 FAIL 이면 사진 캐러셀(6장 ②)로 올린다.
+4. (선택) 게시 기록 장부: `python3 -m engine record posts/<폴더> <채널> success|failed ...` — 채널: instagram_carousel, instagram_reel, facebook_reel, youtube_short. published.json 은 6장 4번 형식으로 직접 쓴다.
+5. 상태 확인: `python3 -m engine status`
+
+## 10. 회차 보고 형식
+
+마지막 보고는 표 하나: 주제, 게시물 폴더, 품질 점수(PASS/HOLD·총점), 커밋, 채널별 결과(성공/실패, 주소 또는 Make 실행 ID, 실패 이유, 대체 경로를 썼으면 무엇을 썼는지).

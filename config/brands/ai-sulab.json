@@ -1,0 +1,53 @@
+{
+  "id": "ai-sulab",
+  "name": "AI SULAB",
+  "display_name_ko": "수랩",
+  "description": "놓치면 손해인 AI 소식·툴·활용법을 매일 쉽게 정리하는 AI 정보 계정",
+  "tone": "쉬운 존댓말(~해요). 과장·낚시성 표현 금지. 이모지는 문단당 1개 이하.",
+  "colors": {"ink": "#0E0E0E", "accent": "#C6FF3D", "paper": "#F2F0EA", "cream": "#F4F1E8"},
+  "content_root": "posts",
+  "drafts_root": "drafts",
+  "repo": "AIsulab/ai-sulab-insta",
+  "cdn_base": "https://cdn.jsdelivr.net/gh/{repo}@{commit}/{path}",
+  "git_author": "AI SULAB <211802239+AIsulab@users.noreply.github.com>",
+  "timezone": "Asia/Seoul",
+  "schedule": {
+    "mon": ["NEWS@08:00", "GUIDE@19:00"],
+    "tue": ["NEWS@08:00", "PROMPT@19:00"],
+    "wed": ["NEWS@08:00", "GUIDE@19:00"],
+    "thu": ["NEWS@08:00", "GUIDE@19:00"],
+    "fri": ["NEWS@08:00", "PROMPT@19:00"],
+    "sat": ["GUIDE@08:00"],
+    "sun": ["WEEKLY@08:00", "GUIDE@19:00"]
+  },
+  "dedup_window_days": 14,
+  "handles": {
+    "instagram": "@ai.sulab",
+    "threads": "@ai.sulab",
+    "x": "@aisulab",
+    "youtube": "@ai-sulab",
+    "facebook": "수튜디오",
+    "tiktok": null,
+    "naver_blog": "이리스월드 (AI 활용 카테고리)",
+    "wordpress": null
+  },
+  "channels": {
+    "instagram_carousel": {"enabled": true,  "delivery": "make",   "make_module": "ig_carousel"},
+    "instagram_reel":     {"enabled": true,  "delivery": "make",   "make_module": "ig_reel"},
+    "facebook_reel":      {"enabled": true,  "delivery": "make",   "make_module": "fb_reel"},
+    "youtube_short":      {"enabled": true,  "delivery": "make",   "make_module": "yt_short"},
+    "x":                  {"enabled": true,  "delivery": "aside"},
+    "threads":            {"enabled": true,  "delivery": "aside"},
+    "tiktok":             {"enabled": true,  "delivery": "aside"},
+    "naver_blog":         {"enabled": true,  "delivery": "aside"},
+    "wordpress":          {"enabled": false, "delivery": "none", "disabled_reason": "sulab.shop 주소 미연결 (AUTOMATION.md 5장)"}
+  },
+  "make": {"zone": "eu2.make.com", "scenario_id": 10279287, "scenario_name": "AI SULAB — 멀티채널 게시"},
+  "quality": {
+    "min_total": 18,
+    "min_axis": 2,
+    "banned_phrases": ["역대급", "미쳤다", "미친 ", "충격", "DM으로 보내드려요", "DM으로 보내 드려요"],
+    "hashtags_min": 3,
+    "hashtags_max": 8
+  }
+}

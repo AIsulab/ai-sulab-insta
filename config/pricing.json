@@ -1,0 +1,10 @@
+{
+  "_note": "100만 토큰당 USD. 공식 가격 페이지에서 확인한 값만 적고 확인일·출처를 남긴다. 확인 전에는 null — 엔진은 null 단가를 추정하지 않고 '단가 미확인 호출'로 집계해 예산 경고를 띄운다.",
+  "currency": "USD",
+  "monthly_budget_usd": null,
+  "models": {
+    "anthropic/<model-id>": {"input_per_mtok": null, "output_per_mtok": null, "verified_at": null, "source": "https://www.anthropic.com/pricing"},
+    "openai/<model-id>":    {"input_per_mtok": null, "output_per_mtok": null, "verified_at": null, "source": "https://openai.com/api/pricing"},
+    "google/<model-id>":    {"input_per_mtok": null, "output_per_mtok": null, "verified_at": null, "source": "https://ai.google.dev/pricing"}
+  }
+}
