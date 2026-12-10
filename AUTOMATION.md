@@ -82,7 +82,7 @@ which ffmpeg || (apt-get update && apt-get install -y ffmpeg fonts-noto-color-em
 ```
 
 ```
-python3 build.py posts/<폴더>        # caption.txt, slides/NN.png·mp4, reel.mp4, reel_cover.jpg
+python3 build.py posts/<폴더>        # caption.txt, slides/NN.png·mp4·jpg, reel.mp4, reel_cover.jpg
 ```
 - 만든 뒤 반드시 눈으로 확인: 표지·본문 한 장씩 PNG를 열어 글자 겹침, 잘림, 빈 화면이 없는지 본다.
 - DM 자료: `dm_keyword`가 있으면 `posts/<폴더>/dm/index.html`에 약속한 자료(템플릿·프롬프트 전문)를 만든다. 나중에 DM 도구가 이 주소를 보낸다.
@@ -98,8 +98,10 @@ python3 build.py posts/<폴더>        # caption.txt, slides/NN.png·mp4, reel.m
 1. 커밋·푸시: 작성자 `AI SULAB <211802239+AIsulab@users.noreply.github.com>`. 커밋 해시를 기록한다.
 2. `python3 blog.py posts/<폴더> <커밋>` → blog.html 생성 후 다시 커밋·푸시.
 3. Make 시나리오 10279287 "AI SULAB — 멀티채널 게시"를 채널별로 실행(입력은 `payload.py`가 만든 files + caption):
-   - `ig_carousel` : files = slides/NN.mp4 (thumb_offset 3000), caption
-   - `ig_reel` : video_url = reel.mp4 jsDelivr 주소, share_to_feed = false (캐러셀과 피드 중복 방지), caption
+   - `ig_carousel` : files = slides/NN.mp4 (thumb_offset 3000), caption — `python3 payload.py posts/<폴더> <커밋>`
+     - **실패하면 순서대로**(2026-12-10 결정): ① 실행 기록에서 게시 안 된 것을 확인 → ② 같은 영상 캐러셀을 다시 돌리지 말고 **이미지 캐러셀**로 올린다: `python3 payload.py posts/<폴더> <커밋> --images` (files = slides/NN.jpg) → ③ 그것도 실패하면 그때만 릴스를 피드에 공유(share_to_feed = true).
+     - 이유: 12/5·12/10 영상 캐러셀이 "Media upload has failed with error code 0"으로 4번 연속 실패. 영상 규격은 정상이고(12/3 성공본과 코덱·크기·구조 동일) 인스타가 영상 여러 개를 받다 시간 초과로 실패하는 문제로 보인다. 사진 캐러셀은 이 오류가 보고되지 않는다.
+   - `ig_reel` : video_url = reel.mp4 jsDelivr 주소, share_to_feed = false (캐러셀과 피드 중복 방지 — 캐러셀이 영상·이미지 어느 쪽으로든 올라갔으면 false), caption
    - `fb_reel` : video_url = reel.mp4, caption 첫 문단 + 해시태그
    - `yt_short` : video_url = reel.mp4, title = 표지 제목 한 줄 + " #shorts", caption = 한국어 캡션
    - 주소 형식: `https://cdn.jsdelivr.net/gh/AIsulab/ai-sulab-insta@<커밋>/posts/<폴더>/<파일>`
