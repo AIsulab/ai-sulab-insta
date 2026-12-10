@@ -54,3 +54,21 @@ def test_content_json_ids_match_folders(repo_post):
     for rel in ("posts/2026-12-03-modu-ai", "posts/2026-12-04-claude-watch-pm"):
         p = repo_post(rel)
         assert json.loads((p.path / "content.json").read_text())["id"] == p.path.name
+
+
+def test_payload_images_fallback(repo_post, tmp_path):
+    """영상 캐러셀 실패 시 대체 경로: slides/NN.jpg 로 IMAGE 캐러셀 입력을 만든다."""
+    import shutil
+    src = repo_post("posts/2026-12-04-claude-watch-pm").path
+    dst = tmp_path / "post"
+    (dst / "slides").mkdir(parents=True)
+    shutil.copy(src / "caption.txt", dst / "caption.txt")
+    for png in sorted((src / "slides").glob("0[12].png")):
+        shutil.copy(png, dst / "slides" / png.name)
+    build.jpegs(dst)
+    out = payload.build(dst, COMMIT, images=True)
+    assert out["channel"] == "ig_carousel"
+    assert [f["media_type"] for f in out["files"]] == ["IMAGE", "IMAGE"]
+    assert out["files"][0]["image_url"].endswith("/slides/01.jpg")
+    from PIL import Image
+    assert Image.open(dst / "slides" / "01.jpg").format == "JPEG"
