@@ -13,7 +13,7 @@ def test_payload_matches_make_input(repo_post):
     out = payload.build(p.path, COMMIT)
     assert len(out["files"]) == 7
     assert out["files"][0] == {"media_type": "VIDEO", "thumb_offset": 3000,
-                               "video_url": f"https://cdn.jsdelivr.net/gh/AIsulab/ai-sulab-insta@{COMMIT}/{p.path.as_posix()}/slides/01.mp4"}
+                               "video_url": f"https://raw.githubusercontent.com/AIsulab/ai-sulab-insta/{COMMIT}/{p.path.as_posix()}/slides/01.mp4"}
     assert out["caption"].startswith("이제 손목에서 클로드랑")
 
 
