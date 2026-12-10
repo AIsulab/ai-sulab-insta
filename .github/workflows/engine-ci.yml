@@ -4,7 +4,7 @@ name: engine-ci
 
 on:
   push:
-    branches: ["claude/**", "engine-*", "dev/**"]
+    branches: ["main", "claude/**", "engine-*", "dev/**"]
   pull_request:
   workflow_dispatch:
 
@@ -24,7 +24,7 @@ jobs:
         with: {fetch-depth: 1}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install pytest
+      - run: pip install pytest pillow
       - name: 엔진·기존 스크립트 단위 테스트 (렌더 스모크는 자동 건너뜀)
         run: python -m pytest
       - name: 저장소 게시물 스키마 검사
