@@ -1,0 +1,102 @@
+{
+  "id": "2026-12-10-gemini-plugins",
+  "theme": "guide",
+  "pillar": "GUIDE",
+  "brand": "AI SULAB",
+  "tool": "제미나이",
+  "topic": "gemini/plugins",
+  "category": "AI GUIDE | 제미나이",
+  "source": "출처 · Google Workspace Updates(2026.12.10)",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "🧩",
+      "title": "제미나이에 생긴\n==플러그인== 쓰는 법"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "앱과 기능을 ==한 번에==",
+      "sub": "12월 10일 ==새로== 나왔어요",
+      "stat": "3",
+      "unit": "개",
+      "label": "처음 공개된 플러그인",
+      "chips": [
+        "Productivity suite",
+        "Travel planning",
+        "Business"
+      ],
+      "body": "플러그인은 연결 앱과 스킬을 한데 묶은 꾸러미예요.\n한 번 추가해 두면 대화에서 @로 불러 쓰면 돼요.\n처음 공개된 건 생산성·여행·비즈니스 3가지예요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "window",
+      "title": "무엇이 ==들어== 있나요",
+      "sub": "플러그인마다 ==하는 일==이 달라요",
+      "app": "Gemini · Customize",
+      "menu": [
+        "Productivity suite",
+        "Travel planning",
+        "Business"
+      ],
+      "pick": 0,
+      "panel": [
+        "아침 브리핑",
+        "==메일 정리==",
+        "주간 요약"
+      ],
+      "body": "'Productivity suite': 회의·할 일·놓친 메일을 아침에 정리해 줘요.\n'Travel planning': 항공·호텔 검색, 일정표, 짐 목록, 비자 확인.\n'Business': 경쟁 가게와 가격·리뷰를 비교하고 홍보 글을 써요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "steps",
+      "title": "추가는 ==3단계==",
+      "sub": "옆 패널에서 ==바로==",
+      "app": "Gemini",
+      "steps": [
+        "옆 패널에서 Customize 열기",
+        "Discover 탭에서 플러그인 찾기",
+        "Add 눌러 추가하기"
+      ],
+      "body": "위쪽 Search로 이름을 검색해 찾을 수도 있어요.\n필요한 앱이 아직 연결 안 됐으면 쓸 때 연결할지 물어봐요.\n만 18세 이상, 로그인한 계정에서 쓸 수 있어요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "prompt",
+      "title": "==@==로 불러 쓰기",
+      "sub": "그대로 ==복붙==하세요",
+      "app": "Gemini",
+      "prompt": "@travel planning 1월에 오사카 2박 3일 여행 일정표를 짜고, 항공권과 호텔 후보를 3개씩 찾아 줘.",
+      "body": "지금은 대화에 '@travel planning'처럼 꼭 불러야 써져요.\n플러그인 안의 스킬은 아직 고칠 수 없어요.\n예약·결제 전에는 날짜와 가격을 꼭 직접 확인하세요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "stat",
+      "title": "==활용== 예시 3가지",
+      "sub": "오늘 ==바로== 써 보기",
+      "stat": "3",
+      "unit": "개",
+      "label": "플러그인별로 하나씩",
+      "chips": [
+        "출근 브리핑",
+        "여행 준비",
+        "가게 분석"
+      ],
+      "body": "① 출근 전 오늘 회의·할 일·놓친 메일 브리핑 받기\n② 여행 일정표와 짐 목록을 한 번에 만들기\n③ 우리 가게 가격·리뷰를 경쟁 가게와 비교하기"
+    },
+    {
+      "type": "cta",
+      "title": "플러그인 하나,\n오늘 추가해 볼까요?",
+      "body": "저장해 두고 제미나이 옆 패널 Customize로 가세요 📌\n제미나이 쓰는 친구에게도 공유해 주세요"
+    }
+  ],
+  "caption_ko": "제미나이에 플러그인이 생겼어요. 앱 연결과 기능을 한 번에 묶어 @로 불러 써요 🧩\n\n구글이 12월 10일 제미나이 앱에 플러그인을 내놨어요. 연결 앱과 스킬을 묶은 꾸러미로, 생산성·여행·비즈니스 3가지가 먼저 나왔어요.\n\n1️⃣ 옆 패널에서 Customize 열기\n2️⃣ Discover 탭에서 플러그인 찾기 → Add\n3️⃣ 대화창에 @로 불러서 일 맡기기\n\n생산성 플러그인은 회의·할 일·놓친 메일 아침 브리핑과 메일 정리를, 여행 플러그인은 항공·호텔 검색부터 일정표·짐 목록까지 도와요.\n\n⚠️ 알아 둘 것\n· 만 18세 이상, 로그인한 계정에서 쓸 수 있어요.\n· 지원 언어·지역에서만 보여요. 메뉴가 안 보이면 조금 기다려 보세요.\n· 지금은 플러그인을 쓰려면 @로 꼭 불러야 해요.\n· 필요한 앱(메일·캘린더 등)은 쓸 때 연결 여부를 물어봐요.\n\n📋 복사용\n@travel planning 1월에 오사카 2박 3일 여행 일정표를 짜고, 항공권과 호텔 후보를 3개씩 찾아 줘.\n\n📌 저장해 두고, 제미나이 쓰는 친구에게 공유해 주세요.",
+  "caption_en": "Plugins arrive in the Gemini app 🧩\n\nOn Dec 10 Google added plugins: bundles of Connected Apps and skills. Three are out first (Productivity suite, Travel planning & booking, Business). Open Customize in the side panel, find one in Discover, tap Add, then call it in chat with an @ mention.",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Google Workspace Updates (2026.12.10)\nContent curated by @ai.sulab",
+  "hashtags": "#제미나이 #Gemini #구글 #AI활용 #AI툴 #생산성 #인공지능 #수랩"
+}

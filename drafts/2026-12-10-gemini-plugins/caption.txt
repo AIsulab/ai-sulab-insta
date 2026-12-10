@@ -1,0 +1,36 @@
+제미나이에 플러그인이 생겼어요. 앱 연결과 기능을 한 번에 묶어 @로 불러 써요 🧩
+
+구글이 12월 10일 제미나이 앱에 플러그인을 내놨어요. 연결 앱과 스킬을 묶은 꾸러미로, 생산성·여행·비즈니스 3가지가 먼저 나왔어요.
+
+1️⃣ 옆 패널에서 Customize 열기
+2️⃣ Discover 탭에서 플러그인 찾기 → Add
+3️⃣ 대화창에 @로 불러서 일 맡기기
+
+생산성 플러그인은 회의·할 일·놓친 메일 아침 브리핑과 메일 정리를, 여행 플러그인은 항공·호텔 검색부터 일정표·짐 목록까지 도와요.
+
+⚠️ 알아 둘 것
+· 만 18세 이상, 로그인한 계정에서 쓸 수 있어요.
+· 지원 언어·지역에서만 보여요. 메뉴가 안 보이면 조금 기다려 보세요.
+· 지금은 플러그인을 쓰려면 @로 꼭 불러야 해요.
+· 필요한 앱(메일·캘린더 등)은 쓸 때 연결 여부를 물어봐요.
+
+📋 복사용
+@travel planning 1월에 오사카 2박 3일 여행 일정표를 짜고, 항공권과 호텔 후보를 3개씩 찾아 줘.
+
+📌 저장해 두고, 제미나이 쓰는 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ Google Workspace Updates (2026.12.10)
+Content curated by @ai.sulab
+
+-
+
+Plugins arrive in the Gemini app 🧩
+
+On Dec 10 Google added plugins: bundles of Connected Apps and skills. Three are out first (Productivity suite, Travel planning & booking, Business). Open Customize in the side panel, find one in Discover, tap Add, then call it in chat with an @ mention.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#제미나이 #Gemini #구글 #AI활용 #AI툴 #생산성 #인공지능 #수랩
