@@ -1,0 +1,134 @@
+{
+  "post": "posts/2026-12-11-claude-duet",
+  "decision": "PASS",
+  "total": 26.3,
+  "max_total": 30,
+  "scores": {
+    "freshness": {
+      "score": 5,
+      "why": "가장 최근 출처 날짜와 1일 차이"
+    },
+    "accuracy": {
+      "score": 5,
+      "why": "출처 표기 있음, 출처 날짜 있음, 공식 출처 기관·문서, 캡션/슬라이드 출처 이중 표기"
+    },
+    "rarity": {
+      "score": 2.8,
+      "why": "관련 주제 2건 (최대 0.12)"
+    },
+    "practicality": {
+      "score": 5,
+      "why": "복사용/시작법 있음, 주의사항 있음, 따라 하는 단계, 숫자·기능 이름 있는 본문 장 100%"
+    },
+    "originality": {
+      "score": 4.0,
+      "why": "제목 공식: 뉴스·변화, 한 줄 훅, 금지 표현 없음"
+    },
+    "readability": {
+      "score": 4.5,
+      "why": "36자 넘는 줄 1개"
+    }
+  },
+  "blockers": [],
+  "warnings": [
+    "관련 주제: posts/2026-12-10-chatgpt-dots-pm (0.12, 공통어 ['구매', '영국', '일은', '스위스', '중요한'])",
+    "관련 주제: posts/2026-12-10-gemini-plugins (0.089, 공통어 ['플러그인', '브리핑', '연결', '아직', '10일'])"
+  ],
+  "manual_checks": [
+    "4. 출처를 직접 열어 숫자 대조 — 출처 2건 — 자동 확인 불가",
+    "5. 릴스 첫 1초 글자·훅 — reel.mp4 프레임 확인 필요",
+    "6. 릴스 자막 1.5초 이상 정지 없음 — reel.mp4 확인 필요",
+    "10. 다른 계정 문장·디자인 베끼지 않음 — 사람/모델 검수"
+  ],
+  "checklist": [
+    {
+      "no": 1,
+      "item": "표지 제목 공식 + 숫자/결과",
+      "status": "pass",
+      "note": "뉴스·변화"
+    },
+    {
+      "no": 2,
+      "item": "본문 장마다 숫자·구체 사실",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "no": 3,
+      "item": "실제 녹화 또는 '설명용 연출' 표시",
+      "status": "pass",
+      "note": "guide.py 가 자동 표시"
+    },
+    {
+      "no": 4,
+      "item": "출처를 직접 열어 숫자 대조",
+      "status": "manual",
+      "note": "출처 2건 — 자동 확인 불가"
+    },
+    {
+      "no": 5,
+      "item": "릴스 첫 1초 글자·훅",
+      "status": "manual",
+      "note": "reel.mp4 프레임 확인 필요"
+    },
+    {
+      "no": 6,
+      "item": "릴스 자막 1.5초 이상 정지 없음",
+      "status": "manual",
+      "note": "reel.mp4 확인 필요"
+    },
+    {
+      "no": 7,
+      "item": "보상 있는 댓글 유도 또는 공유 부탁",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "no": 8,
+      "item": "캡션만 읽어도 핵심(⚠️ + 📋)",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "no": 9,
+      "item": "개인정보 노출 없음(텍스트)",
+      "status": "pass",
+      "note": "화면 속 개인정보는 별도 확인"
+    },
+    {
+      "no": 10,
+      "item": "다른 계정 문장·디자인 베끼지 않음",
+      "status": "manual",
+      "note": "사람/모델 검수"
+    }
+  ],
+  "dedup": [
+    {
+      "post": "posts/2026-12-10-chatgpt-dots-pm",
+      "similarity": 0.12,
+      "level": "related",
+      "same_topic_key": false,
+      "shared_terms": [
+        "구매",
+        "영국",
+        "일은",
+        "스위스",
+        "중요한"
+      ]
+    },
+    {
+      "post": "posts/2026-12-10-gemini-plugins",
+      "similarity": 0.089,
+      "level": "related",
+      "same_topic_key": false,
+      "shared_terms": [
+        "플러그인",
+        "브리핑",
+        "연결",
+        "아직",
+        "10일"
+      ]
+    }
+  ],
+  "method": "rule-based-v1"
+}

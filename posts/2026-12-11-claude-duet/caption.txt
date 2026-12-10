@@ -1,0 +1,35 @@
+AI가 먼저 말을 거는 시대, 클로드 듀엣이 정식으로 나왔어요 🤝
+
+앤트로픽이 12월 10일 '클로드 듀엣'을 연구 미리보기에서 정식 서비스로 바꿨어요. 메일·캘린더 같은 연결 앱을 살피고, 시키지 않아도 할 일을 먼저 챙기는 에이전트예요.
+
+1️⃣ Pro·Max·Ultra·Team 플랜에서 대기 없이 사용 (Team은 12월 17일부터)
+2️⃣ 아침마다 중요한 일을 짧은 브리핑으로 받기
+3️⃣ 마켓플레이스 커넥터·플러그인 6,000개 이상 연결
+4️⃣ 메일 발송·구매 같은 중요한 일은 먼저 확인을 받음
+
+⚠️ 알아 둘 것
+· EEA·영국·스위스에서는 아직 쓸 수 없어요(지원 준비 중).
+· 연결한 계정은 몇 시간마다 확인하고, 사용량은 플랜 한도를 같이 써요.
+· 주식 거래와 계좌 간 이체는 승인해도 하지 않아요.
+· 일을 잘못 읽거나 급한 정도를 잘못 판단할 수 있으니 중요한 건 직접 확인하세요.
+
+📋 복사용
+https://claude.com/changelog/claude-duet-out-of-research-preview
+
+📌 저장해 두고, 아직 AI 비서를 안 써 본 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ Anthropic (2026.12.10)
+Content curated by @ai.sulab
+
+-
+
+Claude Duet is out of research preview 🤝
+
+On Dec 10 Anthropic made Duet, its proactive agent, generally available on Pro, Max, Ultra and Team plans (Team from Dec 17). It checks connected tools like email and calendar and picks up tasks without being asked, and checks with you before important actions. Not yet available in the EEA, UK or Switzerland.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#클로드 #Claude #클로드듀엣 #AI에이전트 #AI뉴스 #AI활용 #생산성 #수랩

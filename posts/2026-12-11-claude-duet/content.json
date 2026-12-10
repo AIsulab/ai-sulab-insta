@@ -1,0 +1,117 @@
+{
+  "id": "2026-12-11-claude-duet",
+  "theme": "guide",
+  "pillar": "NEWS",
+  "brand": "AI SULAB",
+  "tool": "클로드",
+  "topic": "claude/duet",
+  "category": "AI NEWS | 클로드",
+  "source": "출처 · Anthropic 변경 기록·블로그(2026.12.10)",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "🤝",
+      "title": "먼저 말 거는 AI,\n클로드 ==듀엣== 정식 공개"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "대기 없이 ==바로==",
+      "sub": "12월 10일 ==정식== 공개",
+      "stat": "4",
+      "unit": "개",
+      "label": "쓸 수 있는 유료 플랜",
+      "chips": [
+        "Pro",
+        "Max",
+        "Ultra",
+        "Team"
+      ],
+      "body": "듀엣이 연구 미리보기를 끝내고 12월 10일 정식 공개됐어요.\n대기자 명단 없이 4개 플랜에서 바로 써요.\n아이폰·안드로이드·맥·웹에서 쓸 수 있어요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "steps",
+      "title": "시키기 ==전에== 챙겨 줘요",
+      "sub": "연결한 앱을 ==직접== 살펴봐요",
+      "app": "Claude Duet",
+      "steps": [
+        "메일·캘린더 같은 연결 앱 확인",
+        "매일 아침 중요한 일 짧게 브리핑",
+        "일정 잡기·자료 만들기 먼저 시작"
+      ],
+      "body": "듀엣은 연결한 앱을 살피고 할 일을 먼저 챙겨요.\n매일 아침 '브리핑' 1건으로 중요한 일을 알려 줘요.\n앱을 꺼 둬도 자기 가상 컴퓨터에서 일해요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "stat",
+      "title": "연결할 수 있는 앱은 ==많아요==",
+      "sub": "마켓플레이스 ==커넥터==",
+      "stat": "6,000",
+      "unit": "개+",
+      "label": "쓸 수 있는 커넥터·플러그인",
+      "chips": [
+        "메일",
+        "캘린더",
+        "문서"
+      ],
+      "body": "클로드 마켓플레이스의 커넥터·플러그인 6,000개 이상을 써요.\n지금 쓰는 클로드의 메모리와 연결 앱이 이어져요.\n앱을 따로 내려받으면 설정은 거의 없어요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "steps",
+      "title": "중요한 건 ==물어보고== 해요",
+      "sub": "마음대로 ==결제·발송==은 안 해요",
+      "app": "Claude Duet",
+      "steps": [
+        "메일 발송·구매 전에는 먼저 확인",
+        "주식 거래·계좌 이체는 승인해도 불가",
+        "언제든 앱 연결 끊기·작업 화면 확인"
+      ],
+      "body": "메일 발송·구매 같은 중요한 일은 먼저 확인을 받아요.\n주식 거래·계좌 이체 2가지는 승인해도 하지 않아요.\n예약된 작업은 매번 묻지 않을 수 있어요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "stat",
+      "title": "먼저 ==알아 둘 것==",
+      "sub": "쓰기 전에 ==3가지==",
+      "stat": "12/17",
+      "unit": "",
+      "label": "Team 플랜은 이 날부터",
+      "chips": [
+        "EEA·영국·스위스 제외",
+        "몇 시간마다 확인",
+        "사용량 공유"
+      ],
+      "body": "Team 플랜은 12월 17일부터, 소유자가 먼저 켤 수도 있어요.\nEEA·영국·스위스는 아직 안 되고 지원을 준비 중이에요.\n연결 앱은 몇 시간마다 확인하고 사용량은 한도를 같이 써요."
+    },
+    {
+      "type": "body",
+      "num": 6,
+      "visual": "steps",
+      "title": "==활용== 예시 3가지",
+      "sub": "오늘 ==바로== 시켜 보기",
+      "app": "Claude Duet",
+      "steps": [
+        "아침 브리핑으로 오늘 일정·메일 확인",
+        "회의 일정 잡기 초안 맡기기",
+        "자료 모아 표·보고서 초안 만들기"
+      ],
+      "body": "① 아침 브리핑으로 오늘 급한 일 3가지만 먼저 확인하기\n② 약속 잡기처럼 오가는 일정 조율 맡기기\n③ 흩어진 자료를 모아 표·보고서 초안 받기"
+    },
+    {
+      "type": "cta",
+      "title": "듀엣에게\n하나 맡겨 볼까요?",
+      "body": "저장해 두고 클로드 앱에서 확인해 보세요 📌\nAI 쓰는 친구에게 공유해 주세요"
+    }
+  ],
+  "caption_ko": "AI가 먼저 말을 거는 시대, 클로드 듀엣이 정식으로 나왔어요 🤝\n\n앤트로픽이 12월 10일 '클로드 듀엣'을 연구 미리보기에서 정식 서비스로 바꿨어요. 메일·캘린더 같은 연결 앱을 살피고, 시키지 않아도 할 일을 먼저 챙기는 에이전트예요.\n\n1️⃣ Pro·Max·Ultra·Team 플랜에서 대기 없이 사용 (Team은 12월 17일부터)\n2️⃣ 아침마다 중요한 일을 짧은 브리핑으로 받기\n3️⃣ 마켓플레이스 커넥터·플러그인 6,000개 이상 연결\n4️⃣ 메일 발송·구매 같은 중요한 일은 먼저 확인을 받음\n\n⚠️ 알아 둘 것\n· EEA·영국·스위스에서는 아직 쓸 수 없어요(지원 준비 중).\n· 연결한 계정은 몇 시간마다 확인하고, 사용량은 플랜 한도를 같이 써요.\n· 주식 거래와 계좌 간 이체는 승인해도 하지 않아요.\n· 일을 잘못 읽거나 급한 정도를 잘못 판단할 수 있으니 중요한 건 직접 확인하세요.\n\n📋 복사용\nhttps://claude.com/changelog/claude-duet-out-of-research-preview\n\n📌 저장해 두고, 아직 AI 비서를 안 써 본 친구에게 공유해 주세요.",
+  "caption_en": "Claude Duet is out of research preview 🤝\n\nOn Dec 10 Anthropic made Duet, its proactive agent, generally available on Pro, Max, Ultra and Team plans (Team from Dec 17). It checks connected tools like email and calendar and picks up tasks without being asked, and checks with you before important actions. Not yet available in the EEA, UK or Switzerland.",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Anthropic (2026.12.10)\nContent curated by @ai.sulab",
+  "hashtags": "#클로드 #Claude #클로드듀엣 #AI에이전트 #AI뉴스 #AI활용 #생산성 #수랩"
+}
