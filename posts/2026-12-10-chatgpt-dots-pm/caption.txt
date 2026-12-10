@@ -1,0 +1,36 @@
+물어보기 전에 먼저 챙겨 주는 챗GPT, 닷츠 시작하는 법이에요 🔵
+
+OpenAI가 12월 2일 닷츠(dots)를 Plus·Business 플랜과 유럽·영국·스위스까지 넓혔어요. 대화하지 않는 동안에도 내가 중요하게 여기는 걸 배워 두고 일하는 능동형 비서예요.
+
+1️⃣ chatgpt.com/dots/start 열기
+2️⃣ 이메일·캘린더 같은 앱 연결
+3️⃣ 맡길 일을 말로 알려 주기
+
+메일은 초안만 쓰고 보내기 전에 내 승인을 기다려요. 구매도 매번 승인해야 하고, 하는 일은 Activity 화면에서 볼 수 있어요.
+
+⚠️ 알아 둘 것
+· Plus·Pro·Business 플랜에서 쓸 수 있어요(Enterprise는 기본 켜짐).
+· 닷도 실수할 수 있으니 중요한 결과물은 꼭 확인하세요.
+· Codex·ChatGPT Work에서 시킨 작업은 기본 사용량에 포함돼요.
+· 문자(iMessage·RCS)로 부르는 건 일부 Pro 사용자만 가능해요.
+
+📋 복사용
+매주 월요일 아침에 내 캘린더에서 이번 주 일정을 요약하고, 준비할 것 3가지를 알려 줘.
+
+📌 저장해 두고, 챗GPT 쓰는 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ OpenAI (2026.12.2)
+Content curated by @ai.sulab
+
+-
+
+ChatGPT dots, a quick start 🔵
+
+On Dec 2 OpenAI expanded dots (proactive assistants that keep working between chats) to Plus and Business plans worldwide, including the EEA, UK and Switzerland. Start at chatgpt.com/dots/start, connect your email and calendar, and tell your dot what to handle. It drafts emails for your approval and you approve every purchase.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#챗GPT #ChatGPT #닷츠 #AI활용 #AI툴 #생산성 #인공지능 #수랩
