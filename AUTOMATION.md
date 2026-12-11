@@ -44,6 +44,7 @@
 
 ## 2. 주제 고르기
 
+0. 먼저 `topics/queue.md`(대표 제보함)를 본다. 표시가 없는 후보가 이번 회차 성격(NEWS/GUIDE/PROMPT)에 맞고 공식 출처가 확인되면 그 주제를 쓰고, 그 줄에 `[사용: posts/<폴더>]` 를 붙여 함께 커밋한다. 확인이 안 되면 `[보류: 이유]` 를 붙이고 아래 순서로 넘어간다.
 1. 아래 순서로 소식을 찾는다. 앞 단계에서 마땅한 주제가 없으면 다음 단계로 넘어간다.
    - ① 최근 48시간 공식 발표: OpenAI·Anthropic·Google(Gemini)·Meta AI·Microsoft 블로그와 릴리스 노트, 네이버·카카오 공식 발표
    - ② 최근 48시간 IT 매체: The Verge AI, TechCrunch AI, 긱뉴스(GeekNews), AI타임스
