@@ -1,0 +1,36 @@
+AI에게 내 소개를 매번 다시 하던 일, 클로드 메모리로 줄일 수 있어요 🧠
+
+클로드는 대화에서 핵심 내용을 토픽별로 저장하고, 새 대화에서 이어 써요. Free·Pro·Max·Ultra 플랜은 기본으로 켜져 있어요.
+
+1️⃣ Settings > Your Claude (옛 화면은 Settings > Memory)
+2️⃣ 'Generate memory from chats' 로 메모리 켜기·끄기(일시 정지 / 초기화 선택)
+3️⃣ 'Search and reference chats' 로 지난 채팅 검색 (Pro·Max·Ultra·Team·Enterprise)
+
+채팅 하나만 끄려면 새 채팅에서 '+' > 'Memory'를 끄고 첫 메시지를 보내세요. 첫 메시지 뒤에는 바꿀 수 없어요.
+
+⚠️ 알아 둘 것
+· 채팅을 삭제해도 그 채팅에서 만든 메모리 항목은 남아요.
+· 정부 발급 ID, 금융 계좌번호 등은 저장하지 않아요. 건강·정치·종교 같은 민감 주제는 기본 제외예요.
+· 'Reset memory'는 프로젝트 메모리까지 지우고 되돌릴 수 없어요.
+· Team·Enterprise는 관리자가 기능을 제어해요.
+
+📋 복사용
+지금까지 네가 기억하고 있는 내 정보를 항목별로 정리해 줘. 틀린 건 알려 줄 테니 고쳐 줘.
+
+📌 아직 설정을 안 열어 본 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ Anthropic Help Center
+Content curated by @ai.sulab
+
+-
+
+Stop re-introducing yourself to Claude every chat 🧠
+
+Memory saves key details by topic and is on by default for Free, Pro, Max and Ultra. Toggle it in Settings > Your Claude, turn it off per chat before your first message, or use incognito.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#클로드 #Claude #AI활용 #AI꿀팁 #프롬프트 #생산성 #AI툴 #수랩

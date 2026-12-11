@@ -1,0 +1,109 @@
+{
+  "id": "2026-12-12-claude-memory",
+  "theme": "guide",
+  "pillar": "GUIDE",
+  "brand": "AI SULAB",
+  "tool": "클로드",
+  "category": "AI GUIDE | 클로드",
+  "source": "출처 · Anthropic 도움말 센터 'Chat search and memory'",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "🧠",
+      "title": "클로드가 나를 ==기억==하게\n만드는 법 3가지"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "메모리, 무료도 ==기본 ON==",
+      "sub": "대화에서 ==핵심==만 저장",
+      "stat": "4",
+      "unit": "개 플랜",
+      "label": "메모리 기본 켜짐 (Free·Pro·Max·Ultra)",
+      "chips": [
+        "Free 포함",
+        "토픽별 저장",
+        "계속 업데이트"
+      ],
+      "body": "메모리는 대화 속 핵심 내용을 저장해 다음 대화에 이어 줘요.\nFree·Pro·Max·Ultra 플랜은 기본으로 켜져 있어요.\n대화 끝 요약이 아니라 토픽별로 계속 갱신돼요.\n매번 내 소개를 다시 할 필요가 줄어요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "window",
+      "title": "==설정==에서 켜고 끄기",
+      "sub": "토글 ==2개==만 기억하세요",
+      "app": "Claude",
+      "menu": [
+        "새 채팅",
+        "설정",
+        "Your Claude"
+      ],
+      "pick": 2,
+      "panel": [
+        "Search and reference chats",
+        "Generate memory from chats",
+        "Include sensitive topics"
+      ],
+      "body": "Settings > Your Claude로 들어가요(옛 화면은 Settings > Memory).\n'Generate memory from chats'는 메모리 생성을 켜고 꺼요.\n'Search and reference chats'는 지난 채팅 검색용이에요.\n끄면 '일시 정지'나 '초기화' 중에서 고를 수 있어요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "chat",
+      "title": "지난 대화를 ==찾아서== 잇기",
+      "sub": "채팅 검색은 ==유료 플랜==",
+      "app": "Claude · 채팅 검색",
+      "chat": [
+        [
+          "me",
+          "지난주에 정리한 발표 구조 이어서 다듬어 줘"
+        ],
+        [
+          "ai",
+          "지난 채팅을 ==검색==해서 3단 구조부터 이어갈게요 🔎"
+        ]
+      ],
+      "body": "채팅 검색은 Pro·Max·Ultra·Team·Enterprise에서 쓸 수 있어요.\n검색 과정은 도구 호출로 화면에 표시돼요.\n프로젝트 안의 채팅은 그 프로젝트 안에서만 찾아요.\n'지난번에 말한 그거'라고 해도 이어져요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "steps",
+      "title": "민감할 땐 ==이 3단계==",
+      "sub": "채팅 하나만 ==끄는== 법",
+      "app": "Claude · 새 채팅",
+      "steps": [
+        "'+' 누르기",
+        "'Memory' 끄기",
+        "첫 메시지 보내기 (1번만)"
+      ],
+      "body": "채팅 하나만 끄려면 첫 메시지를 보내기 전에 설정해야 해요.\n첫 메시지를 보내면 그 설정은 잠겨요.\n기록 자체가 싫다면 우상단 유령 아이콘, 시크릿 채팅이에요.\n시크릿 채팅은 기록·메모리·검색에 남지 않아요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "steps",
+      "title": "알아 둘 ==한계 3가지==",
+      "sub": "쓰기 전에 ==꼭== 확인",
+      "app": "Claude · 메모리",
+      "steps": [
+        "채팅을 지워도 메모리 항목은 남아요",
+        "정부 ID·계좌번호는 저장 안 돼요",
+        "초기화하면 되돌릴 수 없어요"
+      ],
+      "body": "채팅을 삭제해도 거기서 만든 메모리 항목은 지워지지 않아요.\n건강·정치·종교 같은 민감 주제는 기본으로 저장하지 않아요.\n정부 발급 ID·금융 계좌번호 등은 아예 저장하지 않아요.\n'Reset memory'는 프로젝트 메모리까지 모두 삭제해요."
+    },
+    {
+      "type": "cta",
+      "title": "내 메모리\n한번 열어 볼까요?",
+      "body": "설정 경로와 복붙 문장은 캡션에 있어요 📋\n저장해두고 필요할 때 꺼내 보세요\n매일 쉬운 AI 정보는 @ai.sulab에서"
+    }
+  ],
+  "caption_ko": "AI에게 내 소개를 매번 다시 하던 일, 클로드 메모리로 줄일 수 있어요 🧠\n\n클로드는 대화에서 핵심 내용을 토픽별로 저장하고, 새 대화에서 이어 써요. Free·Pro·Max·Ultra 플랜은 기본으로 켜져 있어요.\n\n1️⃣ Settings > Your Claude (옛 화면은 Settings > Memory)\n2️⃣ 'Generate memory from chats' 로 메모리 켜기·끄기(일시 정지 / 초기화 선택)\n3️⃣ 'Search and reference chats' 로 지난 채팅 검색 (Pro·Max·Ultra·Team·Enterprise)\n\n채팅 하나만 끄려면 새 채팅에서 '+' > 'Memory'를 끄고 첫 메시지를 보내세요. 첫 메시지 뒤에는 바꿀 수 없어요.\n\n⚠️ 알아 둘 것\n· 채팅을 삭제해도 그 채팅에서 만든 메모리 항목은 남아요.\n· 정부 발급 ID, 금융 계좌번호 등은 저장하지 않아요. 건강·정치·종교 같은 민감 주제는 기본 제외예요.\n· 'Reset memory'는 프로젝트 메모리까지 지우고 되돌릴 수 없어요.\n· Team·Enterprise는 관리자가 기능을 제어해요.\n\n📋 복사용\n지금까지 네가 기억하고 있는 내 정보를 항목별로 정리해 줘. 틀린 건 알려 줄 테니 고쳐 줘.\n\n📌 아직 설정을 안 열어 본 친구에게 공유해 주세요.",
+  "caption_en": "Stop re-introducing yourself to Claude every chat 🧠\n\nMemory saves key details by topic and is on by default for Free, Pro, Max and Ultra. Toggle it in Settings > Your Claude, turn it off per chat before your first message, or use incognito.",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Anthropic Help Center\nContent curated by @ai.sulab",
+  "hashtags": "#클로드 #Claude #AI활용 #AI꿀팁 #프롬프트 #생산성 #AI툴 #수랩",
+  "topic": "claude/memory-howto"
+}

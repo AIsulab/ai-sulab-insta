@@ -1,0 +1,120 @@
+{
+  "post": "posts/2026-12-12-claude-memory",
+  "decision": "PASS",
+  "total": 23.1,
+  "max_total": 30,
+  "scores": {
+    "freshness": {
+      "score": 3,
+      "why": "출처에 날짜가 없음 (가이드형이라 감점 작음)"
+    },
+    "accuracy": {
+      "score": 4,
+      "why": "출처 표기 있음, 공식 출처 기관·문서, 캡션/슬라이드 출처 이중 표기"
+    },
+    "rarity": {
+      "score": 3.1,
+      "why": "관련 주제 1건 (최대 0.087)"
+    },
+    "practicality": {
+      "score": 5,
+      "why": "복사용/시작법 있음, 주의사항 있음, 따라 하는 단계, 숫자·기능 이름 있는 본문 장 100%"
+    },
+    "originality": {
+      "score": 5,
+      "why": "제목 공식: 숫자 목록/그만·하는 법, 한 줄 훅, 금지 표현 없음, 제목에 숫자"
+    },
+    "readability": {
+      "score": 3.0,
+      "why": "36자 넘는 줄 4개"
+    }
+  },
+  "blockers": [],
+  "warnings": [
+    "관련 주제: drafts/2026-12-05-claude-project (0.087, 공통어 ['프로젝트', '만드', '채팅', '정보', '소개'])"
+  ],
+  "manual_checks": [
+    "4. 출처를 직접 열어 숫자 대조 — 출처 2건 — 자동 확인 불가",
+    "5. 릴스 첫 1초 글자·훅 — reel.mp4 프레임 확인 필요",
+    "6. 릴스 자막 1.5초 이상 정지 없음 — reel.mp4 확인 필요",
+    "10. 다른 계정 문장·디자인 베끼지 않음 — 사람/모델 검수"
+  ],
+  "checklist": [
+    {
+      "no": 1,
+      "item": "표지 제목 공식 + 숫자/결과",
+      "status": "pass",
+      "note": "숫자 목록/그만·하는 법"
+    },
+    {
+      "no": 2,
+      "item": "본문 장마다 숫자·구체 사실",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "no": 3,
+      "item": "실제 녹화 또는 '설명용 연출' 표시",
+      "status": "pass",
+      "note": "guide.py 가 자동 표시"
+    },
+    {
+      "no": 4,
+      "item": "출처를 직접 열어 숫자 대조",
+      "status": "manual",
+      "note": "출처 2건 — 자동 확인 불가"
+    },
+    {
+      "no": 5,
+      "item": "릴스 첫 1초 글자·훅",
+      "status": "manual",
+      "note": "reel.mp4 프레임 확인 필요"
+    },
+    {
+      "no": 6,
+      "item": "릴스 자막 1.5초 이상 정지 없음",
+      "status": "manual",
+      "note": "reel.mp4 확인 필요"
+    },
+    {
+      "no": 7,
+      "item": "보상 있는 댓글 유도 또는 공유 부탁",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "no": 8,
+      "item": "캡션만 읽어도 핵심(⚠️ + 📋)",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "no": 9,
+      "item": "개인정보 노출 없음(텍스트)",
+      "status": "pass",
+      "note": "화면 속 개인정보는 별도 확인"
+    },
+    {
+      "no": 10,
+      "item": "다른 계정 문장·디자인 베끼지 않음",
+      "status": "manual",
+      "note": "사람/모델 검수"
+    }
+  ],
+  "dedup": [
+    {
+      "post": "drafts/2026-12-05-claude-project",
+      "similarity": 0.087,
+      "level": "related",
+      "same_topic_key": false,
+      "shared_terms": [
+        "프로젝트",
+        "만드",
+        "채팅",
+        "정보",
+        "소개"
+      ]
+    }
+  ],
+  "method": "rule-based-v1"
+}
