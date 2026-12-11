@@ -37,3 +37,34 @@
 ## 운영 연결
 - Muse 가 모아 준 '주제 제보'는 대표가 Claude 에게 전달 → `topics/queue.md` 에 추가 → 다음 자동 게시 회차가 공식 출처 확인 후 사용.
 - 댓글 답장: Muse 는 DM 커넥터 기준이라 게시물 댓글 지원은 앱에서 확인 필요. 안 되면 댓글은 대표가 직접 단다.
+
+## Make 연결 (Muse 사용자 지정 커넥터, 2026-12-11)
+Muse 는 HTTPS MCP 서버를 API 키(헤더) 또는 OAuth 로 붙일 수 있다(Muse 본인 답변). Make 의 **MCP Toolbox** 가 이 조건에 맞는다
+(툴박스마다 주소·키가 따로 있고, 고른 도구만 노출. 헤더 `Authorization: Bearer <키>`. 문서: https://help.make.com/mcp-toolboxes).
+
+대표가 할 일(Make 화면):
+1. 왼쪽 메뉴 MCP Toolboxes → Create → 이름 `Muse - AI SULAB`
+2. 도구는 시나리오 **"AI SULAB — 멀티채널 게시"(10279287) 하나만** 고른다 → Create
+3. Connect 탭에서 MCP server URL 복사, 키 생성(키는 채팅에 붙여 넣지 말 것 — Muse 가 만들어 주는 안전 입력 페이지에만)
+4. Muse 에게 아래 문장을 보낸다.
+
+```
+Make MCP 툴박스를 사용자 지정 커넥터로 추가해 줘.
+- 서비스 이름: make-aisulab
+- 서버 주소: <Make Connect 탭에서 복사한 MCP server URL — 키가 붙지 않은 주소>
+- 인증: API 키, 헤더 Authorization, 값 형식 "Bearer <키>"
+- 공식 문서: https://help.make.com/mcp-toolboxes
+- ALLOWED_TOOLS 에는 "AI SULAB — 멀티채널 게시" 시나리오 도구 하나만 넣어 줘.
+키 입력용 안전 페이지를 만들어 줘.
+```
+
+Muse 사용 규칙(연결 후 Muse 에게 한 번 보냄):
+```
+make-aisulab 커넥터는 AI SULAB 게시용이야. 규칙:
+- 매일 게시는 다른 자동화가 이미 해. 너는 내가 "다시 올려"라고 할 때만 실행해.
+- 실행 전에 채널(ig_carousel, ig_reel, fb_reel, yt_short), 파일 주소, 캡션을 보여 주고 내 승인을 받아.
+- 같은 게시물을 같은 채널에 두 번 올리지 마. 모르면 먼저 그 채널 최근 게시물을 확인해.
+- wp_post 채널은 쓰지 마.
+- 파일 주소는 https://raw.githubusercontent.com/AIsulab/ai-sulab-insta/main/posts/<폴더>/<파일> 형식이야. 캐러셀은 slides/NN.jpg 사진으로(media_type IMAGE), 유튜브는 reel_small.mp4.
+```
+- 확인 안 된 점: Make MCP Toolbox 가 무료 요금제에서 되는지, 툴박스 실행 시간 제한(40초)이 캐러셀처럼 오래 걸리는 실행에서 결과를 끝까지 돌려주는지.
