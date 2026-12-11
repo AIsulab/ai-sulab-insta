@@ -102,9 +102,9 @@ python3 build.py posts/<폴더>        # caption.txt, slides/NN.png·mp4·jpg, r
 1. 커밋·푸시: 작성자 `AI SULAB <211802239+AIsulab@users.noreply.github.com>`. 커밋 해시를 기록한다.
 2. `python3 blog.py posts/<폴더> <커밋>` → blog.html 생성 후 다시 커밋·푸시.
 3. Make 시나리오 10279287 "AI SULAB — 멀티채널 게시"를 채널별로 실행(입력은 `payload.py`가 만든 files + caption):
-   - `ig_carousel` : files = slides/NN.mp4 (thumb_offset 3000), caption — `python3 payload.py posts/<폴더> <커밋>` (주소는 **raw.githubusercontent.com**)
-     - **실패하면 순서대로**(2026-12-10 결정): ① 실행 기록에서 게시 안 된 것을 확인 → ② **사진 캐러셀**: `python3 payload.py posts/<폴더> <커밋> --images` (files = slides/NN.jpg) → ③ 그것도 실패하면 그때만 릴스를 피드에 공유(share_to_feed = true).
-     - 근거(12/10 제미나이 플러그인 게시): 같은 사진 캐러셀이 jsDelivr 주소로는 "Only photo or video can be accepted"(9004)로 거부됐고 raw.githubusercontent.com 주소로는 바로 성공했다. 12/5·12/10 영상 캐러셀 "error code 0" 4회 연속 실패도 jsDelivr 주소였다. 영상 캐러셀을 raw 주소로 올리는 것은 아직 실제로 확인되지 않았다.
+   - `ig_carousel` : **사진 캐러셀로 바로 올린다** — `python3 payload.py posts/<폴더> <커밋> --images` (files = slides/NN.jpg, 주소는 raw.githubusercontent.com), caption
+     - 실패하면: ① 실행 기록에서 게시 안 된 것을 확인 → ② 한 번만 다시 시도 → ③ 그래도 실패하면 릴스를 피드에 공유(share_to_feed = true).
+     - 영상 캐러셀(`payload.py` 옵션 없이, slides/NN.mp4)은 쓰지 않는다. 근거: 12/5~12/11 영상 캐러셀 6회 모두 "Media upload has failed with error code 0"(jsDelivr·raw 주소 모두 실패), 사진 캐러셀은 12/10·12/11 2회 모두 성공. 인스타 쪽 영상 캐러셀 업로드 문제로 본다. 주간 점검에서 해결 소식이 확인되면 다시 시험한다.
    - `ig_reel` : video_url = reel.mp4 jsDelivr 주소, share_to_feed = false (캐러셀과 피드 중복 방지 — 캐러셀이 영상·이미지 어느 쪽으로든 올라갔으면 false), caption
    - `fb_reel` : video_url = reel.mp4, caption 첫 문단 + 해시태그
    - `yt_short` : video_url = reel_small.mp4 의 **raw.githubusercontent.com** 주소(12/10 jsDelivr 주소는 403, raw 는 성공. Make 파일 크기 한도 때문에 작은 파일 사용), title = 표지 제목 한 줄 + " #shorts", caption = 한국어 캡션
