@@ -1,0 +1,37 @@
+시키는 일, 이제 제미나이 Tasks에 맡기세요 ✅
+
+구글이 11월 17일 Tasks를 한국을 포함한 6개국에서 무료로 열었어요. 여러 단계 일이나 반복 루틴을 백그라운드에서 처리하고, 끝나면 알려 줘요.
+
+복붙해서 써 볼 프롬프트 4개예요.
+1️⃣ 아침 브리핑: 메일·캘린더로 오늘 할 일 3가지
+2️⃣ 여행 일정: 기간·예산·하루 장소 수 정해서
+3️⃣ 반복 조사: 매주 월요일 무료 AI 기능 5가지
+4️⃣ 공부 계획: 매일 10분 단위로 쪼개기
+
+⚠️ 알아 둘 것
+· 무료 제공 국가: 미국·인도·캐나다·호주·일본·한국.
+· 문자·메일 전달·업체 전화·결제는 미국 18세 이상, 영어부터 순차 제공돼요.
+· 보내기·예약·구매 같은 큰 동작은 내 확인을 거쳐요.
+· 아침 브리핑은 메일·캘린더 연결이 필요해요.
+· 위 프롬프트는 공식 예시를 바탕으로 우리가 만든 문장이에요.
+
+📋 복사용
+매일 아침 8시에 내 메일과 캘린더를 보고 오늘 꼭 할 일 3가지를 정리해 줘.
+
+📌 저장해 두고, 제미나이 쓰는 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ Google Gemini release notes (2026.11.17)
+Content curated by @ai.sulab
+
+-
+
+Gemini Tasks is free in Korea too ✅
+
+On Nov 17 Google made Tasks (background multi-step and recurring jobs) free in the US, India, Canada, Australia, Japan and Korea. Texting, email forwarding, calls and checkout start with US English users 18+. Four copy-paste prompts: daily briefing, trip plan, weekly research, study plan.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#제미나이 #Gemini #Tasks #프롬프트 #AI활용 #AI툴 #인공지능 #수랩
