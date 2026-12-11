@@ -6,4 +6,4 @@
 
 ## 후보
 
-- 2026-12-11 | 인스타그램 앱에 Meta AI 개인 에이전트 'Muse' 등장 — 인스타그램 메시지(DM)를 연결하면 DM을 확인하고 답장 초안을 준비해 준다(대표 휴대폰 화면에서 확인, 12/10 19:08 첫 안내 메시지). 부를 이름을 정할 수 있음. 참고: TechCrunch 2026-12-09 "Meta's Muse comes to Messenger". 추천 편성: GUIDE("인스타 Muse 쓰는 법": 켜는 법·DM 답장 초안·승인 범위·개인정보). 공식 출처: Meta Newsroom / Instagram 도움말에서 확인할 것.
+- 2026-12-11 | 인스타그램 앱에 Meta AI 개인 에이전트 'Muse' 등장 — 인스타그램 메시지(DM)를 연결하면 DM을 확인하고 답장 초안을 준비해 준다(대표 휴대폰 화면에서 확인, 12/10 19:08 첫 안내 메시지). 부를 이름을 정할 수 있음. 참고: TechCrunch 2026-12-09 "Meta's Muse comes to Messenger", 서울경제 영문판 2026-12-10 "Meta Launches AI Agent 'Muse' in Korea"(한국 정식 출시 12/10). 인스타 메시지 커넥터를 켜면 대화 요약·답장 초안, 기본값으로 보내기 전 승인. 추천 편성: GUIDE("인스타 Muse 쓰는 법": 켜는 법·DM 답장 초안·승인 범위·개인정보). 공식 출처: Meta Newsroom / Instagram 도움말에서 확인할 것.
