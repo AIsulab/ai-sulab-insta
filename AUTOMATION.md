@@ -120,7 +120,7 @@ python3 build.py posts/<폴더>        # caption.txt, slides/NN.png·mp4·jpg, r
    - 주소 형식: 릴스(ig_reel·fb_reel)는 `https://cdn.jsdelivr.net/gh/AIsulab/ai-sulab-insta@<커밋>/posts/<폴더>/<파일>`(성공 확인), 캐러셀·유튜브는 `https://raw.githubusercontent.com/AIsulab/ai-sulab-insta/<커밋(40자)>/posts/<폴더>/<파일>`
    - 실행이 실패하면 다시 돌리기 전에 실행 기록부터 확인한다(이미 올라갔을 수 있음).
 4. 결과를 `posts/<폴더>/published.json`에 남기고 커밋: `{"instagram": "...", "reel": "...", "youtube": "...", "facebook": "...", "published_at": "..."}`
-   - Aside(네이버 블로그·X·스레드·틱톡 담당)는 **published.json이 있는 폴더만** 올린다.
+   - Aside(X·스레드·틱톡 담당, 08:40·19:40 예약. 네이버 블로그는 Aside 오전 7시 별도 예약)는 **published.json이 있는 폴더만** 올린다.
 
 ## 7. 기록과 개선 (매주 일요일, 주간 점검 예약 작업이 자동 실행)
 
