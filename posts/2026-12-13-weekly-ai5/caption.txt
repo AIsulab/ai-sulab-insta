@@ -1,0 +1,34 @@
+이번 주 AI 소식, 5가지만 1분에 훑어봐요 🗞️
+
+5위 구글 Gemini Transcribe 1 — 93개 언어 받아쓰기, 녹음 최대 8시간
+4위 OpenAI — ChatGPT 질문 1건의 전기·물 사용량 공개(평균 전력 3~7월 27% 감소)
+3위 구글 Nano Banana 3 — 물체 단위 이미지 편집, 투명 배경
+2위 앤트로픽·오픈AI 공동 성명 — 일부 암호 약점 발견, 자체 시스템 전환을 2027년 상반기로 앞당김
+1위 OpenAI GPT-6.3 Astra — 새 주력 모델, Plus·Pro·Business 사용량 GPT-6.2 Astra의 3배
+
+⚠️ 알아 둘 것
+· GPT-6.3 Astra는 Plus·Pro·Business·Edu·Enterprise에 순차 제공돼요. 무료 플랜은 발표문에 없어요.
+· 암호 약점은 즉각적인 공개 위협이 아니라고 두 회사가 밝혔어요.
+· OpenAI의 에너지 수치는 7월 한 달, 일부 데이터센터 기준이고 학습은 빠져 있어요.
+· Nano Banana 3의 사용 한도는 구독에 따라 달라요.
+
+📋 복사용
+오늘 나온 AI 소식 중 내가 바로 써 볼 수 있는 것 3가지만 골라 한 줄씩 알려 줘.
+
+📌 저장해두고, AI 소식 놓치는 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ OpenAI, Google, Anthropic 공식 발표
+Content curated by @ai.sulab
+
+-
+
+This week in AI, 5 things in 1 minute 🗞️
+
+5) Gemini Transcribe 1: 93 languages. 4) OpenAI shares per-query energy figures. 3) Nano Banana 3: object-level image editing. 2) Anthropic & OpenAI joint statement on cryptography. 1) GPT-6.3 Astra launches.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#AI뉴스 #GPT63 #NanoBanana3 #제미나이 #오픈AI #앤트로픽 #AI트렌드 #수랩

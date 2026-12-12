@@ -1,0 +1,91 @@
+{
+  "id": "2026-12-13-weekly-ai5",
+  "theme": "guide",
+  "pillar": "WEEKLY",
+  "brand": "AI SULAB",
+  "tool": "AI 뉴스",
+  "topic": "weekly/2026-12-w2",
+  "category": "AI NEWS | 이번 주 TOP 5",
+  "source": "출처 · OpenAI·Google·Anthropic 공식 발표 (2026.12.05~12.11)",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "🗞️",
+      "title": "이번 주 AI 소식\n==5가지==, 1분 정리"
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "stat",
+      "title": "5위 ==받아쓰기== 93개 언어",
+      "sub": "구글 ==Transcribe 1==",
+      "stat": "93",
+      "unit": "개 언어",
+      "label": "Gemini Transcribe 1 지원 언어 (12/10)",
+      "chips": ["최대 8시간", "화자 8명 구분", "용어 1,000개"],
+      "body": "구글이 음성을 글자로 바꾸는 모델 2종을 냈어요.\nTranscribe 1은 녹음 파일을 최대 8시간까지 받아써요.\n실시간용 Live 1은 88개 언어를 지원해요.\n개발자는 Gemini API·AI Studio에서 써요.",
+      "source": "출처 · Google 블로그 (2026.12.10)"
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "stat",
+      "title": "4위 ==AI 한 번==에 전기는?",
+      "sub": "OpenAI가 ==숫자==를 공개",
+      "stat": "27",
+      "unit": "% 감소",
+      "label": "3~7월 질문당 평균 전력 사용량 변화",
+      "chips": ["중간값 0.33Wh", "평균 2.9Wh", "7월 기준"],
+      "body": "OpenAI가 ChatGPT·Codex 질문 1건의 전기·물 사용량을 공개했어요.\n질문당 전력 중간값은 0.33Wh, 평균은 2.9Wh예요.\n3월부터 7월까지 평균 전력은 27% 줄었어요.\n다만 학습 과정은 이 수치에서 빠져 있어요.",
+      "source": "출처 · OpenAI (2026.12.09)"
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "stat",
+      "title": "3위 ==물체 단위== 사진 편집",
+      "sub": "Nano ==Banana 3==",
+      "stat": "4",
+      "unit": "장 동시 생성",
+      "label": "Nano Banana 3 (AI Pro·Ultra는 최대 10장)",
+      "chips": ["투명 배경", "스타일 @멘션", "SynthID"],
+      "body": "구글이 이미지 모델 Nano Banana 3를 내놨어요.\n그림 속 물체를 골라 바꾸거나 지울 수 있어요.\n투명 배경 이미지도 만들어요.\n만 18세 이상 제미나이 사용자가 쓸 수 있어요.",
+      "source": "출처 · Google 블로그 (2026.12.08)"
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "stat",
+      "title": "2위 ==암호== 약점 공동 성명",
+      "sub": "앤트로픽·오픈AI ==동시==",
+      "stat": "2027",
+      "unit": "년 상반기",
+      "label": "두 회사가 앞당긴 자체 시스템 전환 시점",
+      "chips": ["12월 5일 발표", "즉각 위협 아님"],
+      "body": "두 회사가 따로 모델을 시험하다 일부 암호의 약점을 찾았어요.\n미국 정부에 알렸고, 즉각적인 위협은 아니라고 밝혔어요.\n자체 시스템의 양자내성 암호 전환을\n2027년 상반기로 앞당긴대요.",
+      "source": "출처 · Anthropic·OpenAI 공동 성명 (2026.12.05)"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "1위 ==GPT-6.3== Astra 등장",
+      "sub": "12월 11일 ==공개==",
+      "stat": "3",
+      "unit": "배 사용량",
+      "label": "Plus·Pro·Business 사용량 (GPT-6.2 Astra 대비)",
+      "chips": ["코딩", "화면 디자인", "오디오·영상 이해"],
+      "body": "OpenAI의 새 주력 모델 GPT-6.3 Astra가 나왔어요.\nPlus·Pro·Business·Edu·Enterprise에 순차 제공돼요.\nAPI 가격은 100만 토큰당 입력 8달러, 출력 40달러로 그대로예요.\n사용량은 GPT-6.2 Astra의 3배예요.",
+      "source": "출처 · OpenAI (2026.12.11)"
+    },
+    {
+      "type": "cta",
+      "title": "다음 주도\n5가지로 정리할게요",
+      "body": "놓치기 싫다면 저장해두세요 📌\n아직 못 본 친구에게 공유해 주세요\n매일 쉬운 AI 소식은 @ai.sulab에서"
+    }
+  ],
+  "caption_ko": "이번 주 AI 소식, 5가지만 1분에 훑어봐요 🗞️\n\n5위 구글 Gemini Transcribe 1 — 93개 언어 받아쓰기, 녹음 최대 8시간\n4위 OpenAI — ChatGPT 질문 1건의 전기·물 사용량 공개(평균 전력 3~7월 27% 감소)\n3위 구글 Nano Banana 3 — 물체 단위 이미지 편집, 투명 배경\n2위 앤트로픽·오픈AI 공동 성명 — 일부 암호 약점 발견, 자체 시스템 전환을 2027년 상반기로 앞당김\n1위 OpenAI GPT-6.3 Astra — 새 주력 모델, Plus·Pro·Business 사용량 GPT-6.2 Astra의 3배\n\n⚠️ 알아 둘 것\n· GPT-6.3 Astra는 Plus·Pro·Business·Edu·Enterprise에 순차 제공돼요. 무료 플랜은 발표문에 없어요.\n· 암호 약점은 즉각적인 공개 위협이 아니라고 두 회사가 밝혔어요.\n· OpenAI의 에너지 수치는 7월 한 달, 일부 데이터센터 기준이고 학습은 빠져 있어요.\n· Nano Banana 3의 사용 한도는 구독에 따라 달라요.\n\n📋 복사용\n오늘 나온 AI 소식 중 내가 바로 써 볼 수 있는 것 3가지만 골라 한 줄씩 알려 줘.\n\n📌 저장해두고, AI 소식 놓치는 친구에게 공유해 주세요.",
+  "caption_en": "This week in AI, 5 things in 1 minute 🗞️\n\n5) Gemini Transcribe 1: 93 languages. 4) OpenAI shares per-query energy figures. 3) Nano Banana 3: object-level image editing. 2) Anthropic & OpenAI joint statement on cryptography. 1) GPT-6.3 Astra launches.",
+  "caption_footer": "Editor ・ SULAB\nSource ・ OpenAI, Google, Anthropic 공식 발표\nContent curated by @ai.sulab",
+  "hashtags": "#AI뉴스 #GPT63 #NanoBanana3 #제미나이 #오픈AI #앤트로픽 #AI트렌드 #수랩"
+}
