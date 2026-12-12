@@ -105,3 +105,26 @@ def test_english_product_names_count_as_concrete():
     assert has_concrete({"body": "Plus·Pro·Business 플랜에서 써요."})
     assert has_concrete({"body": "하는 일은 Activity 화면에서 볼 수 있어요."})
     assert not has_concrete({"body": "AI가 알아서 정리해 줘요.\n편하게 써 보세요."})
+
+
+def test_typo_blocks_publish(make_post, brand):
+    """2026-12-12: Muse 시험 게시물 표지 '앱을 껵는데' 같은 오타는 게시 전에 막는다."""
+    post = make_post()
+    post.slides[0]["title"] = "앱을 껵는데, 일이 끝나 있을까요?"
+    r = quality.evaluate(post, [], brand)
+    item11 = [c for c in r["checklist"] if c["no"] == 11][0]
+    assert item11["status"] == "fail" and "껐" in item11["note"]
+    assert r["decision"] == "HOLD"
+
+
+def test_proofread_no_false_positive_on_common_words():
+    from engine import proofread
+    ok = "선생님께 드려요. 쓰지 않되 조심해요. 안 돼요. 됐어요. ㅋㅋ 좋아요ㅠㅠ 할게요."
+    assert proofread.check_text(ok) == []
+    bad = proofread.check_text("되요 할께 몇일 됬다 ㄱ")
+    assert [w for w, _ in bad] == ["됬", "되요", "할께", "몇일", "ㄱ"]
+
+
+def test_final_review_is_manual_not_pass(make_post, brand):
+    r = quality.evaluate(make_post(), [], brand)
+    assert [c for c in r["checklist"] if c["no"] == 12][0]["status"] == "manual"

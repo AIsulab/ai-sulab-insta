@@ -12,6 +12,7 @@
 import re
 
 from . import dedup as dedup_mod
+from . import proofread
 from .content import strip_marks, validate
 
 AXES = ("freshness", "accuracy", "rarity", "practicality", "originality", "readability")
@@ -185,6 +186,10 @@ def checklist(post, hits, banned):
     out.append(item(9, "개인정보 노출 없음(텍스트)", "fail" if pii else "pass",
                     f"의심 {len(pii)}건" if pii else "화면 속 개인정보는 별도 확인"))
     out.append(item(10, "다른 계정 문장·디자인 베끼지 않음", "manual", "사람/모델 검수"))
+    bad = proofread.typos(post)
+    out.append(item(11, "맞춤법·오타(자동 사전)", "fail" if bad else "pass",
+                    "; ".join(bad[:5]) if bad else "사전 밖 오타는 4장 최종 검수에서 확인"))
+    out.append(item(12, "최종 검수: 완성 슬라이드·릴스를 직접 읽음", "manual", "AUTOMATION.md 4장 → review.md"))
     return out
 
 
@@ -224,7 +229,7 @@ def evaluate(post, others=(), brand=None):
         "max_total": 5 * len(AXES),
         "scores": scores,
         "blockers": blockers,
-        "warnings": warnings + [f"관련 주제: {h['post']} ({h['similarity']}, 공통어 {h['shared_terms']})"
+        "warnings": warnings + proofread.warnings(post) + [f"관련 주제: {h['post']} ({h['similarity']}, 공통어 {h['shared_terms']})"
                                 for h in hits if h["level"] == "related"],
         "manual_checks": [f"{c['no']}. {c['item']} — {c['note']}" for c in manual],
         "checklist": cl,
