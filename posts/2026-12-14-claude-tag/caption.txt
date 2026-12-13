@@ -1,0 +1,36 @@
+슬랙에서 @Claude만 부르면 일을 넘길 수 있게 됐어요 💬
+
+클로드 태그가 12월 8일 슬랙에서 정식 출시됐어요. 6월 베타로 시작해 지금은 100개 넘는 나라 2만 곳 넘는 조직이 매주 써요.
+
+1️⃣ Owner가 claude.ai/admin-settings/claude-tag 에서 워크스페이스를 연결하고 사용 한도를 정해요
+2️⃣ 스레드에서 @Claude를 부르거나 채널에 초대해요
+3️⃣ 끼어드는 게 싫으면 채널을 'Only when @-mentioned'로 바꿔요
+
+활용 예시: 알림 원인 조사, GitHub 연결 후 초안 풀 리퀘스트, Snowflake 연결 후 데이터 조회·차트.
+
+⚠️ 알아 둘 것
+· Team·Enterprise 플랜에서만 쓸 수 있어요(개인 플랜·서드파티 배포 제외).
+· 제로 데이터 보존, 고객 관리 암호화 키, HIPAA 구성 조직은 쓸 수 없어요. 건강정보 입력은 금지예요.
+· 좌석당 추가 요금은 없지만 채널·그룹 DM 작업은 사용량으로 과금돼요.
+· 처음엔 외부 시스템 접근이 없고, 관리자가 채널별로 열어 줘요.
+
+📋 복사용
+https://claude.com/blog/claude-tag-generally-available-in-slack
+
+📌 슬랙 관리자인 동료에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ Anthropic Blog
+Content curated by @ai.sulab
+
+-
+
+Claude Tag is now generally available in Slack (Dec 8) 💬
+
+Tag @Claude in a thread or invite it to a channel. Team and Enterprise plans; an Owner pairs the workspace and sets a spend limit. No per-seat charge, usage-billed.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#클로드 #Claude #슬랙 #AI소식 #AI활용 #생산성 #AI툴 #수랩
