@@ -1,0 +1,35 @@
+쌓아 둔 녹음·영상, 이제 챗GPT에 올려서 물어보세요 🎧
+
+오픈AI가 12월 11일 GPT-6.3 Astra에 업로드한 영상과 오디오 분석을 추가했어요. 영상은 화면에 보이는 것과 들리는 소리를 함께 보고, 오디오는 파일을 첨부해 물어볼 수 있어요.
+
+따라 하는 순서
+1️⃣ Work를 열고 모델 선택에서 GPT-6.3 Astra 고르기
+2️⃣ 데스크톱 앱에서 새 대화 시작 → 오디오 파일 첨부
+3️⃣ '결정만 3줄로'처럼 개수와 범위를 정해 질문하기
+
+⚠️ 알아 둘 것
+· Plus·Pro·Business·Enterprise 대상이고 단계적으로 제공돼요.
+· 접근은 Work와 Codex에서 다를 수 있고, 회사 계정은 관리자 설정이 영향을 줘요.
+· 중요한 내용은 원본 녹화와 꼭 대조하세요(OpenAI 안내).
+· 프롬프트는 공식 예시를 바탕으로 우리가 만든 문장이에요.
+
+📋 복사용
+이 영상에서 화면이 바뀐 순서를 시간순으로 정리하고, 소리로 알 수 있는 내용도 같이 적어 줘.
+
+📌 저장해 두고, 녹음 쌓아 둔 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ OpenAI ChatGPT release notes (2026.12.11)
+Content curated by @ai.sulab
+
+-
+
+Upload audio or video to ChatGPT and ask about it 🎧
+
+On Dec 11 OpenAI added uploaded video and audio analysis to GPT-6.3 Astra in Work and Codex for eligible Plus, Pro, Business and Enterprise users. Pick Astra in the model picker, attach a file in a new conversation, and verify key details against the original.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#챗GPT #ChatGPT #GPT #AI활용 #AI꿀팁 #프롬프트 #AI툴 #수랩
