@@ -8,6 +8,17 @@
   "audience": "새로운 AI 도구와 활용법에 관심 있는 일반 이용자",
   "bio_draft": "AI 뉴스부터 바로 쓰는 프롬프트까지\n직접 따라 하는 AI 툴 · 영상 · 자동화\n저장하고 꺼내 쓰는 AI 가이드 ↓",
   "pillars": ["AI NEWS", "AI GUIDE", "PROMPT", "AI CREATE", "AI WORKFLOW"],
+  "visual_policy": {
+    "fixed_dark_lime": false,
+    "consistency_rule": "색상 1개로 고정하지 않고 제목 위치·번호 칩·여백 규칙으로 통일감을 유지한다. 본문은 밝은 바탕을 기본으로 주제별 멀티 테마를 로테이션한다.",
+    "themes": {
+      "blueprint": {"bg": "#F6F3EC", "accent": "#2563EB", "use": "AI WORKFLOW · 설계도/구조"},
+      "editorial": {"bg": "#FAF7F2", "accent": "#E85D2A", "use": "AI GUIDE · 실전 활용"},
+      "clean": {"bg": "#FFFFFF", "accent": "#6D28D9", "use": "PROMPT · 비교/전후"},
+      "studio": {"bg": "#F1F6FD", "accent": "#0284C7", "use": "AI NEWS · 브리핑"},
+      "midnight": {"bg": "#0E1117", "accent": "#F97316", "use": "CLAUDE TIP · 터미널/코드 전용 선택"}
+    }
+  },
   "initial_mix": {"guide": 40, "news": 25, "prompt": 15, "create": 10, "workflow": 10},
   "mix_note": "운영 초기 가설이며 성과를 보장하는 비율이 아님. 게시 성과를 수집한 뒤 조정.",
   "primary_channel": "instagram",

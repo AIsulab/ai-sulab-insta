@@ -27,7 +27,7 @@ import payload
 import reel2
 import render
 
-ROOT = pathlib.Path(__file__).parent
+ROOT = pathlib.Path(__file__).resolve().parent
 
 
 def post_webhook(url, data, label):
@@ -46,7 +46,7 @@ def post_webhook(url, data, label):
 
 
 def git_commit_and_push(post_dir):
-    rel = post_dir.relative_to(ROOT).as_posix()
+    rel = normalize_post_dir(post_dir).relative_to(ROOT).as_posix()
     subprocess.run(["git", "add", rel, "posts/history.json"], cwd=ROOT, check=True)
     msg = f"auto: {post_dir.name}"
     subprocess.run(["git", "commit", "-m", msg], cwd=ROOT, check=True)
@@ -56,6 +56,13 @@ def git_commit_and_push(post_dir):
     return sha
 
 
+def normalize_post_dir(post_dir):
+    path = pathlib.Path(post_dir).expanduser()
+    path = (ROOT / path).resolve() if not path.is_absolute() else path.resolve()
+    path.relative_to(ROOT)  # Reject paths outside the repository before rendering or staging.
+    return path
+
+
 def run(topic=None, post_dir=None, dry_run=False, skip_video=False):
     generate_post.load_dotenv()
 
@@ -63,6 +70,8 @@ def run(topic=None, post_dir=None, dry_run=False, skip_video=False):
         pdir = pathlib.Path(post_dir)
     else:
         pdir = generate_post.create_post(topic=topic)
+
+    pdir = normalize_post_dir(pdir)
 
     print(f"[step 2] rendering carousel ({'PNG only' if skip_video else 'PNG + MP4'})...")
     render.main(pdir, video=not skip_video)

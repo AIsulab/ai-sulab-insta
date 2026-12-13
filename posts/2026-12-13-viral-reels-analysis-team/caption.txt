@@ -1,0 +1,45 @@
+터진 릴스, 운이 아니었어요.
+잘된 릴스 하나를 AI 분석팀 6개 역할로 나눠 뜯어보는 방법이에요.
+
+① 수집가 – 자막·화면 문구 정리
+② 훅 분석가 – 첫 2초 기준표 채점
+③ 구조 분석가 – 장면 전환 정리
+④ 댓글 분석가 – 반응 포인트 찾기
+⑤ 대본 작가 – 내 버전 훅 3개
+⑥ 검수자 – 베끼기·사실 확인
+
+알아둘 점
+· AI는 릴스 영상을 직접 보지 못해요. 자막·화면 문구를 붙여넣거나 장면 캡처 이미지를 올려주세요.
+· 점수는 AI가 기준표로 매긴 참고값이에요. 조회수·수익 예측이 아니에요.
+· 구조만 배우고 문장·영상은 새로 만드세요. 댓글을 붙여넣을 땐 아이디를 지워주세요.
+· 카드 속 화면은 설명용 예시 화면이에요.
+
+[릴스 분석팀 프롬프트 · 복사해서 쓰세요]
+너는 6명으로 된 릴스 분석팀이야. 아래 릴스를 역할별로 분석해줘.
+1) 수집가: 자막·화면 문구를 장면 순서대로 정리
+2) 훅 분석가: 첫 2초를 '궁금증·결과 먼저·대상 분명' 기준으로 각 5점 채점하고 이유 설명
+3) 구조 분석가: 장면이 바뀌는 지점과 장면별 역할 정리
+4) 댓글 분석가: 댓글을 질문·공감·반박으로 나누고 반응이 몰린 장면 찾기
+5) 대본 작가: 구조만 참고해 내 주제로 첫 2초 훅 3개 작성
+6) 검수자: 원본과 겹치는 문장, 확인 안 된 수치·사실 표시
+모르는 내용은 추측하지 말고 "확인 필요"라고 써줘.
+내 주제: [ ]
+자막·화면 문구: [붙여넣기]
+댓글(아이디 삭제): [붙여넣기]
+
+저장해 두고 다음 릴스 기획 때 꺼내 쓰세요.
+제작 · AI SULAB
+
+— English —
+
+A viral Reel is rarely just luck.
+Here is how to break one Reel down with an AI analysis team of six roles: collector (captions and on-screen text), hook analyst (scores the first 2 seconds against a rubric), structure analyst (scene changes), comment analyst (reaction points), script writer (three hooks in your own version) and reviewer (copying and fact checks).
+
+Notes: AI cannot watch the Reel itself. Paste the captions and on-screen text or upload screenshots. Scores are rubric-based references, not view or revenue predictions. Learn the structure, then write your own words and footage. Remove usernames before pasting comments. Screens in the cards are illustrative examples.
+
+The copy-and-paste prompt above asks the AI to play all six roles, write "needs checking" instead of guessing, and flag lines that overlap with the original.
+
+Source
+https://code.claude.com/docs/en/sub-agents
+
+#AI #릴스분석 #릴스기획 #Claude #AI프롬프트 #콘텐츠기획

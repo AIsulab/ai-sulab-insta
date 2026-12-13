@@ -3,10 +3,13 @@
 사용법:
   python render.py posts/<post-id>
   python render.py posts/<post-id> --video
+
+content.json의 theme: blueprint 또는 light → 밝은 설계도; 생략 시 기존 다크 테마.
 """
 import html
 import json
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -110,6 +113,179 @@ body{{width:1080px;height:1350px;font-family:P,'Malgun Gothic','Apple SD Gothic 
 )
 
 
+# Motion uses CSS animation time only, so Playwright frame seeking stays deterministic.
+MOTION_CSS = """
+@keyframes reveal-char{from{visibility:hidden}to{visibility:visible}}
+@keyframes active-window{0%,99.99%{opacity:1}100%{opacity:0}}
+@keyframes hide-wait{from{opacity:1}to{opacity:0}}
+@keyframes done-state{from{opacity:0}to{opacity:1}}
+@keyframes focus-window{0%,99.99%{outline-color:var(--ui-accent,#28705A)}100%{outline-color:transparent}}
+@keyframes caret-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.typed{white-space:pre-wrap;overflow-wrap:anywhere}
+.typed-char{position:relative;visibility:hidden;animation:reveal-char .001s step-end var(--at) both}
+.typed-char::after{content:"";position:absolute;right:-2px;top:0;height:1.1em;border-right:2px solid currentColor;opacity:0;animation:active-window var(--tick) linear var(--at)}
+.stage{position:relative;outline:3px solid transparent;outline-offset:5px;animation:focus-window var(--span) linear var(--start)}
+.stage-status{position:relative;height:28px;margin-top:16px;font-size:19px;font-weight:700;line-height:28px;text-align:left}
+.stage-status span{position:absolute;inset:0}
+.stage-wait{animation:hide-wait .001s step-end var(--start) both}
+.stage-run{opacity:0;color:var(--ui-accent,#28705A);animation:active-window var(--span) linear var(--start)}
+.stage-done{animation:done-state .001s step-end var(--end) both}
+.stage-cursor{position:absolute;right:12px;bottom:10px;font-size:27px;opacity:0;color:var(--ui-accent,#28705A);animation:active-window var(--span) linear var(--start);pointer-events:none}
+.stage-cursor i{font-style:normal;animation:caret-blink .65s linear infinite}
+.blueprint .card{border:1px solid var(--th-border,#B6C3CD);border-radius:10px!important;box-shadow:4px 4px 0 #2637440c!important}
+.blueprint .visual{background:var(--th-bg,#F6F3EC);border-bottom:1px solid var(--th-border,#B6C3CD)}
+.blueprint .panel{background:var(--th-bg,#F6F3EC)}
+.blueprint .pill,.blueprint .subpill{border-radius:5px!important}
+.blueprint .grid{background-image:linear-gradient(var(--th-grid,#31567712) 1px,transparent 1px),linear-gradient(90deg,var(--th-grid,#31567712) 1px,transparent 1px)!important}
+.blueprint{--ui-accent:var(--th-accent,#215FCC);background-color:var(--th-bg,#F6F3EC);color:var(--th-ink,#202C35);background-image:linear-gradient(var(--th-grid-soft,#3156770b) 1px,transparent 1px),linear-gradient(90deg,var(--th-grid-soft,#3156770b) 1px,transparent 1px);background-size:54px 54px}
+.blueprint .brand b{color:var(--th-accent,#215FCC)}
+.blueprint .body{color:var(--th-body,#43525F)}
+.blueprint .subpill{color:var(--th-body,#43525F);border-color:var(--th-border,#B6C3CD);background:var(--th-chip,#EDF1F3)}
+.blueprint .num{background:var(--th-accent-soft,#DCE8F7);color:var(--th-ink,#202C35);border:1px solid var(--th-border,#A9BED4);border-radius:5px}
+.blueprint .foot{color:var(--th-muted,#536572)}
+.blueprint .sheet-label{position:absolute;left:28px;top:20px;color:var(--th-muted,#536572);font:16px Consolas,monospace;letter-spacing:.06em;z-index:10}
+.blueprint .sheet-frame{position:absolute;inset:12px;border:1px solid var(--th-border,#9CAFB9);opacity:.45;pointer-events:none;z-index:10}
+"""
+BASE_CSS += MOTION_CSS
+
+
+def typed_text(text, start, duration):
+    text = str(text or "")
+    tick = duration / max(1, len(text))
+    chars = []
+    for i, ch in enumerate(text):
+        if ch == "\n":
+            chars.append("<br>")
+        else:
+            chars.append(f'<span class="typed-char" style="--at:{start+i*tick:.4f}s;--tick:{tick:.4f}s">{html.escape(ch)}</span>')
+    return '<span class="typed">' + ''.join(chars) + '</span>'
+
+
+def stage_ui(index, count=3):
+    slot = 4.8 / max(1, count)
+    start = .6 + index * slot
+    duration = slot * .9
+    end = start + duration
+    style = f'--start:{start:.2f}s;--span:{duration:.2f}s;--end:{end:.2f}s'
+    markup = ('<div class="stage-status"><span class="stage-wait">○ 대기</span>'
+              '<span class="stage-run">◌ 진행 중</span><span class="stage-done">✓ 완료</span></div>'
+              '<span class="stage-cursor"><i>↖</i></span>')
+    return style, markup
+
+
+THEMES = {
+    "blueprint": {
+        "light": True, "label": "FIELD MANUAL",
+        "bg": "#F6F3EC", "ink": "#1C2630", "body": "#43525F", "muted": "#536572",
+        "accent": "#2563EB", "accent_soft": "#DCE8F7", "chip": "#E2EAF1", "border": "#A9BAC6",
+        "grid": "#31567712", "grid_soft": "#3156770b",
+    },
+    "editorial": {
+        "light": True, "label": "EDITORIAL GUIDE",
+        "bg": "#FAF7F2", "ink": "#1F1A17", "body": "#4B413B", "muted": "#6B5E56",
+        "accent": "#E85D2A", "accent_soft": "#FDE6DC", "chip": "#F4E5DB", "border": "#D6C7BC",
+        "grid": "#7A543E10", "grid_soft": "#7A543E08",
+    },
+    "clean": {
+        "light": True, "label": "CLEAN STUDIO",
+        "bg": "#FFFFFF", "ink": "#16161D", "body": "#444454", "muted": "#646478",
+        "accent": "#6D28D9", "accent_soft": "#EDE9FE", "chip": "#F3F0FF", "border": "#D4D4E4",
+        "grid": "#4C1D9510", "grid_soft": "#4C1D9508",
+    },
+    "studio": {
+        "light": True, "label": "AI BRIEFING",
+        "bg": "#F1F6FD", "ink": "#0F172A", "body": "#334155", "muted": "#52657A",
+        "accent": "#0284C7", "accent_soft": "#DBEAFE", "chip": "#E0F2FE", "border": "#B6CEE6",
+        "grid": "#0369A112", "grid_soft": "#0369A10a",
+    },
+    "midnight": {
+        "light": False, "label": "DEV MODE",
+        "bg": "#0E1117", "ink": "#FFFFFF", "body": "#C8D0DC", "muted": "#8A96A8",
+        "accent": "#F97316", "accent_soft": "#2A1C14", "chip": "#1E2430", "border": "#2D3748",
+        "grid": "#ffffff10", "grid_soft": "#ffffff08",
+    },
+}
+
+
+def get_theme(c):
+    name = str((c or {}).get("theme", "")).strip().lower()
+    if name == "light":
+        name = "blueprint"
+    return THEMES.get(name)
+
+
+def theme_css_vars(theme):
+    if not theme:
+        return ""
+    return (
+        f"--th-bg:{theme['bg']};--th-ink:{theme['ink']};--th-body:{theme['body']};"
+        f"--th-muted:{theme['muted']};--th-accent:{theme['accent']};--th-accent-soft:{theme['accent_soft']};"
+        f"--th-chip:{theme['chip']};--th-border:{theme['border']};--th-grid:{theme['grid']};--th-grid-soft:{theme['grid_soft']}"
+    )
+
+
+def apply_theme_markup(markup, theme):
+    """Recolor generated style attributes only; never replace editorial text or URLs."""
+    if not theme:
+        return markup
+    if not theme.get("light"):
+        return (
+            markup.replace("#C6FF3D", theme["accent"])
+            .replace("#c6ff3d", theme["accent"])
+            .replace("#0E0E0E", theme["bg"])
+            .replace("#0e0e0e", theme["bg"])
+        )
+
+    def recolor(match):
+        declarations = []
+        for declaration in match.group(1).split(';'):
+            key, sep, value = declaration.partition(':')
+            if sep:
+                def color(m):
+                    token = m.group().lower()
+                    raw = token[1:]
+                    if len(raw) in (3, 4):
+                        raw = ''.join(ch * 2 for ch in raw)
+                    rgb, alpha = raw[:6], raw[6:]
+                    if key.strip() in ('color', 'fill'):
+                        target = theme["accent"] if rgb == 'c6ff3d' else theme["ink"]
+                    elif rgb == 'c6ff3d':
+                        target = theme["accent_soft"]
+                    elif rgb in ('e8f9c4', 'dcebff', 'ffe8cc', '4ade80', 'ff5f56', 'ffbd2e', '27c93f'):
+                        target = theme["chip"]
+                    else:
+                        target = theme["bg"] if key.strip().startswith('background') else theme["border"]
+                    return target + alpha
+                value = re.sub(r'#[0-9a-fA-F]{3,8}\b', color, value)
+            declarations.append(key + sep + value)
+        return 'style="' + ';'.join(declarations) + '"'
+
+    markup = re.sub(r'style="([^"]*)"', recolor, markup)
+    return markup.replace('fill="#C6FF3D"', f'fill="{theme["accent"]}"')
+
+
+def blueprint_markup(markup):
+    return apply_theme_markup(markup, THEMES["blueprint"])
+
+
+def slide_document(s, c, i, n):
+    theme = get_theme(c)
+    markup = TYPES[s['type']](s, c, i, n)
+    if theme:
+        markup = apply_theme_markup(markup, theme)
+    if theme and theme.get("light"):
+        markup += (
+            f'<div class="sheet-label">AI SULAB / {theme["label"]} · SHEET {i:02d}/{n:02d} · X:000 Y:000</div>'
+            '<div class="sheet-frame"></div>'
+        )
+        body_attr = f' class="blueprint" style="{theme_css_vars(theme)}"'
+    elif theme:
+        body_attr = f' style="{theme_css_vars(theme)};background:{theme["bg"]}"'
+    else:
+        body_attr = ''
+    return f"<!doctype html><html><head><meta charset='utf-8'><style>{BASE_CSS}</style></head><body{body_attr}>{markup}</body></html>"
+
+
 # ---------- 6종 범용 데이터 기반 비주얼 컴포넌트 ----------
 def v_cards(s, c):
     vd = s.get("visual_data") or {}
@@ -125,19 +301,20 @@ def v_cards(s, c):
     for i, it in enumerate(items[:3]):
         rot = (-3, 2, -2)[i]
         top = 290 + (i % 2) * 34
+        stage_style, status = stage_ui(i, len(items[:3]))
         cards_html += (
-            f'<div class="card" style="left:{92 + i * 310}px;top:{top}px;width:276px;height:310px;padding:30px;transform:rotate({rot}deg)">'
+            f'<div class="card" style="left:{92 + i * 310}px;top:{top}px;width:276px;height:310px;padding:30px;transform:rotate({rot}deg)"><div class="stage" style="{stage_style}">'
             f'<div class="pill" style="background:{colors[i % 3]};font-size:20px">{esc(it.get("tag", f"0{i+1}"))}</div>'
             f'<div style="font-weight:900;font-size:38px;margin-top:28px;line-height:1.18;letter-spacing:-.02em">{esc(it.get("title", ""))}</div>'
             f'<div style="font-weight:600;font-size:22px;color:#666;margin-top:16px;line-height:1.4">{esc(it.get("sub", ""))}</div>'
-            f"</div>"
+            f"{status}</div></div>"
         )
     return (
         f'<div class="grid"></div>'
         f'<div style="position:absolute;left:72px;right:72px;top:115px;text-align:center">'
         f'<div class="pill" style="background:{INK};color:{ACCENT};font-size:22px">{esc(badge)}</div>'
         f'<div style="font-weight:900;font-size:66px;letter-spacing:-.04em;margin-top:18px;line-height:1.15">{esc(headline)}</div>'
-        f"</div>{cards_html}"
+        f'</div>{cards_html}<div class="demo-tag">예시 화면 · 모의 UI</div>'
     )
 
 
@@ -152,8 +329,10 @@ def v_terminal(s, c):
     rows = ""
     for idx, ln in enumerate(lines[:6]):
         t = ln.get("type", "out")
-        txt = esc(ln.get("text", ""))
-        delay = 0.45 + idx * 0.35
+        count = len(lines[:6])
+        duration = 4.8 / max(1, count)
+        delay = .4 + idx * duration
+        txt = typed_text(ln.get("text", ""), delay, duration * .92)
         if t == "cmd":
             color = ACCENT
             weight = 700
@@ -194,13 +373,14 @@ def v_workflow(s, c):
     items_html = []
     for i, nd in enumerate(nodes[:3]):
         delay = 0.4 + i * 0.35
+        stage_style, status = stage_ui(i, len(nodes[:3]))
         bg = ACCENT if i == len(nodes[:3]) - 1 else "#FFFFFF"
         items_html.append(
             f'<div class="seq" style="animation-delay:{delay:.2f}s;width:255px;background:{bg};border-radius:28px;padding:34px 24px;text-align:center;box-shadow:0 20px 50px #00000018">'
-            f'<div style="font-size:56px">{esc(nd.get("icon", "⚡"))}</div>'
+            f'<div class="stage" style="{stage_style}"><div style="font-size:56px">{esc(nd.get("icon", "⚡"))}</div>'
             f'<div style="font-weight:900;font-size:34px;margin-top:16px;color:{INK}">{esc(nd.get("label", ""))}</div>'
             f'<div style="font-weight:600;font-size:22px;color:#555;margin-top:10px">{esc(nd.get("sub", ""))}</div>'
-            f"</div>"
+            f"{status}</div></div>"
         )
         if i < len(nodes[:3]) - 1:
             items_html.append(f'<div style="font-size:44px;font-weight:900;color:{INK}">→</div>')
@@ -210,7 +390,7 @@ def v_workflow(s, c):
     </div>
     <div class="seq" style="animation-delay:1.4s;position:absolute;left:50%;top:535px;transform:translateX(-50%);background:{INK};color:{ACCENT};padding:16px 34px;border-radius:50px;font-weight:800;font-size:26px;white-space:nowrap">
       {esc(caption)}
-    </div>"""
+    </div><div class="demo-tag">예시 화면 · 모의 UI</div>"""
 
 
 def v_compare(s, c):
@@ -274,12 +454,12 @@ def v_prompt_box(s, c):
     return f"""<div class="grid"></div>
     <div class="card" style="left:96px;top:115px;width:888px;padding:34px 40px;background:{INK};color:#fff">
       <div style="font-size:22px;font-weight:800;color:{ACCENT};letter-spacing:.08em">{esc(p_label)}</div>
-      <div class="seq" style="animation-delay:.45s;font-size:31px;font-weight:700;margin-top:14px;line-height:1.45">"{esc(prompt)}"</div>
+      <div class="seq" style="animation-delay:.45s;font-size:31px;font-weight:700;margin-top:14px;line-height:1.45">"{typed_text(prompt, .45, 1.8)}"</div>
     </div>
     <div class="card" style="left:96px;top:375px;width:888px;padding:32px 40px;background:#FFFFFF;border:2px solid #E5E5E5">
       <div style="font-size:21px;font-weight:800;color:#666;letter-spacing:.08em">{esc(r_label)}</div>
-      <div class="seq" style="animation-delay:1.05s;font-size:29px;font-weight:700;color:{INK};margin-top:12px;line-height:1.45">{esc(result)}</div>
-      <div class="seq" style="animation-delay:1.5s;display:flex;gap:10px;margin-top:22px">{tag_html}</div>
+      <div class="seq" style="animation-delay:1.05s;font-size:29px;font-weight:700;color:{INK};margin-top:12px;line-height:1.45">{typed_text(result, 2.5, 3.0)}</div>
+      <div class="seq" style="animation-delay:5.55s;display:flex;gap:10px;margin-top:22px">{tag_html}</div>
     </div>
     <div class="demo-tag">설명용 연출</div>"""
 
@@ -397,12 +577,12 @@ def cta(s, c, i, n):
 TYPES = {"cover": cover, "body": body, "cta": cta}
 
 
-def render_video(pg, hp, mp4, seconds=6, fps=30):
+def render_video(pg, hp, mp4, seconds=9, fps=30):
     pg.goto(hp.resolve().as_uri())
     pg.evaluate("document.fonts.ready")
     pg.wait_for_timeout(180)
     with tempfile.TemporaryDirectory() as td:
-        for f in range(seconds * fps):
+        for f in range(int(round(seconds * fps))):
             t = f * 1000 / fps
             pg.evaluate(f"document.getAnimations().forEach(a=>{{a.pause();a.currentTime={t}}})")
             pg.screenshot(path=f"{td}/{f:04d}.jpg", type="jpeg", quality=92)
@@ -440,13 +620,13 @@ def main(post_dir, video=False):
         b = launch_browser(p)
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
         for i, s in enumerate(c["slides"], 1):
-            doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{BASE_CSS}</style></head><body>{TYPES[s['type']](s, c, i, n)}</body></html>"
+            doc = slide_document(s, c, i, n)
             hp = out / f"{i:02d}.html"
             hp.write_text(doc, encoding="utf-8")
             pg.goto(hp.resolve().as_uri())
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(250)
-            pg.evaluate("document.getAnimations().forEach(a=>{a.pause();a.currentTime=5000})")
+            pg.evaluate("document.getAnimations().forEach(a=>{a.pause();a.currentTime=8500})")
             pg.screenshot(path=str(out / f"{i:02d}.png"))
             if video:
                 render_video(pg, hp, out / f"{i:02d}.mp4")

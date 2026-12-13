@@ -1,8 +1,14 @@
 """AI SULAB v2 범용 릴스 렌더러: content.json → 9:16(1080x1920) 전용 릴스 영상.
 
-사용법: python reel2.py posts/<게시물 폴더>
+사용법:
+  python reel2.py posts/<게시물 폴더>
+  python reel2.py posts/<게시물 폴더> --voice female --out reel_female.mp4
+  python reel2.py posts/<게시물 폴더> --voice male --out reel_male.mp4
+  python reel2.py posts/<게시물 폴더> --bgm assets/bgm/트랙.mp3
 결과: posts/<게시물 폴더>/reel.mp4 (+ reel_cover.jpg)
 """
+import argparse
+import asyncio
 import json
 import pathlib
 import subprocess
@@ -35,6 +41,19 @@ CSS = (
 .src{{font-size:23px;color:#8a8a8a;font-weight:500;margin-top:26px}}
 .u{{animation:up .6s cubic-bezier(.2,.8,.2,1) both}}
 .hl{{color:{INK};background:{ACCENT};padding:0 14px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
+.blueprint .prog span{{background:var(--th-border,#B6C3CD)}}
+.blueprint .prog span i{{background:var(--th-accent,#2563EB)}}
+.blueprint .cat{{color:var(--th-accent,#2563EB);border-color:var(--th-border,#A9BAC6);background:var(--th-accent-soft,#DCE8F7)}}
+.blueprint .vbox{{background:var(--th-bg,#F6F3EC);border:1px solid var(--th-border,#B6C3CD)}}
+.blueprint .step{{color:var(--th-ink,#1C2630);background:var(--th-accent-soft,#DCE8F7);border:1px solid var(--th-border,#A9BAC6)}}
+.blueprint .t1{{color:var(--th-ink,#1C2630)}}
+.blueprint .b1{{color:var(--th-body,#43525F)}}
+.blueprint .src{{color:var(--th-muted,#536572)}}
+.blueprint .hl{{color:var(--th-ink,#1C2630);background:var(--th-accent-soft,#DCE8F7)}}
+.voice-sub-wrap{{position:absolute;left:56px;right:56px;bottom:235px;display:flex;justify-content:center;pointer-events:none;z-index:20}}
+.voice-sub{{position:absolute;bottom:0;max-width:940px;background:rgba(15,23,42,.92);color:#FFFFFF;font-weight:800;font-size:42px;line-height:1.32;letter-spacing:-.025em;padding:18px 34px;border-radius:24px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.14);opacity:0;animation:cue-pop var(--d) linear var(--s) both}}
+.voice-sub .vh{{color:#7DD3FC}}
+@keyframes cue-pop{{0%{{opacity:0;transform:translateY(14px)}}8%{{opacity:1;transform:translateY(0)}}94%{{opacity:1;transform:translateY(0)}}100%{{opacity:0;transform:translateY(-4px)}}}}
 @keyframes zoomin{{from{{scale:1.1}}to{{scale:1}}}}
 @keyframes beat{{0%,100%{{scale:1}}50%{{scale:1.06}}}}
 """
@@ -131,25 +150,141 @@ def scene_cta(s, c, i, n, dur):
     </div>"""
 
 
-def scenes(c):
+VOICE_PRESETS = {
+    "female": ("ko-KR-SunHiNeural", "+16%", "+0Hz", ""),
+    "male": ("ko-KR-InJoonNeural", "+16%", "+0Hz", ""),
+    "male_multi": ("ko-KR-HyunsuMultilingualNeural", "+12%", "+0Hz", ""),
+    "suri": ("ko-KR-SunHiNeural", "+15%", "+28Hz", "aresample=48000,asetrate=48000*1.12,aresample=48000,atempo=0.8929,highpass=f=120"),
+    "suri_hybrid": "hybrid",
+}
+
+
+def resolve_voice(c, voice_arg=None):
+    raw = voice_arg if voice_arg is not None else c.get("voice")
+    if not raw:
+        return None
+    val = str(raw).strip()
+    low = val.lower()
+    if low in ("none", "off", "silent", "mute"):
+        return None
+    if low == "suri_hybrid":
+        return ("suri_hybrid", None, None, None)
+    if low in VOICE_PRESETS:
+        return VOICE_PRESETS[low]
+    return (val, "+14%", "+0Hz", "")
+
+
+def slide_narration_items(s):
+    lines = s.get("narration_lines")
+    if isinstance(lines, list) and lines:
+        out = []
+        for item in lines:
+            if isinstance(item, dict) and item.get("say"):
+                out.append({
+                    "say": str(item["say"]).strip(),
+                    "sub": str(item.get("sub") or item["say"]).strip(),
+                    "hl": str(item.get("hl") or "").strip(),
+                })
+            elif isinstance(item, str) and item.strip():
+                out.append({"say": item.strip(), "sub": item.strip(), "hl": ""})
+        if out:
+            return out
+    parts = [p.strip() for p in [s.get("title", "").replace("\n", " "), s.get("body", "").replace("\n", " ")] if p.strip()]
+    return [{"say": p, "sub": p, "hl": ""} for p in parts[:2]]
+
+
+def voice_sub_html(cues):
+    if not cues:
+        return ""
+    items = []
+    for st, en, sub, hl in cues:
+        dur = max(0.2, en - st)
+        txt = R.highlight_text(sub, hl, style="color:#7DD3FC") if hl else esc(sub)
+        items.append(f'<div class="voice-sub" style="--s:{st:.3f}s;--d:{dur:.3f}s">{txt}</div>')
+    return f'<div class="voice-sub-wrap">{"".join(items)}</div>'
+
+
+async def _synth_all(td, slides, voice_spec):
+    import edge_tts
+    vdir = pathlib.Path(td) / "voice"
+    vdir.mkdir(exist_ok=True)
+    lead = 0.15
+    gap = 0.16
+    tail = 0.38
+    results = []
+    for i, s in enumerate(slides):
+        if voice_spec[0] == "suri_hybrid":
+            spec = VOICE_PRESETS["suri"] if s.get("type") in ("cover", "cta") else VOICE_PRESETS["female"]
+        else:
+            spec = voice_spec
+        vname, rate, pitch, extra_af = spec
+        items = slide_narration_items(s)
+        cues = []
+        chunks = [np.zeros((int(SR * lead), 2), dtype=np.int16)]
+        cur = lead
+        for j, it in enumerate(items):
+            mp3 = vdir / f"s{i}_{j}.mp3"
+            wav = vdir / f"s{i}_{j}.wav"
+            last_err = None
+            for _ in range(3):
+                try:
+                    await asyncio.wait_for(
+                        edge_tts.Communicate(it["say"], voice=vname, rate=rate, pitch=pitch).save(str(mp3)),
+                        timeout=45,
+                    )
+                    last_err = None
+                    break
+                except Exception as exc:
+                    last_err = exc
+                    await asyncio.sleep(1.0)
+            if last_err:
+                raise last_err
+            trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+            af = f"{extra_af},{trim}" if extra_af else trim
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3),
+                    "-af", af,
+                    "-ar", str(SR), "-ac", "2", "-sample_fmt", "s16", str(wav),
+                ],
+                check=True,
+            )
+            with wave.open(str(wav), "rb") as wf:
+                raw = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).reshape(-1, 2)
+            dur = len(raw) / SR
+            cues.append((cur, cur + dur + 0.12, it["sub"], it["hl"]))
+            chunks.append(raw)
+            cur += dur
+            if j < len(items) - 1:
+                chunks.append(np.zeros((int(SR * gap), 2), dtype=np.int16))
+                cur += gap
+        chunks.append(np.zeros((int(SR * tail), 2), dtype=np.int16))
+        cur += tail
+        scene_pcm = np.vstack(chunks)
+        scene_dur = max(3.2, round(cur, 2))
+        results.append((scene_dur, scene_pcm, cues))
+    return results
+
+
+def scenes(c, dur_overrides=None):
     sl = c["slides"]
     n = len(sl)
-    durs = {"cover": 3.6, "cta": 4.4}
+    durs = {"cover": 4.2, "cta": 5.5}
     out = []
     for i, s in enumerate(sl):
-        d = durs.get(s["type"]) or round(3.0 + len(s.get("body", "")) / 50, 1)
+        d = dur_overrides[i] if dur_overrides else (durs.get(s["type"]) or round(max(5.0, 4.4 + len(s.get("body", "")) / 35), 1))
         fn = {"cover": scene_hook, "cta": scene_cta}.get(s["type"], scene_body)
         out.append((d, fn(s, c, i, n, d)))
     return out
 
 
-def render_scene(pg, html_doc, path, dur, td, idx):
+def render_scene(pg, html_doc, path, dur, td, idx, start_offset=None):
     hp = pathlib.Path(td) / f"s{idx}.html"
     hp.write_text(html_doc, encoding="utf-8")
     pg.goto(hp.resolve().as_uri())
     pg.evaluate("document.fonts.ready")
     pg.wait_for_timeout(200)
-    start = 1.2 if idx == 0 else 0.0
+    start = (1.2 if idx == 0 else 0.0) if start_offset is None else start_offset
     fdir = pathlib.Path(td) / f"f{idx}"
     fdir.mkdir()
     total = int(round((dur + XF) * FPS))
@@ -186,7 +321,7 @@ def env(x, a=0.01, r=0.3):
     return x * e
 
 
-def music(total, cuts):
+def music(total, cuts=None):
     bpm = 108
     beat = 60 / bpm
     out = np.zeros(int(SR * (total + 1)))
@@ -219,18 +354,6 @@ def music(total, cuts):
             add(env(tone(m2f(ch[(b * 2 + 1) % 3] + 12), beat * 0.45, 0.03), 0.005, 0.2), bt + beat / 2)
         t += bar
         k += 1
-    for ct in cuts:
-        d = 0.45
-        n_ = int(SR * d)
-        x = rng.standard_normal(n_)
-        f = np.linspace(0.02, 0.4, n_)
-        y = np.zeros(n_)
-        acc = 0
-        for i_ in range(n_):
-            acc += f[i_] * (x[i_] - acc)
-            y[i_] = acc
-        y *= np.sin(np.linspace(0, np.pi, n_)) ** 2 * 0.35
-        add(y, max(0, ct - d * 0.6))
     out = out[: int(SR * total)]
     fade = min(len(out), int(SR * 1.2))
     out[-fade:] *= np.linspace(1, 0, fade)
@@ -239,60 +362,155 @@ def music(total, cuts):
     return np.stack([out, out], 1)
 
 
-def main(post_dir):
+def resolve_bgm(post, c, bgm_arg=None):
+    """Return ('none', None), ('synth', None), or ('file', Path)."""
+    raw = bgm_arg if bgm_arg is not None else c.get("bgm")
+    if not raw:
+        for ext in ("mp3", "wav", "m4a", "aac"):
+            cand = post / f"bgm.{ext}"
+            if cand.exists():
+                return "file", cand
+        return "none", None
+    val = str(raw).strip()
+    low = val.lower()
+    if low in ("none", "silent", "off", "mute"):
+        return "none", None
+    if low == "synth":
+        return "synth", None
+    for cand in (
+        pathlib.Path(val),
+        post / val,
+        R.ROOT / val,
+        R.ROOT / "assets" / "bgm" / val,
+    ):
+        if cand.exists() and cand.is_file():
+            return "file", cand.resolve()
+    raise FileNotFoundError(f"BGM file not found: {val}")
+
+
+def main(post_dir, bgm=None, voice=None, out_name="reel.mp4"):
     post = pathlib.Path(post_dir)
     c = json.loads((post / "content.json").read_text(encoding="utf-8"))
-    sc = scenes(c)
-    with tempfile.TemporaryDirectory() as td, sync_playwright() as p:
-        b = R.launch_browser(p)
-        pg = b.new_page(viewport={"width": W, "height": H})
-        clips = []
-        for idx, (d, body_html) in enumerate(sc):
-            doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{body_html}</body></html>"
-            cp = pathlib.Path(td) / f"c{idx}.mp4"
-            render_scene(pg, doc, cp, d, td, idx)
-            clips.append((cp, d))
-            print(f"scene {idx + 1}/{len(sc)} ({d}s)")
-        b.close()
+    bgm_mode, bgm_path = resolve_bgm(post, c, bgm_arg=bgm)
+    voice_spec = resolve_voice(c, voice_arg=voice)
+    bgm_volume = float(c.get("bgm_volume", 0.14 if voice_spec else 0.35))
+    out_mp4 = post / out_name
+    with tempfile.TemporaryDirectory() as td:
+        voice_data = asyncio.run(_synth_all(td, c["slides"], voice_spec)) if voice_spec else None
+        dur_overrides = [vd[0] for vd in voice_data] if voice_data else None
+        sc = scenes(c, dur_overrides=dur_overrides)
+        with sync_playwright() as p:
+            b = R.launch_browser(p)
+            pg = b.new_page(viewport={"width": W, "height": H})
+            clips = []
+            theme = R.get_theme(c)
+            for idx, (d, body_html) in enumerate(sc):
+                if theme:
+                    body_html = R.apply_theme_markup(body_html, theme)
+                if voice_data:
+                    body_html += voice_sub_html(voice_data[idx][2])
+                if theme and theme.get("light"):
+                    body_attr = f' class="blueprint" style="{R.theme_css_vars(theme)}"'
+                elif theme:
+                    body_attr = f' style="{R.theme_css_vars(theme)};background:{theme["bg"]}"'
+                else:
+                    body_attr = ""
+                doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body{body_attr}>{body_html}</body></html>"
+                cp = pathlib.Path(td) / f"c{idx}.mp4"
+                render_scene(pg, doc, cp, d, td, idx, start_offset=(0.0 if voice_data else None))
+                clips.append((cp, d))
+                print(f"scene {idx + 1}/{len(sc)} ({d}s)")
+            b.close()
 
         inputs = sum([["-i", str(cp)] for cp, _ in clips], [])
-        fc, prev, off, cuts = [], "0:v", 0.0, []
+        fc, prev, off, starts = [], "0:v", 0.0, [0.0]
         trans = ["slideleft"] * max(1, len(clips) - 2) + ["fade"]
         for k in range(1, len(clips)):
             off += clips[k - 1][1]
-            cuts.append(off)
+            starts.append(off)
             lab = f"v{k}"
             fc.append(f"[{prev}][{k}:v]xfade=transition={trans[(k - 1) % len(trans)]}:duration={XF}:offset={off:.3f}[{lab}]")
             prev = lab
         total = sum(d for _, d in clips) + XF
-        wav = pathlib.Path(td) / "a.wav"
-        a = (music(total, cuts) * 32767).astype(np.int16)
-        with wave.open(str(wav), "wb") as w:
-            w.setnchannels(2)
-            w.setsampwidth(2)
-            w.setframerate(SR)
-            w.writeframes(a.tobytes())
+        audio_idx = len(clips)
+
+        if voice_data:
+            master = np.zeros((int(SR * (total + 1.0)), 2), dtype=np.float32)
+            for idx, (_, pcm, _) in enumerate(voice_data):
+                pos = int(starts[idx] * SR)
+                end = min(len(master), pos + len(pcm))
+                master[pos:end] += pcm[: end - pos].astype(np.float32) / 32767.0
+            master = np.clip(master[: int(SR * total)], -0.98, 0.98)
+            vwav = pathlib.Path(td) / "voice_master.wav"
+            with wave.open(str(vwav), "wb") as w:
+                w.setnchannels(2)
+                w.setsampwidth(2)
+                w.setframerate(SR)
+                w.writeframes((master * 32767).astype(np.int16).tobytes())
+            if bgm_mode == "file":
+                audio_inputs = ["-i", str(vwav), "-stream_loop", "-1", "-i", str(bgm_path)]
+                fade_out_at = max(0.0, total - 1.5)
+                fc.append(
+                    f"[{audio_idx}:a]volume=1.0[va];"
+                    f"[{audio_idx+1}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,volume={bgm_volume:.2f},"
+                    f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_at:.2f}:d=1.5[ba];"
+                    f"[va][ba]amix=inputs=2:normalize=0,alimiter=limit=0.95[aout]"
+                )
+                audio_map = "[aout]"
+            else:
+                audio_inputs = ["-i", str(vwav)]
+                audio_map = f"{audio_idx}:a"
+        elif bgm_mode == "file":
+            audio_inputs = ["-stream_loop", "-1", "-i", str(bgm_path)]
+            fade_out_at = max(0.0, total - 1.5)
+            fc.append(
+                f"[{audio_idx}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,"
+                f"volume={bgm_volume:.2f},afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_at:.2f}:d=1.5[aout]"
+            )
+            audio_map = "[aout]"
+        elif bgm_mode == "synth":
+            wav = pathlib.Path(td) / "a.wav"
+            a = (music(total) * 32767).astype(np.int16)
+            with wave.open(str(wav), "wb") as w:
+                w.setnchannels(2)
+                w.setsampwidth(2)
+                w.setframerate(SR)
+                w.writeframes(a.tobytes())
+            audio_inputs = ["-i", str(wav)]
+            audio_map = f"{audio_idx}:a"
+        else:
+            audio_inputs = ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+            audio_map = f"{audio_idx}:a"
+
         subprocess.run(
             [
-                "ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", str(wav),
-                "-filter_complex", ";".join(fc), "-map", f"[{prev}]", "-map", f"{len(clips)}:a",
+                "ffmpeg", "-y", "-loglevel", "error", *inputs, *audio_inputs,
+                "-filter_complex", ";".join(fc), "-map", f"[{prev}]", "-map", audio_map,
                 "-c:v", "libx264", "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p", "-r", str(FPS),
                 "-b:v", "6M", "-maxrate", "7M", "-bufsize", "14M", "-g", "60", "-x264-params", "open-gop=0",
-                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart",
-                str(post / "reel.mp4"),
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.3f}", "-movflags", "+faststart",
+                str(out_mp4),
             ],
             check=True,
         )
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-loglevel", "error", "-ss", "1.8",
-            "-i", str(post / "reel.mp4"), "-frames:v", "1", "-q:v", "2",
-            str(post / "reel_cover.jpg"),
-        ],
-        check=True,
-    )
-    print(f"reel: {post / 'reel.mp4'} ({total:.1f}s)")
+    if out_name == "reel.mp4":
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error", "-ss", "1.8",
+                "-i", str(out_mp4), "-frames:v", "1", "-q:v", "2",
+                str(post / "reel_cover.jpg"),
+            ],
+            check=True,
+        )
+    vlabel = voice_spec[0] if voice_spec else "none"
+    print(f"reel: {out_mp4} ({total:.1f}s, voice={vlabel}, bgm={bgm_mode})")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    ap = argparse.ArgumentParser()
+    ap.add_argument("post_dir", help="posts/<게시물 폴더>")
+    ap.add_argument("--bgm", default=None, help="무음(none), 지정 음원 파일 경로, 또는 synth")
+    ap.add_argument("--voice", default=None, help="내레이션 음성: female, male, male_classic, edge-tts 음성명, 또는 none")
+    ap.add_argument("--out", default="reel.mp4", help="출력 파일명 (기본 reel.mp4)")
+    args = ap.parse_args()
+    main(args.post_dir, bgm=args.bgm, voice=args.voice, out_name=args.out)

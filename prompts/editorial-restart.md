@@ -12,6 +12,9 @@ brand/restart.json을 브랜드 기준으로 사용한다. 과거의 소상공�
 - ai.trend.kr: 읽기 쉬운 잡지형 편집과 게시물별 자료 아카이브.
 이름·마스코트·원고·캡션 서명은 독자적으로 만든다. 댓글 수가 많은 이유를 DM 자동화 덕분이라고 단정하지 않는다.
 
+## 브랜드 색감 및 멀티 테마 (2026-12-13 개편)
+검정+라임 단일 스타일을 고집하지 않는다. `references/2026-12-13-benchmark-8-accounts.md`와 `brand/restart.json`의 `visual_policy`에 따라, **제목 위치·번호 칩·여백 규칙**으로 통일감을 잡고 배경과 포인트 컬러는 주제에 맞게 5종 테마(`blueprint`, `editorial`, `clean`, `studio`, `midnight`)를 로테이션한다. 캐러셀(`render.py`)과 릴스(`reel2.py`) 모두 `content.json`의 `theme`을 따른다.
+
 ## 소재 선택
 최신 AI 정보 계정이라는 목적이 우선이다. 일반적인 글쓰기·프롬프트 기초 팁을 기본 소재로 고르지 않는다. 새 도구·공식 기능 변화·GitHub와 스킬 생태계의 주목할 프로젝트·직접 재현 가능한 활용을 우선한다. 사용자가 2026-12-04 제공한 DgHktiyCJyT, DgCTQgpT5C_, DgHzCs1A3zr 게시물의 정보 효용과 화면 전개를 참고한다.
 

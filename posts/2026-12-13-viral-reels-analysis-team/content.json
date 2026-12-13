@@ -1,0 +1,257 @@
+{
+  "id": "2026-12-13-viral-reels-analysis-team",
+  "theme": "blueprint",
+  "voice": "suri",
+  "category": "AI WORKFLOW | 릴스 분석팀",
+  "source": "Claude Code·Claude 고객센터 공식 문서 · 화면은 예시",
+  "sources": [
+    {
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "checked_at": "2026-12-13T05:31:49+09:00",
+      "note": "서브에이전트는 각자 별도 컨텍스트·시스템 프롬프트로 동작 (역할 분담 개념 근거)"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8241126-what-kinds-of-documents-can-i-upload-to-claude",
+      "checked_at": "2026-12-13T05:31:49+09:00",
+      "note": "업로드 지원: 문서·이미지(JPEG/PNG/GIF/WebP). 영상·오디오 언급 없음 → 자막 붙여넣기·캡처 업로드로 안내"
+    }
+  ],
+  "dm_keyword": null,
+  "slides": [
+    {
+      "type": "cover",
+      "title": "터진 릴스,\n운이 아니었어요",
+      "highlight": "운이 아니었어요",
+      "subtitle": "릴스 하나를 AI 분석팀 6개 역할로 나눠 봐요",
+      "hero_badge": "AI 분석팀",
+      "narration_lines": [
+        {"say": "터진 릴스, 운이 아니었어요.", "sub": "터진 릴스, 운이 아니었어요", "hl": "운이 아니었어요"},
+        {"say": "릴스 하나를 에이아이 분석팀 여섯 역할로 나눠 봅니다.", "sub": "릴스 하나를 AI 분석팀 6역할로 나눠 봐요", "hl": "AI 분석팀 6역할"}
+      ],
+      "cover_cards": [
+        {
+          "tag": "INPUT",
+          "title": "릴스 링크\n+ 자막"
+        },
+        {
+          "tag": "TEAM",
+          "title": "역할\n6개"
+        },
+        {
+          "tag": "OUTPUT",
+          "title": "내 버전\n훅 3개"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "pill": "예시 화면 · 수집가",
+      "title": "자막부터\n장면별로 모아요",
+      "highlight": "자막",
+      "visual": "terminal",
+      "visual_data": {
+        "title": "01 수집가 — collect",
+        "lines": [
+          {
+            "type": "cmd",
+            "text": "> 릴스 링크 + 자막·화면 문구 붙여넣기"
+          },
+          {
+            "type": "out",
+            "text": "[장면 1] 첫 화면 문구"
+          },
+          {
+            "type": "out",
+            "text": "[장면 2] 핵심 결과 제시"
+          },
+          {
+            "type": "out",
+            "text": "[장면 3] 따라 하는 단계"
+          },
+          {
+            "type": "ok",
+            "text": "✓ 장면 순서대로 정리 완료"
+          }
+        ]
+      },
+      "body": "AI는 영상을 직접 못 봐요.\n자막·화면 문구를 붙여넣거나\n장면 캡처를 올려주세요.",
+      "narration_lines": [
+        {"say": "첫 번째 수집가. 에이아이는 영상을 직접 못 봐요.", "sub": "① 수집가 · AI는 영상을 직접 못 봐요", "hl": "직접 못 봐요"},
+        {"say": "자막과 화면 문구, 캡처를 순서대로 모아줍니다.", "sub": "자막·화면 문구·캡처를 순서대로 모아요", "hl": "순서대로"}
+      ]
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "pill": "예시 화면 · 훅 분석가",
+      "title": "첫 2초를\n기준표로 채점해요",
+      "highlight": "첫 2초",
+      "visual": "cards",
+      "visual_data": {
+        "headline": "첫 2초 체크",
+        "badge": "HOOK",
+        "items": [
+          {
+            "tag": "궁금증",
+            "title": "다음이 궁금한가?",
+            "sub": "기준 1 · 5점 만점"
+          },
+          {
+            "tag": "결과",
+            "title": "결과를 먼저 보여주나?",
+            "sub": "기준 2 · 5점 만점"
+          },
+          {
+            "tag": "대상",
+            "title": "누구 얘기인지 분명한가?",
+            "sub": "기준 3 · 5점 만점"
+          }
+        ]
+      },
+      "body": "점수는 AI가 기준표로 매긴 참고값이에요.\n조회수 예측이 아니에요.",
+      "narration_lines": [
+        {"say": "두 번째 훅 분석가. 첫 이 초를 기준표로 채점해요.", "sub": "② 훅 분석가 · 첫 2초를 기준표로 채점", "hl": "첫 2초"},
+        {"say": "궁금증, 결과 선공개, 대상이 분명한지 참고값으로 봅니다.", "sub": "궁금증 · 결과 먼저 · 대상 분명", "hl": "결과 먼저"}
+      ]
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "pill": "예시 화면 · 구조 분석가",
+      "title": "장면이 바뀌는\n지점을 찾아요",
+      "highlight": "바뀌는",
+      "visual": "workflow",
+      "visual_data": {
+        "nodes": [
+          {
+            "icon": "🎯",
+            "label": "훅",
+            "sub": "멈추게 하기"
+          },
+          {
+            "icon": "🧩",
+            "label": "전개",
+            "sub": "이유·과정"
+          },
+          {
+            "icon": "✅",
+            "label": "결과",
+            "sub": "보여주기"
+          }
+        ],
+        "caption": "장면마다 맡은 역할을 붙여요"
+      },
+      "body": "전환 지점마다 무슨 역할인지 적으면\n잘된 구조가 한눈에 보여요.",
+      "narration_lines": [
+        {"say": "세 번째 구조 분석가. 장면이 바뀌는 지점을 찾아요.", "sub": "③ 구조 분석가 · 장면이 바뀌는 지점", "hl": "바뀌는 지점"},
+        {"say": "훅, 전개, 결과 역할을 붙이면 잘된 뼈대가 보입니다.", "sub": "훅 → 전개 → 결과 뼈대가 보여요", "hl": "뼈대"}
+      ]
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "pill": "예시 화면 · 댓글 분석가",
+      "title": "댓글에서\n반응 포인트를 찾아요",
+      "highlight": "반응 포인트",
+      "visual": "cards",
+      "visual_data": {
+        "headline": "댓글 분류",
+        "badge": "COMMENT",
+        "items": [
+          {
+            "tag": "질문",
+            "title": "어디서 써요?",
+            "sub": "정보가 더 필요"
+          },
+          {
+            "tag": "공감",
+            "title": "딱 필요했어요",
+            "sub": "저장 이유"
+          },
+          {
+            "tag": "반박",
+            "title": "이건 좀 다른데",
+            "sub": "보완할 지점"
+          }
+        ]
+      },
+      "body": "공개 댓글을 아이디 없이 붙여넣고\n반응이 몰린 장면을 찾아요.",
+      "narration_lines": [
+        {"say": "네 번째 댓글 분석가. 공개 댓글을 아이디 없이 넣어요.", "sub": "④ 댓글 분석가 · 아이디 없이 붙여넣기", "hl": "아이디 없이"},
+        {"say": "질문, 공감, 반박으로 나누면 반응 포인트가 보입니다.", "sub": "질문 · 공감 · 반박 반응 포인트", "hl": "반응 포인트"}
+      ]
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "pill": "예시 화면 · 대본 작가",
+      "title": "내 주제로\n훅 3개를 다시 써요",
+      "highlight": "훅 3개",
+      "visual": "prompt_box",
+      "visual_data": {
+        "prompt_label": "PROMPT",
+        "prompt": "구조만 참고해서 내 주제 '[주제]'로 첫 2초 훅 3개를 새로 써줘.",
+        "result_label": "예시 결과",
+        "result": "① 결과 먼저형 ② 질문형 ③ 대상 지목형 — 문장은 내 말로",
+        "tags": [
+          "복사해서 사용",
+          "구조만 참고"
+        ]
+      },
+      "body": "원본 문장을 바꿔 쓰는 게 아니에요.\n구조만 빌리고 내용은 내 이야기로.",
+      "narration_lines": [
+        {"say": "다섯 번째 대본 작가. 원본 문장은 베끼지 않아요.", "sub": "⑤ 대본 작가 · 원본 문장은 베끼지 않아요", "hl": "베끼지 않아요"},
+        {"say": "구조만 빌려서 내 주제로 첫 이 초 훅 세 개를 새로 써요.", "sub": "구조만 빌려 내 훅 3개를 새로 써요", "hl": "내 훅 3개"}
+      ]
+    },
+    {
+      "type": "body",
+      "num": 6,
+      "pill": "예시 화면 · 검수자",
+      "title": "베끼기와 사실을\n마지막에 걸러요",
+      "highlight": "마지막에",
+      "visual": "terminal",
+      "visual_data": {
+        "title": "06 검수자 — check",
+        "lines": [
+          {
+            "type": "cmd",
+            "text": "> 원본과 내 대본 비교"
+          },
+          {
+            "type": "warn",
+            "text": "! 원본과 겹치는 표현 → 다시 쓰기"
+          },
+          {
+            "type": "warn",
+            "text": "! 출처 없는 수치 → 삭제 또는 출처"
+          },
+          {
+            "type": "ok",
+            "text": "✓ 구조만 참고, 문장은 새로"
+          }
+        ]
+      },
+      "body": "구조는 배우고 문장은 새로 써요.\n숫자·사실은 공식 출처로 확인해요.",
+      "narration_lines": [
+        {"say": "여섯 번째 검수자. 겹치는 표현과 출처 없는 수치를 걸러요.", "sub": "⑥ 검수자 · 겹치는 표현·미검증 수치 차단", "hl": "차단"},
+        {"say": "숫자와 사실은 꼭 공식 출처로 마지막에 확인합니다.", "sub": "사실은 공식 출처로 마지막 확인", "hl": "공식 출처"}
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "구조를 보면\n다음 릴스가 보여요",
+      "body": "수집 → 훅 → 구조 → 댓글 → 대본 → 검수\n복붙 프롬프트는 캡션에 있어요.\n저장해 두고 다음 기획 때 꺼내 쓰세요.\n오늘도 함께해 줘서 고마워요, 수리였어요 👋",
+      "narration_lines": [
+        {"say": "구조를 보면 다음 릴스가 보입니다.", "sub": "구조를 보면 다음 릴스가 보여요", "hl": "다음 릴스"},
+        {"say": "복붙 프롬프트는 캡션에 있어요. 저장해 두고 다음 기획 때 써보세요.", "sub": "복붙 프롬프트는 캡션에 · 저장해 두세요", "hl": "캡션에"}
+      ]
+    }
+  ],
+  "caption_ko": "터진 릴스, 운이 아니었어요.\n잘된 릴스 하나를 AI 분석팀 6개 역할로 나눠 뜯어보는 방법이에요.\n\n① 수집가 – 자막·화면 문구 정리\n② 훅 분석가 – 첫 2초 기준표 채점\n③ 구조 분석가 – 장면 전환 정리\n④ 댓글 분석가 – 반응 포인트 찾기\n⑤ 대본 작가 – 내 버전 훅 3개\n⑥ 검수자 – 베끼기·사실 확인\n\n알아둘 점\n· AI는 릴스 영상을 직접 보지 못해요. 자막·화면 문구를 붙여넣거나 장면 캡처 이미지를 올려주세요.\n· 점수는 AI가 기준표로 매긴 참고값이에요. 조회수·수익 예측이 아니에요.\n· 구조만 배우고 문장·영상은 새로 만드세요. 댓글을 붙여넣을 땐 아이디를 지워주세요.\n· 카드 속 화면은 설명용 예시 화면이에요.\n\n[릴스 분석팀 프롬프트 · 복사해서 쓰세요]\n너는 6명으로 된 릴스 분석팀이야. 아래 릴스를 역할별로 분석해줘.\n1) 수집가: 자막·화면 문구를 장면 순서대로 정리\n2) 훅 분석가: 첫 2초를 '궁금증·결과 먼저·대상 분명' 기준으로 각 5점 채점하고 이유 설명\n3) 구조 분석가: 장면이 바뀌는 지점과 장면별 역할 정리\n4) 댓글 분석가: 댓글을 질문·공감·반박으로 나누고 반응이 몰린 장면 찾기\n5) 대본 작가: 구조만 참고해 내 주제로 첫 2초 훅 3개 작성\n6) 검수자: 원본과 겹치는 문장, 확인 안 된 수치·사실 표시\n모르는 내용은 추측하지 말고 \"확인 필요\"라고 써줘.\n내 주제: [ ]\n자막·화면 문구: [붙여넣기]\n댓글(아이디 삭제): [붙여넣기]\n\n저장해 두고 다음 릴스 기획 때 꺼내 쓰세요.\n제작 · AI SULAB",
+  "caption_en": "A viral Reel is rarely just luck.\nHere is how to break one Reel down with an AI analysis team of six roles: collector (captions and on-screen text), hook analyst (scores the first 2 seconds against a rubric), structure analyst (scene changes), comment analyst (reaction points), script writer (three hooks in your own version) and reviewer (copying and fact checks).\n\nNotes: AI cannot watch the Reel itself. Paste the captions and on-screen text or upload screenshots. Scores are rubric-based references, not view or revenue predictions. Learn the structure, then write your own words and footage. Remove usernames before pasting comments. Screens in the cards are illustrative examples.\n\nThe copy-and-paste prompt above asks the AI to play all six roles, write \"needs checking\" instead of guessing, and flag lines that overlap with the original.",
+  "hashtags": "#AI #릴스분석 #릴스기획 #Claude #AI프롬프트 #콘텐츠기획",
+  "publication_status": "approved_for_publish",
+  "review_note": "예시 화면 표기, 조회수·수익 수치 없음. blueprint 테마 + 수리 하이톤 보이스(62.6s) + 캐러셀 8장(9.0s) 대표 승인 완료."
+}
