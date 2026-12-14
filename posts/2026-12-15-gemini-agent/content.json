@@ -1,0 +1,118 @@
+{
+  "id": "2026-12-15-gemini-agent",
+  "theme": "guide",
+  "palette": "studio",
+  "pillar": "NEWS",
+  "brand": "AI SULAB",
+  "tool": "제미나이",
+  "category": "AI NEWS | 제미나이",
+  "source": "출처 · Google Gemini 앱 릴리스 노트 (2026-12-14)",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "🤖",
+      "title": "제미나이 ==에이전트==\n한국어로도 무료예요"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "한국어·==0원==으로 열렸어요",
+      "sub": "12월 14일 ==새 에이전트==",
+      "stat": "0원",
+      "unit": "",
+      "label": "개인 구글 계정 · 만 18세 이상",
+      "chips": [
+        "12/14 공개",
+        "한국어 지원",
+        "웹·안드로이드·iOS"
+      ],
+      "body": "제미나이 앱에 새 에이전트가 12월 14일 열렸어요.\n한국에서는 한국어로, 무료로 쓸 수 있어요.\n개인 구글 계정을 쓰는 만 18세 이상이 대상이에요.\n웹·안드로이드·iOS·데스크톱에서 모두 돼요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "steps",
+      "title": "여는 건 ==메뉴 한 번==",
+      "sub": "시작은 ==3단계==",
+      "app": "Gemini 앱 · 왼쪽 메뉴",
+      "steps": [
+        "왼쪽 메뉴에서 Agent 누르기",
+        "Gmail·캘린더 연결하기",
+        "할 일을 말하거나 적기"
+      ],
+      "body": "제미나이 앱 왼쪽 메뉴의 \"Agent\"를 눌러 시작해요.\n\"Gmail\"과 \"캘린더\" 2가지를 연결하면 일정에 맞춰 일해요.\n연결은 선택이고, 연결한 뒤에만 접근해요.\n타이핑과 말하기를 한 대화에서 오가며 쓸 수 있어요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "chat",
+      "title": "여러 일을 ==동시에== 맡겨요",
+      "sub": "하는 동안 ==대화는 계속==",
+      "app": "Gemini · Agent",
+      "chat": [
+        [
+          "me",
+          "내일 일정 정리하고, 안 읽은 메일 중 급한 것만 알려 줘"
+        ],
+        [
+          "ai",
+          "일정부터 보고 급한 메일을 골라 볼게요. 진행 상황을 보여 드릴게요 ✅"
+        ]
+      ],
+      "body": "\"여러 작업\"을 한꺼번에 맡길 수 있어요.\n일하는 동안에도 다른 이야기를 계속 나눌 수 있어요.\n\"진행 상황\"을 화면에서 바로 볼 수 있어요.\n움직이기 전에는 나에게 먼저 확인해요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "steps",
+      "title": "아침 ==브리핑==도 해 줘요",
+      "sub": "알려 주는 건 ==3가지==",
+      "app": "Gemini · Agent 기능",
+      "steps": [
+        "나에게 맞춘 아침 브리핑",
+        "급한 일 먼저 알림",
+        "놓친 일·후속 일 챙기기"
+      ],
+      "body": "하루를 시작할 때 \"아침 브리핑\"을 받아요.\n급한 일은 먼저 알려 줘요.\n깊게 이야기할 주제는 따로 새 대화로 이어 가요.\n미국에서는 가게에 전화하고 \"구글페이\" 결제도 해요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "steps",
+      "title": "제미나이 ==라이브==도 새로워졌어요",
+      "sub": "말로 ==여러 개==, 전화 끊어도 계속",
+      "app": "Gemini Live · 안드로이드·iOS",
+      "steps": [
+        "음성으로 할 일 여러 개 맡기기",
+        "카메라·화면 공유로 보여 주기",
+        "끊어도 계속, 끝나면 알림"
+      ],
+      "body": "\"Gemini Live\"에서 할 일 여러 개를 말로 넘겨요.\n말하다 마음을 바꿔도 돼요.\n카메라나 화면을 공유해 보면서 시킬 수 있어요.\n통화를 끊어도 일이 이어지고 끝나면 알려 줘요."
+    },
+    {
+      "type": "body",
+      "num": 6,
+      "visual": "steps",
+      "title": "쓰기 전 ==알아 둘== 3가지",
+      "sub": "공식 안내 ==그대로==",
+      "app": "Gemini · 제공 범위",
+      "steps": [
+        "만 18세 이상·개인 계정만",
+        "라이브는 EEA·영국·스위스·나이지리아 제외",
+        "일부 기능은 설정·구독 필요"
+      ],
+      "body": "개인 구글 계정을 쓰는 만 18세 이상만 쓸 수 있어요.\n라이브는 EEA·영국·스위스·나이지리아가 빠져 있어요.\n일부 기능은 설정이나 구독이 필요하다고 안내해요.\n공식 안내는 지켜보다가 필요하면 끼어들라는 거예요."
+    },
+    {
+      "type": "cta",
+      "title": "오늘 한 번\n켜 볼까요?",
+      "body": "AI 비서 궁금한 친구에게 보내 주세요 📤\n시작 순서는 캡션에 정리했어요 📋\n매일 쉬운 AI 정보는 @ai.sulab에서"
+    }
+  ],
+  "caption_ko": "이제 제미나이 앱에서 한국어로 에이전트를 무료로 써 볼 수 있어요 🤖\n\n구글이 12월 14일 제미나이 앱에 새 에이전트를 열었어요. 한 대화에서 타이핑과 말하기를 오가며 여러 일을 한꺼번에 맡길 수 있어요.\n\n1️⃣ 제미나이 앱 왼쪽 메뉴에서 Agent 누르기\n2️⃣ Gmail·캘린더 연결하기(선택)\n3️⃣ 할 일을 말하거나 적고, 진행 상황 확인하기\n\n맡기는 동안에도 대화를 이어 갈 수 있고, 아침 브리핑과 급한 일 알림도 받아요. 움직이기 전에는 나에게 먼저 확인해요.\n같은 날 새 제미나이 라이브도 나왔어요. 음성으로 할 일을 여러 개 맡기면 전화를 끊어도 이어서 하고, 끝나면 알려 줘요.\n\n⚠️ 알아 둘 것\n· 개인 구글 계정을 쓰는 만 18세 이상만 쓸 수 있어요.\n· 가게에 전화하고 구글페이로 결제하는 기능은 미국에서만 안내됐어요.\n· 라이브는 EEA·영국·스위스·나이지리아에서는 쓸 수 없고, 일부 기능은 설정이나 구독이 필요해요.\n· 단계적으로 열리고 있어서 아직 메뉴가 안 보일 수 있어요.\n\n📋 복사용\n내일 일정 정리하고, 안 읽은 메일 중 급한 것만 알려 줘\n\n📌 AI 비서가 궁금한 친구에게 공유해 주세요.",
+  "caption_en": "Gemini's new agent is rolling out free (Dec 14), including Korean in South Korea 🤖\n\nTap \"Agent\" in the Gemini app's left menu, connect Gmail and Calendar, and hand off several tasks while you keep chatting. It checks with you before acting. Next-gen Gemini Live also lets you hand off tasks by voice.",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Google Gemini Release Notes\nContent curated by @ai.sulab",
+  "hashtags": "#제미나이 #Gemini #AI에이전트 #AI소식 #AI활용 #생산성 #AI툴 #수랩",
+  "topic": "gemini/agent"
+}
