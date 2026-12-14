@@ -61,7 +61,8 @@
 
 ## 3. 원고 쓰기 — `posts/<YYYY-MM-DD>-<영문 슬러그>[-pm]/content.json`
 
-예시 두 개를 그대로 본떠 쓴다: 뉴스 `posts/2026-12-03-modu-ai/content.json`, 가이드 `drafts/2026-12-05-claude-project/content.json`.
+0. **훅 선정 (`hook-writer` 단계)**: 본문을 쓰기 전 `references/hook-bank.md`를 읽고, 같은 주제로 서로 다른 유형(`H1`~`H5`)의 **표지 훅 5안**을 먼저 만든 뒤 과장·미검증 표현이 없고 가장 선명한 **1안**을 표지 제목으로 채택한다(`.claude/agents/hook-writer.md` 참고).
+1. 예시 두 개를 그대로 본떠 쓴다: 뉴스 `posts/2026-12-03-modu-ai/content.json`, 가이드 `drafts/2026-12-05-claude-project/content.json`.
 
 - 장 수: 표지 1 + 본문 4~6 + 마무리 1 (최대 8장).
 - 제목: 숫자·혜택·대상 중 하나를 넣고, 핵심어 하나를 `==핵심어==`로 감싼다. 2줄 이내.
@@ -126,8 +127,9 @@ python3 build.py posts/<폴더>        # caption.txt, slides/NN.png·mp4·jpg, r
 4. 결과를 `posts/<폴더>/published.json`에 남기고 커밋: `{"instagram": "...", "reel": "...", "youtube": "...", "facebook": "...", "published_at": "..."}`
    - Aside(X·스레드·틱톡 담당, 08:40·19:40 예약. 네이버 블로그는 Aside 오전 7시 별도 예약)는 **published.json이 있는 폴더만** 올린다.
 
-## 7. 기록과 개선 (매주 일요일, 주간 점검 예약 작업이 자동 실행)
+## 7. 기록과 개선 (48시간 피드백 루프 + 매주 일요일 주간 점검)
 
+- **48시간 성과 기록 (`analyst` 단계, `.claude/agents/analyst.md`)**: 게시 약 48시간 뒤 6개 채널의 실제 관측 지표(조회·저장·공유·댓글, 미표시 지표는 `-`)를 `references/hook-bank.md`에 누적하고, 반응이 좋았던 훅 유형과 테마를 다음 회차 `hook-writer` 우선 후보로 반영한다.
 - 스프레드시트 '자동화 파이프라인' 시트에 게시물별 주제·기둥·시간·주소·저장·댓글을 적는다.
 - 기둥별 평균 저장·댓글, 가장 잘된 3건의 제목 패턴을 정리해 다음 주 주제 선택에 반영한다.
 
