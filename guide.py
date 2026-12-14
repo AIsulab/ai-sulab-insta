@@ -1,163 +1,376 @@
-"""AI SULAB 가이드형(GUIDE·PROMPT) 캐러셀 테마.
+"""AI SULAB 멀티 테마 가이드·뉴스 캐러셀 렌더러 (DgpstZ0EgiS 구조 + 5종 멀티 테마).
 
-content.json 에 "theme": "guide" 를 넣으면 render.py 가 이 모듈을 쓴다.
-제목·본문에서 ==핵심어== 로 감싼 부분은 강조색으로 바뀐다.
-본문 슬라이드는 visual 값으로 시연 화면 부품을 고른다(데이터만 바꾸면 매일 재사용):
-  prompt  : {"prompt": "복붙할 문장", "app": "Claude"}            프롬프트 입력창 + 복사 버튼
-  steps   : {"steps": ["설정 열기", "…", "…"], "app": "Claude"}     체크되는 단계 목록
-  chat    : {"chat": [["me","질문"],["ai","답"],…], "app": "ChatGPT"} 대화
-  window  : {"app": "Claude", "menu": ["프로젝트","…"], "pick": 0, "panel": ["…","…"]}  앱 화면
-  stat    : {"stat": "72", "unit": "개", "label": "…", "chips": ["…"]}  큰 숫자
+- 검정+라임 이모지 박스 고정을 해제하고 5종 고가독성 멀티 테마(editorial, blueprint, clean, studio, midnight) 지원
+- 표지(cover)는 0.00초 첫 프레임부터 제목·전체 구조 맵이 100% 보이도록 고정해 인스타 그리드 백지 썸네일 원천 방지
+- 표지 중앙에는 이모지 1개 대신 본문 슬라이드 흐름을 압축한 '전체 구조 레이어 카드'를 자동 배치해 한눈에 스토리 전달
+- 제목·본문에서 ==핵심어== 로 감싼 부분은 테마 포인트 컬러로 강조
+- 본문 시연 부품: prompt, steps, chat, window, stat (기존 content.json 100% 호환)
 """
+import hashlib
 import re
-from render import FONTS, ACCENT, INK, SPARK, esc
+from render import FONTS, esc
 
-CREAM = "#F4F1E8"
-DEEP = "#1F2A07"     # 크림 배경 위 강조 글자색 (라임 배경과 짝)
+PALETTES = {
+    "editorial": {
+        "name": "editorial",
+        "label": "EDITORIAL GUIDE",
+        "dark": False,
+        "bg": "#FAF7F2",
+        "surface": "#FFFFFF",
+        "surface_alt": "#F3ECE3",
+        "ink": "#1C1917",
+        "body": "#44403C",
+        "muted": "#78716C",
+        "accent": "#E85D2A",
+        "accent_soft": "#FDE6DC",
+        "accent_ink": "#FFFFFF",
+        "border": "#E2D5C8",
+        "grid": "#7A543E12",
+    },
+    "blueprint": {
+        "name": "blueprint",
+        "label": "FIELD MANUAL",
+        "dark": False,
+        "bg": "#F6F3EC",
+        "surface": "#FFFFFF",
+        "surface_alt": "#EDF1F5",
+        "ink": "#1C2630",
+        "body": "#43525F",
+        "muted": "#64748B",
+        "accent": "#2563EB",
+        "accent_soft": "#DCE8F7",
+        "accent_ink": "#FFFFFF",
+        "border": "#C5D2DD",
+        "grid": "#31567714",
+    },
+    "clean": {
+        "name": "clean",
+        "label": "CLEAN STUDIO",
+        "dark": False,
+        "bg": "#FFFFFF",
+        "surface": "#FAFAFC",
+        "surface_alt": "#F3F0FF",
+        "ink": "#16161D",
+        "body": "#444454",
+        "muted": "#6E6E85",
+        "accent": "#6D28D9",
+        "accent_soft": "#EDE9FE",
+        "accent_ink": "#FFFFFF",
+        "border": "#DFDCEB",
+        "grid": "#4C1D950f",
+    },
+    "studio": {
+        "name": "studio",
+        "label": "AI BRIEFING",
+        "dark": False,
+        "bg": "#F1F6FD",
+        "surface": "#FFFFFF",
+        "surface_alt": "#E5EFFB",
+        "ink": "#0F172A",
+        "body": "#334155",
+        "muted": "#64748B",
+        "accent": "#0284C7",
+        "accent_soft": "#DBEAFE",
+        "accent_ink": "#FFFFFF",
+        "border": "#C3D7EC",
+        "grid": "#0369A112",
+    },
+    "midnight": {
+        "name": "midnight",
+        "label": "DEV MODE",
+        "dark": True,
+        "bg": "#0E1117",
+        "surface": "#161B22",
+        "surface_alt": "#1F2630",
+        "ink": "#F8FAFC",
+        "body": "#CBD5E1",
+        "muted": "#94A3B8",
+        "accent": "#F97316",
+        "accent_soft": "#3B1E0D",
+        "accent_ink": "#FFFFFF",
+        "border": "#2D3748",
+        "grid": "#ffffff0f",
+    },
+}
+
+PILLAR_ROTATION = {
+    "NEWS": ("studio", "blueprint"),
+    "WEEKLY": ("studio", "editorial"),
+    "GUIDE": ("editorial", "blueprint"),
+    "PROMPT": ("clean", "editorial"),
+    "WORKFLOW": ("blueprint", "clean"),
+}
+
+
+def resolve_palette(c):
+    c = c or {}
+    for key in ("palette", "theme"):
+        val = str(c.get(key, "")).strip().lower()
+        if val == "light":
+            return PALETTES["blueprint"]
+        if val in PALETTES:
+            return PALETTES[val]
+    pillar = str(c.get("pillar", "")).strip().upper()
+    choices = PILLAR_ROTATION.get(pillar, ("editorial", "blueprint", "clean", "studio"))
+    seed = str(c.get("id") or c.get("category") or "ai-sulab")
+    idx = int(hashlib.md5(seed.encode("utf-8")).hexdigest(), 16) % len(choices)
+    return PALETTES[choices[idx]]
+
+
+def spark_svg(color):
+    return (
+        '<svg viewBox="0 0 24 24" style="width:.95em;height:.95em;vertical-align:-.12em;margin-right:.45em">'
+        f'<path d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z" fill="{color}"/></svg>'
+    )
+
+
+def strip_hl(t):
+    return re.sub(r"==(.+?)==", r"\1", str(t or "")).replace("\n", " ").strip()
+
 
 def hl(t):
-    """==말== → 강조. 줄바꿈 유지."""
-    t = esc(t)
+    """==말== → 테마 포인트 강조. 줄바꿈 유지."""
+    t = esc(str(t or ""))
     return re.sub(r"==(.+?)==", lambda m: f'<span class="hl">{m.group(1)}</span>', t)
 
-CSS = FONTS + f"""
-*{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1080px;height:1350px;font-family:P,sans-serif;background:{CREAM};color:{INK};overflow:hidden;word-break:keep-all;-webkit-font-smoothing:antialiased}}
-.pat{{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 38 L64.4 55.6 L82 60 L64.4 64.4 L60 82 L55.6 64.4 L38 60 L55.6 55.6 Z' fill='%230E0E0E'/%3E%3C/svg%3E");background-size:120px 120px}}
-.hl{{background:linear-gradient(transparent 52%,{ACCENT} 52%,{ACCENT} 92%,transparent 92%);padding:0 4px}}
-.dark .hl{{background:{ACCENT};color:{INK};padding:0 14px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
-.brand{{font-weight:800;letter-spacing:.18em;font-size:22px}}
-.brand b{{color:{ACCENT}}}
-.numc{{width:84px;height:84px;border-radius:50%;background:{INK};color:{ACCENT};font-weight:900;font-size:44px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px #0000002a}}
-.ttl{{font-weight:900;font-size:66px;line-height:1.18;letter-spacing:-.035em}}
-.sub{{display:inline-block;margin-top:20px;background:{INK};color:#fff;font-weight:700;font-size:26px;padding:10px 24px;border-radius:40px}}
-.sub b{{color:{ACCENT}}}
-.stage{{position:absolute;left:60px;right:60px;top:400px;height:560px}}
-.win{{position:absolute;inset:0;background:#fff;border-radius:34px;box-shadow:0 30px 70px #0000001f,0 0 0 2px #0000000d;overflow:hidden}}
-.bar{{height:62px;background:#F7F7F5;border-bottom:2px solid #0000000a;display:flex;align-items:center;padding:0 26px;gap:10px}}
-.bar i{{width:16px;height:16px;border-radius:50%;background:#E3E3DF;display:block}}
-.bar span{{margin-left:16px;font-weight:700;font-size:22px;color:#8a8a85}}
-.demo{{position:absolute;right:26px;top:-46px;font-size:20px;font-weight:600;color:#00000066}}
-.txt{{position:absolute;left:72px;right:72px;top:1000px;font-weight:500;font-size:31px;line-height:1.6;color:#3a3a36}}
-.txt .last{{display:block;font-weight:800;color:{INK};margin-top:6px}}
-.txt .last:before{{content:"→ ";color:#6E9E00}}
-.foot{{position:absolute;left:72px;right:72px;bottom:46px;display:flex;justify-content:space-between;align-items:center;font-size:20px;color:#8a8a85;font-weight:500}}
-.swipe{{position:absolute;right:40px;top:40px;z-index:6;display:inline-flex;align-items:center;gap:10px;font-weight:800;border-radius:40px;background:{INK};color:#fff;font-size:24px;padding:12px 22px}}
-.swipe i{{font-style:normal;color:{ACCENT};display:inline-block;animation:nudge 1s ease-in-out infinite}}
-.pill{{display:inline-block;padding:10px 22px;border-radius:40px;font-weight:700;font-size:24px}}
-@keyframes up{{from{{opacity:0;translate:0 40px}}to{{opacity:1;translate:0 0}}}}
-@keyframes pop{{0%{{opacity:0;scale:.85}}70%{{opacity:1;scale:1.03}}100%{{opacity:1;scale:1}}}}
-@keyframes float{{0%,100%{{translate:0 0}}50%{{translate:0 -14px}}}}
-@keyframes nudge{{0%,100%{{translate:0 0}}50%{{translate:10px 0}}}}
-@keyframes type{{from{{clip-path:inset(0 0 100% 0)}}to{{clip-path:inset(0 0 0 0)}}}}
-@keyframes blink{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}
-@keyframes check{{from{{scale:0}}to{{scale:1}}}}
-@keyframes press{{0%,100%{{scale:1}}50%{{scale:.92}}}}
-@keyframes count{{from{{--n:0}}}}
-.u{{animation:up .7s cubic-bezier(.2,.8,.2,1) both}}
-.p{{animation:pop .7s cubic-bezier(.2,.8,.2,1) both}}
+
+def theme_vars(pal):
+    return (
+        f"--bg:{pal['bg']};--surface:{pal['surface']};--surface-alt:{pal['surface_alt']};"
+        f"--ink:{pal['ink']};--body:{pal['body']};--muted:{pal['muted']};"
+        f"--accent:{pal['accent']};--accent-soft:{pal['accent_soft']};--accent-ink:{pal['accent_ink']};"
+        f"--border:{pal['border']};--grid:{pal['grid']}"
+    )
+
+
+CSS = FONTS + """
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;font-family:P,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  background:var(--bg,#FAF7F2);color:var(--ink,#1C1917);overflow:hidden;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.pat{position:absolute;inset:0;background-image:linear-gradient(var(--grid,#7A543E12) 1px,transparent 1px),linear-gradient(90deg,var(--grid,#7A543E12) 1px,transparent 1px);background-size:54px 54px;pointer-events:none}
+.frame{position:absolute;inset:16px;border:1.5px solid var(--border,#E2D5C8);border-radius:18px;pointer-events:none;z-index:2;opacity:.75}
+.hl{background:linear-gradient(transparent 54%,var(--accent-soft,#FDE6DC) 54%,var(--accent-soft,#FDE6DC) 95%,transparent 95%);color:var(--accent,#E85D2A);padding:0 5px;font-weight:900}
+.hl-pill{background:var(--accent,#E85D2A);color:var(--accent-ink,#fff);padding:2px 14px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.brand{font-weight:800;letter-spacing:.16em;font-size:22px;color:var(--ink,#1C1917)}
+.brand b{color:var(--accent,#E85D2A)}
+.sheet-meta{position:absolute;left:42px;top:36px;font:600 17px Consolas,Menlo,monospace;color:var(--muted,#78716C);letter-spacing:.06em;z-index:5}
+.numc{width:82px;height:82px;border-radius:22px;background:var(--accent,#E85D2A);color:var(--accent-ink,#fff);font-weight:900;font-size:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 12px 26px #00000018}
+.ttl{font-weight:900;font-size:62px;line-height:1.18;letter-spacing:-.035em;color:var(--ink,#1C1917)}
+.sub{display:inline-block;margin-top:18px;background:var(--accent-soft,#FDE6DC);color:var(--ink,#1C1917);border:1.5px solid var(--border,#E2D5C8);font-weight:800;font-size:25px;padding:9px 22px;border-radius:14px}
+.sub b{color:var(--accent,#E85D2A)}
+.stage{position:absolute;left:60px;right:60px;top:395px;height:555px}
+.win{position:absolute;inset:0;background:var(--surface,#fff);border-radius:28px;box-shadow:0 24px 60px #00000014;border:1.5px solid var(--border,#E2D5C8);overflow:hidden}
+.bar{height:58px;background:var(--surface-alt,#F3ECE3);border-bottom:1.5px solid var(--border,#E2D5C8);display:flex;align-items:center;padding:0 24px;gap:10px}
+.bar i{width:14px;height:14px;border-radius:50%;background:var(--border,#E2D5C8);display:block}
+.bar span{margin-left:14px;font-weight:700;font-size:21px;color:var(--muted,#78716C)}
+.demo{position:absolute;right:20px;top:-42px;font-size:19px;font-weight:600;color:var(--muted,#78716C)}
+.txt{position:absolute;left:72px;right:72px;top:990px;font-weight:500;font-size:30px;line-height:1.58;color:var(--body,#44403C)}
+.txt .last{display:block;font-weight:800;color:var(--ink,#1C1917);margin-top:8px}
+.txt .last:before{content:"→ ";color:var(--accent,#E85D2A)}
+.foot{position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--muted,#78716C);font-weight:500;z-index:5}
+.swipe{position:absolute;right:40px;top:36px;z-index:6;display:inline-flex;align-items:center;gap:10px;font-weight:800;border-radius:40px;background:var(--ink,#1C1917);color:var(--bg,#FAF7F2);font-size:23px;padding:11px 22px}
+.swipe i{font-style:normal;color:var(--accent,#E85D2A);display:inline-block;animation:nudge 1s ease-in-out infinite}
+.pill{display:inline-block;padding:10px 22px;border-radius:40px;font-weight:800;font-size:23px}
+.cover-layer{display:flex;align-items:center;gap:22px;background:var(--surface,#fff);border:2px solid var(--border,#E2D5C8);border-radius:24px;padding:24px 28px;box-shadow:0 12px 30px #0000000a;animation:layer-glow 1.1s ease-in-out var(--at,0.4s) both}
+.cover-layer .lnum{width:56px;height:56px;border-radius:16px;background:var(--accent-soft,#FDE6DC);color:var(--accent,#E85D2A);font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cover-layer .lstat{margin-left:auto;font-size:20px;font-weight:800;color:var(--accent,#E85D2A);background:var(--accent-soft,#FDE6DC);padding:8px 16px;border-radius:12px;white-space:nowrap}
+@keyframes layer-glow{0%{border-color:var(--border,#E2D5C8);transform:scale(1)}35%{border-color:var(--accent,#E85D2A);transform:scale(1.018);box-shadow:0 16px 36px #00000016}100%{border-color:var(--accent,#E85D2A);transform:scale(1)}}
+@keyframes up{from{opacity:0;translate:0 36px}to{opacity:1;translate:0 0}}
+@keyframes pop{0%{opacity:0;scale:.86}70%{opacity:1;scale:1.03}100%{opacity:1;scale:1}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes nudge{0%,100%{translate:0 0}50%{translate:10px 0}}
+@keyframes type{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes check{from{scale:0}to{scale:1}}
+@keyframes press{0%,100%{scale:1}50%{scale:.93}}
+.u{animation:up .65s cubic-bezier(.2,.8,.2,1) both}
+.p{animation:pop .65s cubic-bezier(.2,.8,.2,1) both}
 """
+
 
 # ---------- 시연 부품 ----------
 def bar(app):
     return f'<div class="bar"><i></i><i></i><i></i><span>{esc(app)}</span></div>'
 
+
 def d_prompt(s):
-    lines = esc(s["prompt"])
-    return f"""<div class="win p" style="animation-delay:.3s">{bar(s.get('app','Claude'))}
-      <div style="padding:40px 44px">
-        <div style="font-weight:700;font-size:24px;color:#8a8a85">📋 복사해서 붙여 넣기</div>
-        <div style="margin-top:22px;background:{CREAM};border:2px solid #0000000f;border-radius:24px;padding:30px 34px;font-size:32px;font-weight:600;line-height:1.55;min-height:250px">
-          <div style="animation:type 2.4s steps(6) .9s both">{lines}<span style="display:inline-block;width:3px;height:36px;background:{INK};vertical-align:-6px;margin-left:4px;animation:blink 1s infinite"></span></div></div>
-        <div style="display:flex;justify-content:flex-end;gap:14px;margin-top:26px">
-          <div class="pill" style="background:#EFEFEA;color:#6b6b66">⌘C 복사</div>
-          <div class="pill" style="background:{INK};color:{ACCENT};animation:press .5s 3.3s both">보내기 ↑</div></div>
+    lines = esc(s.get("prompt", ""))
+    return f"""<div class="win p" style="animation-delay:.25s">{bar(s.get('app','Claude'))}
+      <div style="padding:36px 42px">
+        <div style="font-weight:700;font-size:23px;color:var(--muted)">📋 복사해서 붙여 넣기</div>
+        <div style="margin-top:20px;background:var(--surface-alt);border:1.5px solid var(--border);border-radius:20px;padding:28px 32px;font-size:30px;font-weight:600;line-height:1.55;min-height:240px;color:var(--ink)">
+          <div style="animation:type 2.4s steps(8) .8s both">{lines}<span style="display:inline-block;width:3px;height:34px;background:var(--accent);vertical-align:-6px;margin-left:4px;animation:blink 1s infinite"></span></div></div>
+        <div style="display:flex;justify-content:flex-end;gap:14px;margin-top:24px">
+          <div class="pill" style="background:var(--surface-alt);color:var(--body);border:1px solid var(--border)">⌘C 복사</div>
+          <div class="pill" style="background:var(--accent);color:var(--accent-ink);animation:press .5s 3.2s both">보내기 ↑</div></div>
       </div></div>"""
+
 
 def d_steps(s):
     items = "".join(
-        f"""<div class="u" style="animation-delay:{.6+k*.45}s;display:flex;align-items:center;gap:24px;padding:26px 30px;border-radius:22px;background:{'#F7FBEA' if True else '#fff'};border:2px solid #0000000a;margin-bottom:18px">
-          <div style="width:52px;height:52px;border-radius:50%;background:{INK};color:{ACCENT};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;animation:check .4s {1+k*.45}s both">✓</div>
-          <div style="font-weight:700;font-size:32px">{hl(t)}</div></div>"""
-        for k, t in enumerate(s["steps"][:4]))
-    return f'<div class="win p" style="animation-delay:.3s">{bar(s.get("app","설정"))}<div style="padding:34px 40px">{items}</div></div>'
+        f"""<div class="u" style="animation-delay:{.55+k*.55}s;display:flex;align-items:center;gap:22px;padding:22px 26px;border-radius:20px;background:var(--surface-alt);border:1.5px solid var(--border);margin-bottom:16px">
+          <div style="width:48px;height:48px;border-radius:14px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;flex-shrink:0;animation:check .4s {.95+k*.55}s both">✓</div>
+          <div style="font-weight:700;font-size:30px;color:var(--ink)">{hl(t)}</div></div>"""
+        for k, t in enumerate(s.get("steps", [])[:4])
+    )
+    return f'<div class="win p" style="animation-delay:.25s">{bar(s.get("app","설정"))}<div style="padding:30px 36px">{items}</div></div>'
+
 
 def d_chat(s):
     out = []
-    for k, (who, t) in enumerate(s["chat"][:4]):
+    for k, (who, t) in enumerate(s.get("chat", [])[:4]):
         me = who == "me"
-        out.append(f"""<div class="u" style="animation-delay:{.6+k*.7}s;display:flex;justify-content:{'flex-end' if me else 'flex-start'};margin-bottom:20px">
-          <div class="{'' if me else 'dark'}" style="max-width:720px;font-size:29px;font-weight:600;line-height:1.5;padding:20px 28px;border-radius:{'28px 28px 8px 28px' if me else '28px 28px 28px 8px'};background:{'#EDEDE8' if me else INK};color:{INK if me else '#fff'}">{'' if me else f'<span style="color:{ACCENT};font-weight:800">✦ </span>'}{hl(t)}</div></div>""")
-    return f'<div class="win p" style="animation-delay:.3s">{bar(s.get("app","Claude"))}<div style="padding:34px 40px">{"".join(out)}</div></div>'
+        bg = "var(--surface-alt)" if me else "var(--ink)"
+        fg = "var(--ink)" if me else "var(--bg)"
+        out.append(
+            f"""<div class="u" style="animation-delay:{.55+k*.7}s;display:flex;justify-content:{'flex-end' if me else 'flex-start'};margin-bottom:18px">
+          <div style="max-width:740px;font-size:28px;font-weight:600;line-height:1.5;padding:18px 26px;border-radius:{'24px 24px 6px 24px' if me else '24px 24px 24px 6px'};background:{bg};color:{fg};border:1.5px solid var(--border)">{'' if me else '<span style="color:var(--accent);font-weight:900">✦ </span>'}{hl(t)}</div></div>"""
+        )
+    return f'<div class="win p" style="animation-delay:.25s">{bar(s.get("app","Claude"))}<div style="padding:30px 36px">{"".join(out)}</div></div>'
+
 
 def d_window(s):
     menu = "".join(
-        f'<div style="padding:18px 22px;border-radius:16px;font-weight:700;font-size:26px;margin-bottom:8px;{"background:"+ACCENT+";animation:pop .5s 1.1s both" if k == s.get("pick", 0) else "color:#6b6b66"}">{esc(m)}</div>'
-        for k, m in enumerate(s.get("menu", [])[:6]))
+        f'<div style="padding:16px 20px;border-radius:14px;font-weight:700;font-size:25px;margin-bottom:8px;{"background:var(--accent);color:var(--accent-ink);animation:pop .5s 1.0s both" if k == s.get("pick", 0) else "color:var(--muted)"}">{esc(m)}</div>'
+        for k, m in enumerate(s.get("menu", [])[:6])
+    )
     panel = "".join(
-        f'<div class="u" style="animation-delay:{1.5+k*.35}s;background:#F7F7F5;border-radius:18px;padding:22px 26px;font-size:27px;font-weight:600;margin-bottom:16px">{hl(p)}</div>'
-        for k, p in enumerate(s.get("panel", [])[:4]))
-    return f"""<div class="win p" style="animation-delay:.3s">{bar(s.get('app','Claude'))}
-      <div style="display:flex;height:calc(100% - 62px)"><div style="width:300px;border-right:2px solid #0000000a;padding:28px 20px">{menu}</div>
-      <div style="flex:1;padding:34px 36px">{panel}</div></div></div>"""
+        f'<div class="u" style="animation-delay:{1.4+k*.4}s;background:var(--surface-alt);border:1px solid var(--border);border-radius:16px;padding:20px 24px;font-size:26px;font-weight:600;color:var(--ink);margin-bottom:14px">{hl(p)}</div>'
+        for k, p in enumerate(s.get("panel", [])[:4])
+    )
+    return f"""<div class="win p" style="animation-delay:.25s">{bar(s.get('app','Claude'))}
+      <div style="display:flex;height:calc(100% - 58px)"><div style="width:290px;border-right:1.5px solid var(--border);padding:24px 18px">{menu}</div>
+      <div style="flex:1;padding:30px 32px">{panel}</div></div></div>"""
+
 
 def d_stat(s):
-    chips = "".join(f'<div class="pill u" style="animation-delay:{1.6+k*.2}s;background:{ACCENT if k==0 else "#EFEFEA"}">{esc(c)}</div>' for k, c in enumerate(s.get("chips", [])[:3]))
-    return f"""<div class="win p" style="animation-delay:.3s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
-      <div style="font-weight:700;font-size:28px;color:#8a8a85">{esc(s.get('label',''))}</div>
-      <div style="display:flex;align-items:baseline;gap:10px;margin-top:6px"><span class="p" style="animation-delay:.8s;font-weight:900;font-size:220px;letter-spacing:-.06em;line-height:1">{esc(s['stat'])}</span><span style="font-weight:800;font-size:56px">{esc(s.get('unit',''))}</span></div>
-      <div style="display:flex;gap:14px;margin-top:30px">{chips}</div></div>"""
+    chips = "".join(
+        f'<div class="pill u" style="animation-delay:{1.4+k*.25}s;background:{"var(--accent)" if k==0 else "var(--surface-alt)"};color:{"var(--accent-ink)" if k==0 else "var(--ink)"};border:1px solid var(--border)">{esc(ch)}</div>'
+        for k, ch in enumerate(s.get("chips", [])[:3])
+    )
+    return f"""<div class="win p" style="animation-delay:.25s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px">
+      <div style="font-weight:700;font-size:28px;color:var(--muted)">{esc(s.get('label',''))}</div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-top:8px"><span class="p" style="animation-delay:.7s;font-weight:900;font-size:196px;letter-spacing:-.06em;line-height:1;color:var(--accent)">{esc(s.get('stat',''))}</span><span style="font-weight:800;font-size:52px;color:var(--ink)">{esc(s.get('unit',''))}</span></div>
+      <div style="display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;justify-content:center">{chips}</div></div>"""
+
 
 DEMOS = {"prompt": d_prompt, "steps": d_steps, "chat": d_chat, "window": d_window, "stat": d_stat}
 
+
+def _cover_layers(c):
+    """표지 중앙에 들어갈 구조 요약 레이어(3~4개)를 본문 슬라이드에서 자동 추출한다."""
+    custom = c["slides"][0].get("cover_cards")
+    if custom:
+        return [
+            (f"0{idx+1}", strip_hl(card.get("title", "")), strip_hl(card.get("tag", "")))
+            for idx, card in enumerate(custom[:4])
+        ]
+    body_slides = [sl for sl in c.get("slides", []) if sl.get("type") == "body"]
+    layers = []
+    for idx, sl in enumerate(body_slides[:4], 1):
+        title = strip_hl(sl.get("title", ""))
+        sub = strip_hl(sl.get("sub") or sl.get("app") or f"STEP {idx}")
+        layers.append((f"0{idx}", title, sub))
+    if not layers:
+        layers = [("01", "핵심 변화 요약", "OVERVIEW"), ("02", "바로 따라 하는 단계", "GUIDE"), ("03", "복붙 프롬프트", "PROMPT")]
+    return layers
+
+
 # ---------- 슬라이드 ----------
 def cover(s, c, i, n):
-    icon = s.get("icon", "✨")
-    tool = esc(c.get("tool", "AI"))
+    pal = resolve_palette(c)
+    spark = spark_svg(pal["accent"])
     label = esc(c.get("category") or f"AI GUIDE | {c.get('tool', 'AI')}")
-    deco = "".join(
-        f'<svg class="p" style="animation-delay:{.2+k*.15}s,0s;position:absolute;left:{x}px;top:{y}px;width:{w}px;opacity:{o}" viewBox="0 0 24 24"><path d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z" fill="{ACCENT}"/></svg>'
-        for k, (x, y, w, o) in enumerate([(150, 220, 70, .9), (860, 170, 46, .7), (880, 560, 90, .8), (120, 600, 40, .6)]))
-    return f"""<div class="dark" style="position:absolute;inset:0;background:radial-gradient(800px 700px at 50% 34%,#2f4212,{INK} 70%);color:#fff">
-      {deco}
-      <div class="p" style="animation-delay:.1s;position:absolute;left:50%;top:190px;translate:-50% 0;width:420px;height:420px;border-radius:110px;background:linear-gradient(145deg,#2a2a2a,#121212);box-shadow:0 40px 90px #000a,inset 0 2px 0 #ffffff22,0 0 0 2px #ffffff14;display:flex;align-items:center;justify-content:center">
-        <div style="font-size:230px;line-height:1;animation:float 3.4s ease-in-out 1s infinite">{icon}</div></div>
-      <div style="position:absolute;left:0;right:0;top:56px;text-align:center" class="brand">{SPARK}<b>AI</b> SULAB</div>
-      <div class="u" style="animation-delay:.6s;position:absolute;left:72px;right:72px;bottom:150px">
-        <div class="pill" style="border:2px solid #ffffffaa;color:#fff;font-weight:700">{label}</div>
-        <div style="font-weight:900;font-size:92px;line-height:1.16;letter-spacing:-.04em;margin-top:28px">{hl(s['title'])}</div></div>
-      <div class="foot" style="color:#9a9a9a;bottom:56px"><span style="margin-right:24px">{esc(c['source'])}</span>
-        <span style="display:inline-flex;flex-shrink:0;white-space:nowrap;gap:10px;background:{ACCENT};color:{INK};font-size:28px;font-weight:800;padding:14px 26px;border-radius:40px">옆으로 넘기기 <i style="font-style:normal;animation:nudge 1s infinite">→</i></span></div></div>"""
+    icon = s.get("icon", "✦")
+    subtitle = strip_hl(s.get("subtitle") or "")
+    layers = _cover_layers(c)
+    layer_html = "".join(
+        f"""<div class="cover-layer" style="--at:{0.45 + idx * 0.85:.2f}s">
+          <div class="lnum">{num}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:800;font-size:32px;line-height:1.25;color:var(--ink)">{esc(ttl)}</div>
+          </div>
+          <div class="lstat">{esc(tag[:16])}</div>
+        </div>"""
+        for idx, (num, ttl, tag) in enumerate(layers)
+    )
+    # 0.00초 첫 프레임부터 제목·구조 카드·푸터 전부 opacity:1 고정 (백지 썸네일 원천 차단)
+    return f"""<div style="position:absolute;inset:0;{theme_vars(pal)};background:var(--bg);color:var(--ink)">
+      <div class="pat"></div><div class="frame"></div>
+      <div class="sheet-meta">AI SULAB / {pal['label']} · 01/{n:02d}</div>
+      <div style="position:absolute;right:44px;top:32px" class="brand">{spark}<b>AI</b> SULAB</div>
+
+      <div style="position:absolute;left:72px;right:72px;top:118px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span class="pill" style="background:var(--accent-soft);color:var(--accent);border:1.5px solid var(--border);font-size:23px;padding:9px 22px">{label}</span>
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:var(--surface);border:1.5px solid var(--border);font-size:26px">{icon}</span>
+        </div>
+        <div style="font-weight:900;font-size:84px;line-height:1.15;letter-spacing:-.04em;margin-top:26px;color:var(--ink)">{hl(s.get('title',''))}</div>
+        {f'<div style="font-weight:600;font-size:30px;color:var(--body);margin-top:18px;line-height:1.45">{esc(subtitle)}</div>' if subtitle else ''}
+      </div>
+
+      <div style="position:absolute;left:72px;right:72px;top:515px;display:flex;flex-direction:column;gap:20px">
+        <div style="font:700 20px Consolas,Menlo,monospace;color:var(--muted);letter-spacing:.08em">STRUCTURE OVERVIEW · {len(layers)} STEPS</div>
+        {layer_html}
+      </div>
+
+      <div class="foot" style="bottom:48px">
+        <span style="margin-right:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{esc(c.get('source',''))}</span>
+        <span style="display:inline-flex;flex-shrink:0;white-space:nowrap;gap:10px;background:var(--accent);color:var(--accent-ink);font-size:26px;font-weight:800;padding:13px 26px;border-radius:40px">옆으로 넘기기 <i style="font-style:normal;animation:nudge 1s infinite">→</i></span>
+      </div>
+    </div>"""
+
 
 def body(s, c, i, n):
-    lines = [l for l in s["body"].split("\n") if l.strip()]
+    pal = resolve_palette(c)
+    spark = spark_svg(pal["accent"])
+    lines = [l for l in str(s.get("body", "")).split("\n") if l.strip()]
     txt = "<br>".join(hl(l) for l in lines[:-1]) + (f'<span class="last">{hl(lines[-1])}</span>' if lines else "")
     subt = hl(s["sub"]).replace('<span class="hl">', "<b>").replace("</span>", "</b>") if s.get("sub") else ""
-    sub = f'<div class="sub u" style="animation-delay:.25s">{subt}</div>' if subt else ""
+    sub = f'<div class="sub u" style="animation-delay:.2s">{subt}</div>' if subt else ""
     swipe = f'<div class="swipe">{i:02d} / {n:02d} · 넘기기 <i>→</i></div>' if i < n else ""
-    return f"""<div class="pat"></div>{swipe}
-    <div style="position:absolute;left:72px;right:72px;top:96px">
-      <div style="display:flex;align-items:center;gap:26px"><div class="numc p">{s['num']}</div>
-        <div class="ttl u" style="animation-delay:.1s">{hl(s['title'])}</div></div>{sub}</div>
-    <div class="stage"><div class="demo">설명용 연출</div>{DEMOS[s['visual']](s)}</div>
-    <div class="txt u" style="animation-delay:.9s">{txt}</div>
-    <div class="foot"><span>{esc(s.get('source', c['source']))}</span><span class="brand" style="font-size:20px">{SPARK}AI SULAB</span></div>"""
+    # 슬라이드 배열 순서 기준 자동 번호 (인쇄 번호 불일치 원천 방지)
+    step_num = i - 1
+    vis_key = s.get("visual", "steps")
+    demo_html = DEMOS[vis_key](s) if vis_key in DEMOS else d_steps(s)
+    return f"""<div style="position:absolute;inset:0;{theme_vars(pal)};background:var(--bg);color:var(--ink)">
+      <div class="pat"></div><div class="frame"></div>
+      <div class="sheet-meta">AI SULAB / {pal['label']} · {i:02d}/{n:02d}</div>
+      {swipe}
+      <div style="position:absolute;left:72px;right:72px;top:108px">
+        <div style="display:flex;align-items:center;gap:24px"><div class="numc p">{step_num:02d}</div>
+          <div class="ttl u" style="animation-delay:.1s">{hl(s.get('title',''))}</div></div>{sub}</div>
+      <div class="stage"><div class="demo">설명용 연출</div>{demo_html}</div>
+      <div class="txt u" style="animation-delay:.85s">{txt}</div>
+      <div class="foot"><span>{esc(s.get('source', c.get('source','')))}</span><span class="brand" style="font-size:20px">{spark}AI SULAB</span></div>
+    </div>"""
+
 
 def cta(s, c, i, n):
+    pal = resolve_palette(c)
+    spark = spark_svg(pal["accent"])
     kw = c.get("dm_keyword")
-    box = f"""<div class="u" style="animation-delay:.8s;margin-top:60px;background:#1B1B1B;border:2px solid #ffffff1f;border-radius:30px;padding:34px 40px;display:flex;align-items:center;gap:24px">
-      <div style="width:70px;height:70px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-size:34px">💬</div>
-      <div style="flex:1;font-size:34px;font-weight:600;color:#888">댓글에 <span style="color:{ACCENT};border:2px solid {ACCENT};border-radius:12px;padding:2px 16px;font-weight:800">{esc(kw)}</span> 남기면</div>
-      <div class="pill" style="background:{ACCENT};color:{INK}">DM 발송</div></div>
-      <div class="u" style="animation-delay:1s;font-size:30px;color:#bdbdbd;margin-top:22px;font-weight:600">{esc(c.get('dm_gift','전체 자료를 DM으로 보내드려요'))}</div>""" if kw else ""
-    return f"""<div class="dark" style="position:absolute;inset:0;background:radial-gradient(900px 800px at 50% 85%,#24310f,{INK} 70%);color:#fff">
-      <div style="position:absolute;left:0;right:0;top:56px;text-align:center" class="brand">{SPARK}<b>AI</b> SULAB</div>
-      <div style="position:absolute;left:72px;right:72px;top:220px">
-        <div class="u" style="font-weight:900;font-size:100px;line-height:1.15;letter-spacing:-.04em">{hl(s['title'])}</div>
-        <div class="u" style="animation-delay:.3s;font-weight:600;font-size:36px;line-height:1.6;color:#BDBDBD;margin-top:40px">{esc(s['body']).replace(chr(10),'<br>')}</div>
+    box = f"""<div class="u" style="animation-delay:.6s;margin-top:52px;background:var(--surface);border:2px solid var(--border);border-radius:26px;padding:30px 36px;display:flex;align-items:center;gap:22px;box-shadow:0 16px 40px #00000010">
+      <div style="width:66px;height:66px;border-radius:18px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:32px">💬</div>
+      <div style="flex:1;font-size:32px;font-weight:700;color:var(--body)">댓글에 <span style="color:var(--accent);border:2px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:2px 16px;font-weight:900">{esc(kw)}</span> 남기면</div>
+      <div class="pill" style="background:var(--accent);color:var(--accent-ink)">DM 발송</div></div>
+      <div class="u" style="animation-delay:.8s;font-size:28px;color:var(--body);margin-top:18px;font-weight:600">{esc(c.get('dm_gift','전체 자료를 DM으로 보내드려요'))}</div>""" if kw else ""
+    body_html = esc(s.get("body", "")).replace("\n", "<br>")
+    return f"""<div style="position:absolute;inset:0;{theme_vars(pal)};background:var(--bg);color:var(--ink)">
+      <div class="pat"></div><div class="frame"></div>
+      <div class="sheet-meta">AI SULAB / {pal['label']} · {i:02d}/{n:02d}</div>
+      <div style="position:absolute;right:44px;top:32px" class="brand">{spark}<b>AI</b> SULAB</div>
+      <div style="position:absolute;left:72px;right:72px;top:210px">
+        <div class="pill" style="background:var(--accent-soft);color:var(--accent);border:1.5px solid var(--border);margin-bottom:26px">SAVE &amp; APPLY</div>
+        <div class="u" style="font-weight:900;font-size:94px;line-height:1.15;letter-spacing:-.04em;color:var(--ink)">{hl(s.get('title',''))}</div>
+        <div class="u" style="animation-delay:.25s;font-weight:600;font-size:34px;line-height:1.6;color:var(--body);margin-top:36px">{body_html}</div>
         {box}
-        <div class="u" style="animation-delay:1.2s;display:flex;gap:16px;margin-top:50px">
-          <div class="pill" style="background:#ffffff14;color:#fff">📌 저장</div><div class="pill" style="background:#ffffff14;color:#fff">↗ 공유</div><div class="pill" style="background:#ffffff14;color:#fff">+ 팔로우 @ai.sulab</div></div></div>
-      <div class="foot" style="color:#777"><span>Content curated by @ai.sulab</span><span class="brand" style="font-size:20px;color:#666">{SPARK}AI SULAB</span></div></div>"""
+        <div class="u" style="animation-delay:.95s;display:flex;gap:16px;margin-top:46px;flex-wrap:wrap">
+          <div class="pill" style="background:var(--surface);color:var(--ink);border:1.5px solid var(--border)">📌 저장하기</div>
+          <div class="pill" style="background:var(--surface);color:var(--ink);border:1.5px solid var(--border)">↗ 공유하기</div>
+          <div class="pill" style="background:var(--accent);color:var(--accent-ink)">+ 팔로우 AI SULAB</div></div></div>
+      <div class="foot"><span>Daily AI Tools &amp; Workflows · AI SULAB</span><span class="brand" style="font-size:20px">{spark}AI SULAB</span></div>
+    </div>"""
+
 
 TYPES = {"cover": cover, "body": body, "cta": cta}

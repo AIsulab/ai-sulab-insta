@@ -1,245 +1,431 @@
-"""AI SULAB 릴스 렌더러 v2: content.json → 9:16(1080x1920) 전용 릴스 영상.
+"""AI SULAB 릴스 렌더러 v3: content.json → 9:16(1080x1920) 멀티 테마 + 보이스/자막 싱크 릴스.
 
-캐러셀을 붙여 넣는 방식(reel.py)이 아니라 세로 화면 전용으로 장면을 다시 짠다.
-- 첫 장면: 큰 훅 문장 + 비주얼 (첫 프레임부터 내용이 보이게)
-- 본문 장면: 위 비주얼 / 아래 큰 제목·설명, 상단 진행 막대
-- 장면 전환: 부드러운 밀기 전환 + 효과음, 배경음 자동 생성(저작권 없음)
-- 인스타 UI 안전 영역(위 230px, 아래 380px, 오른쪽 버튼 줄)을 피해서 배치
+특징:
+- guide.py의 5종 멀티 테마(editorial, blueprint, clean, studio, midnight) 자동 연동 (검정+라임 고정 해제)
+- 첫 장면 0.00초부터 제목·구조 레이어 고정 노출 (백지 썸네일 방지)
+- 페이지 넘김 효과음 완전 제거, 기본 무음(인스타/틱톡 무료 음원 선택용) + 지정 BGM(--bgm) + 보이스(--voice suri/female/male)
+- 하단 1줄 발화 자막을 bottom: 330px 안전 영역에 배치해 틱톡/릴스/쇼츠 하단 캡션 겹침 방지
+- 마지막 장 CTA 채널 중립 표기(+ 팔로우 AI SULAB)
 
-사용법: python3 reel2.py posts/<게시물 폴더>
-결과: posts/<게시물 폴더>/reel.mp4 (+ reel_cover.jpg)
+사용법:
+  python reel2.py posts/<게시물 폴더>
+  python reel2.py posts/<게시물 폴더> --voice suri
+  python reel2.py posts/<게시물 폴더> --voice female --bgm assets/bgm/track.mp3
 """
-import json, sys, pathlib, subprocess, tempfile, wave, re
+import argparse
+import asyncio
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+import wave
 import numpy as np
 from playwright.sync_api import sync_playwright
 import render as R
 import guide as G
 
 W, H, FPS = 1080, 1920, 30
-XF = 0.4  # 전환 길이(초)
+XF = 0.4
+SR = 48000
 INK, ACCENT, PAPER, SPARK, esc = R.INK, R.ACCENT, R.PAPER, R.SPARK, R.esc
 
-def _guide_css():
-    css = G.CSS.split("*{margin:0;padding:0;box-sizing:border-box}",1)[1]
-    css = re.sub(r"body\{[^}]*\}", "", css, count=1)
-    return css.replace(".txt{", ".gtxt{").replace(".foot{", ".gfoot{").replace(".brand{", ".gbrand{").replace(".pill{", ".gpill{")
 
-CSS = R.BASE_CSS.replace("width:1080px;height:1350px", f"width:{W}px;height:{H}px") + f"""
-.prog{{position:absolute;left:56px;right:56px;top:176px;display:flex;gap:8px;z-index:9}}
-.prog span{{flex:1;height:7px;border-radius:4px;background:#ffffff33;overflow:hidden}}
-.prog span i{{display:block;height:100%;background:{ACCENT}}}
-@keyframes grow{{from{{width:0}}to{{width:100%}}}}
-.hdr{{position:absolute;left:60px;right:60px;top:210px;display:flex;justify-content:space-between;align-items:center;z-index:9}}
-.cat{{font-weight:700;font-size:26px;color:#cfcfcf;border:2px solid #ffffff40;border-radius:40px;padding:8px 22px}}
-.vbox{{position:absolute;left:44px;top:290px;width:992px;height:680px;border-radius:44px;overflow:hidden;background:{PAPER};color:{INK}}}
-.vbox .visual{{top:0;left:0;transform:scale(.9185);transform-origin:0 0;border-radius:0}}
-.txt{{position:absolute;left:72px;right:150px;top:1020px}}
-.step{{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:30px;color:{INK};background:{ACCENT};border-radius:40px;padding:8px 22px}}
-.t1{{font-weight:900;font-size:84px;line-height:1.15;letter-spacing:-.035em;margin-top:28px}}
-.b1{{font-weight:500;font-size:39px;line-height:1.55;color:#D9D9D9;margin-top:26px;letter-spacing:-.015em}}
-.src{{font-size:24px;color:#8a8a8a;font-weight:500;margin-top:30px}}
-.u{{animation:up .6s cubic-bezier(.2,.8,.2,1) both}}
-.hl{{color:{INK};background:{ACCENT};padding:0 14px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
-@keyframes zoomin{{from{{scale:1.12}}to{{scale:1}}}}
-@keyframes wipe{{from{{clip-path:inset(0 100% 0 0)}}to{{clip-path:inset(0 0 0 0)}}}}
-.wipe{{animation:wipe .55s cubic-bezier(.7,0,.2,1) both}}
-@keyframes beat{{0%,100%{{scale:1}}50%{{scale:1.06}}}}
-""" + _guide_css()
+def _guide_css():
+    css = G.CSS.split("*{margin:0;padding:0;box-sizing:border-box}", 1)[1]
+    css = re.sub(r"body\{[^}]*\}", "", css, count=1)
+    return (
+        css.replace(".txt{", ".gtxt{")
+        .replace(".foot{", ".gfoot{")
+        .replace(".brand{", ".gbrand{")
+        .replace(".pill{", ".gpill{")
+    )
+
+
+CSS = (
+    R.BASE_CSS.replace("width:1080px;height:1350px", f"width:{W}px;height:{H}px")
+    + """
+.reel-root{position:absolute;inset:0;background:var(--bg,#FAF7F2);color:var(--ink,#1C1917);overflow:hidden}
+.prog{position:absolute;left:56px;right:56px;top:172px;display:flex;gap:8px;z-index:9}
+.prog span{flex:1;height:7px;border-radius:4px;background:var(--border,#E2D5C8);overflow:hidden}
+.prog span i{display:block;height:100%;background:var(--accent,#E85D2A)}
+@keyframes grow{from{width:0}to{width:100%}}
+.hdr{position:absolute;left:60px;right:60px;top:208px;display:flex;justify-content:space-between;align-items:center;z-index:9}
+.cat{font-weight:800;font-size:24px;color:var(--accent,#E85D2A);border:1.5px solid var(--border,#E2D5C8);background:var(--accent-soft,#FDE6DC);border-radius:40px;padding:8px 22px}
+.vbox{position:absolute;left:44px;top:286px;width:992px;height:660px;border-radius:36px;overflow:hidden;background:var(--surface,#fff);color:var(--ink,#1C1917);border:1.5px solid var(--border,#E2D5C8);box-shadow:0 20px 50px #00000012}
+.vbox .visual{top:0;left:0;transform:scale(.9185);transform-origin:0 0;border-radius:0}
+.txt{position:absolute;left:68px;right:148px;top:988px}
+.step{display:inline-flex;align-items:center;gap:12px;font-weight:900;font-size:27px;color:var(--accent-ink,#fff);background:var(--accent,#E85D2A);border-radius:40px;padding:8px 22px}
+.t1{font-weight:900;font-size:74px;line-height:1.15;letter-spacing:-.035em;margin-top:22px;color:var(--ink,#1C1917)}
+.b1{font-weight:500;font-size:35px;line-height:1.52;color:var(--body,#44403C);margin-top:20px;letter-spacing:-.015em}
+.src{font-size:22px;color:var(--muted,#78716C);font-weight:500;margin-top:22px}
+.u{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+.voice-sub-wrap{position:absolute;left:56px;right:56px;bottom:330px;display:flex;justify-content:center;pointer-events:none;z-index:20}
+.voice-sub{position:absolute;bottom:0;max-width:920px;background:rgba(15,23,42,.92);color:#FFFFFF;font-weight:800;font-size:40px;line-height:1.32;letter-spacing:-.025em;padding:18px 34px;border-radius:24px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.14);opacity:0;animation:cue-pop var(--d) linear var(--s) both}
+@keyframes cue-pop{0%{opacity:0;transform:translateY(14px)}8%{opacity:1;transform:translateY(0)}94%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-4px)}}
+@keyframes beat{0%,100%{scale:1}50%{scale:1.05}}
+"""
+    + _guide_css()
+)
+
+
+VOICE_PRESETS = {
+    "female": ("ko-KR-SunHiNeural", "+16%", "+0Hz", ""),
+    "male": ("ko-KR-InJoonNeural", "+16%", "+0Hz", ""),
+    "suri": ("ko-KR-SunHiNeural", "+15%", "+28Hz", "aresample=48000,asetrate=48000*1.12,aresample=48000,atempo=0.8929,highpass=f=120"),
+    "suri_hybrid": "hybrid",
+}
+
+
+def resolve_voice(c, voice_arg=None):
+    raw = voice_arg if voice_arg is not None else c.get("voice")
+    if not raw:
+        return None
+    val = str(raw).strip()
+    low = val.lower()
+    if low in ("none", "off", "silent", "mute"):
+        return None
+    if low == "suri_hybrid":
+        return ("suri_hybrid", None, None, None)
+    if low in VOICE_PRESETS:
+        return VOICE_PRESETS[low]
+    return (val, "+14%", "+0Hz", "")
+
+
+def resolve_bgm(post, c, bgm_arg=None):
+    raw = bgm_arg if bgm_arg is not None else c.get("bgm")
+    if not raw:
+        for ext in ("mp3", "wav", "m4a", "aac"):
+            cand = post / f"bgm.{ext}"
+            if cand.exists():
+                return "file", cand
+        return "none", None
+    val = str(raw).strip()
+    if val.lower() in ("none", "silent", "off", "mute"):
+        return "none", None
+    for cand in (pathlib.Path(val), post / val, R.ROOT / val, R.ROOT / "assets" / "bgm" / val):
+        if cand.exists() and cand.is_file():
+            return "file", cand.resolve()
+    raise FileNotFoundError(f"BGM file not found: {val}")
+
 
 def prog(i, n, dur):
     segs = "".join(
-        f'<span><i style="width:100%"></i></span>' if k < i else
-        (f'<span><i style="animation:grow {dur}s linear both"></i></span>' if k == i else '<span></span>')
-        for k in range(n))
+        '<span><i style="width:100%"></i></span>'
+        if k < i
+        else (f'<span><i style="animation:grow {dur}s linear both"></i></span>' if k == i else "<span></span>")
+        for k in range(n)
+    )
     return f'<div class="prog">{segs}</div>'
 
-def hdr(c):
-    return f'<div class="hdr"><div class="brand" style="font-size:28px">{SPARK}<b>AI</b> SULAB</div><div class="cat">{esc(c["category"])}</div></div>'
 
-def one_line(t):
-    return esc(t.replace("\n", " "))
+def hdr(c, pal):
+    spark = G.spark_svg(pal["accent"])
+    return f'<div class="hdr"><div class="brand" style="font-size:28px;color:var(--ink)">{spark}<b>AI</b> SULAB</div><div class="cat">{esc(c.get("category", "AI GUIDE"))}</div></div>'
 
-def scene_hook(s, c, i, n, dur):
-    cards = [("에이닷올", "📞 전화·문자"), ("톡톡박사", "💬 카카오톡"), ("이음큐브", "📺 TV")]
-    cs = "".join(
-        f'<div class="cv" style="animation-delay:{k*.08}s,{1+k*.3}s;position:absolute;left:{70+k*320}px;top:{330+(1-abs(k-1))*-50}px;width:300px;height:320px;border-radius:34px;'
-        f'background:{["#1E1E1E","#272727","#1E1E1E"][k]};border:2px solid #ffffff1f;padding:36px;transform:rotate({(-6,0,6)[k]}deg)">'
-        f'<div style="font-size:26px;color:#9a9a9a;font-weight:600">{sub}</div><div style="font-weight:800;font-size:48px;margin-top:24px">{nm}</div></div>'
-        for k, (nm, sub) in enumerate(cards))
-    t1, t2 = s["title"].split("\n", 1)
-    t2 = esc(t2).replace("무료", '<span class="hl">무료</span>')
-    return f"""<div style="position:absolute;inset:0;background:radial-gradient(1000px 900px at 50% 30%,#33461a,#0E0E0E 70%);animation:zoomin {dur}s linear both"></div>
-    {prog(i, n, dur)}{hdr(c)}{cs}
-    <div class="cv" style="animation-delay:.25s,1.6s;position:absolute;left:50%;top:600px;transform:translateX(-50%);background:{ACCENT};color:{INK};font-weight:900;font-size:150px;letter-spacing:-.05em;padding:0 52px;border-radius:40px;box-shadow:0 30px 80px #c6ff3d40">12.15</div>
-    <div style="position:absolute;left:66px;right:60px;top:960px">
-      <div class="u" style="animation-delay:.35s;font-weight:900;font-size:118px;line-height:1.1;letter-spacing:-.045em">{esc(t1)}</div>
-      <div class="u" style="animation-delay:.6s;font-weight:900;font-size:94px;line-height:1.18;letter-spacing:-.045em;margin-top:10px;white-space:nowrap">{t2}</div>
-      <div class="u" style="animation-delay:1s;font-weight:600;font-size:40px;color:#cfcfcf;margin-top:40px">{esc(s.get("subtitle",""))}</div>
-      <div class="u src" style="animation-delay:1.2s">{esc(c["source"])}</div>
+
+def scene_hook(s, c, i, n, dur, pal):
+    layers = G._cover_layers(c)[:3]
+    icon = s.get("icon", "✦")
+    layer_html = "".join(
+        f"""<div class="cover-layer" style="--at:{0.4 + idx * 0.85:.2f}s;padding:24px 28px">
+          <div class="lnum">{num}</div>
+          <div style="flex:1;font-weight:800;font-size:34px;line-height:1.25;color:var(--ink)">{esc(ttl)}</div>
+          <div class="lstat">{esc(tag[:14])}</div>
+        </div>"""
+        for idx, (num, ttl, tag) in enumerate(layers)
+    )
+    subtitle = G.strip_hl(s.get("subtitle") or "")
+    return f"""<div class="reel-root" style="{G.theme_vars(pal)}">
+      <div class="pat"></div>
+      {prog(i, n, dur)}{hdr(c, pal)}
+      <div style="position:absolute;left:64px;right:64px;top:320px">
+        <div style="display:inline-flex;align-items:center;gap:14px;margin-bottom:24px">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:16px;background:var(--surface);border:1.5px solid var(--border);font-size:30px">{icon}</span>
+          <span style="font:700 22px Consolas,Menlo,monospace;color:var(--muted);letter-spacing:.08em">{pal['label']}</span>
+        </div>
+        <div style="font-weight:900;font-size:94px;line-height:1.14;letter-spacing:-.045em;color:var(--ink)">{G.hl(s.get('title',''))}</div>
+        {f'<div style="font-weight:600;font-size:34px;color:var(--body);margin-top:24px;line-height:1.45">{esc(subtitle)}</div>' if subtitle else ''}
+      </div>
+      <div style="position:absolute;left:64px;right:64px;top:790px;display:flex;flex-direction:column;gap:22px">
+        <div style="font:700 22px Consolas,Menlo,monospace;color:var(--muted);letter-spacing:.08em">STRUCTURE · {len(layers)} KEY STEPS</div>
+        {layer_html}
+        <div class="src" style="margin-top:12px">{esc(c.get('source',''))}</div>
+      </div>
     </div>"""
 
-def scene_guide_hook(s, c, i, n, dur):
-    return f"""<div style="position:absolute;inset:0;background:radial-gradient(1000px 900px at 50% 30%,#33461a,#0E0E0E 70%);animation:zoomin {dur}s linear both"></div>
-    {prog(i, n, dur)}{hdr(c)}
-    <div class="cv" style="animation-delay:0s,1s;position:absolute;left:310px;top:330px;width:460px;height:460px;border-radius:120px;background:linear-gradient(145deg,#2a2a2a,#121212);box-shadow:0 40px 90px #000a,0 0 0 2px #ffffff14;display:flex;align-items:center;justify-content:center;font-size:250px">{s.get('icon','✨')}</div>
-    <div class="dark" style="position:absolute;left:66px;right:60px;top:900px">
-      <div class="u" style="animation-delay:.3s;font-weight:900;font-size:100px;line-height:1.16;letter-spacing:-.045em">{G.hl(s['title'])}</div>
-      <div class="u src" style="animation-delay:.9s">{esc(c["source"])}</div></div>"""
 
-def scene_body(s, c, i, n, dur):
-    if c.get("theme") == "guide":
-        lines = [l for l in s["body"].split("\n") if l.strip()]
-        return f"""{prog(i, n, dur)}{hdr(c)}
-    <div class="vbox" style="background:#F4F1E8"><div class="pat"></div><div style="position:absolute;left:36px;right:36px;top:40px;bottom:40px">{G.DEMOS[s["visual"]](s)}</div></div>
-    <div class="txt dark">
-      <div class="u step" style="animation-delay:.15s">{s['num']} / {n-2}</div>
-      <div class="u t1" style="animation-delay:.25s">{G.hl(s['title'])}</div>
-      <div class="u b1" style="animation-delay:.42s">{' '.join(G.hl(l) for l in lines[:-1])} <b style="color:#fff">{G.hl(lines[-1]) if lines else ''}</b></div>
-    </div>"""
-    vis = R.VISUALS[s["visual"]]()
-    tag = '' if s["visual"] in ("intro", "gauge") else '<div style="position:absolute;right:30px;bottom:22px;font-size:20px;font-weight:600;color:#00000066;z-index:3">예시 이미지</div>'
-    return f"""{prog(i, n, dur)}{hdr(c)}
-    <div class="vbox"><div class="visual" style="height:740px">{vis}</div>{tag}</div>
-    <div class="txt">
-      <div class="u step" style="animation-delay:.15s">{s['num']} / {n-2}</div>
-      <div class="u t1" style="animation-delay:.25s">{esc(s['title'])}</div>
-      <div class="u b1" style="animation-delay:.42s">{one_line(s['body'])}</div>
-      <div class="u src" style="animation-delay:.6s">{esc(s.get('source', c['source']))}</div>
+def scene_body(s, c, i, n, dur, pal):
+    vis_key = s.get("visual", "steps")
+    if vis_key in G.DEMOS:
+        stage = f'<div style="position:absolute;left:32px;right:32px;top:36px;bottom:36px">{G.DEMOS[vis_key](s)}</div>'
+    elif vis_key in R.VISUALS:
+        stage = f'<div class="visual" style="height:740px">{R.VISUALS[vis_key]()}</div>'
+    else:
+        stage = f'<div style="position:absolute;left:32px;right:32px;top:36px;bottom:36px">{G.d_steps(s)}</div>'
+    lines = [l for l in str(s.get("body", "")).split("\n") if l.strip()]
+    body_html = " ".join(G.hl(l) for l in lines[:-1]) + (f' <b style="color:var(--ink)">{G.hl(lines[-1])}</b>' if lines else "")
+    step_num = i
+    total_body = max(1, n - 2)
+    return f"""<div class="reel-root" style="{G.theme_vars(pal)}">
+      <div class="pat"></div>
+      {prog(i, n, dur)}{hdr(c, pal)}
+      <div class="vbox"><div class="pat"></div>{stage}</div>
+      <div class="txt">
+        <div class="u step" style="animation-delay:.12s">{step_num:02d} / {total_body:02d}</div>
+        <div class="u t1" style="animation-delay:.22s">{G.hl(s.get('title',''))}</div>
+        <div class="u b1" style="animation-delay:.38s">{body_html}</div>
+        <div class="u src" style="animation-delay:.55s">{esc(s.get('source', c.get('source','')))}</div>
+      </div>
     </div>"""
 
-def scene_cta(s, c, i, n, dur):
-    chips = c.get("cta_chips") or []
-    cs = "".join(f'<div class="cv" style="animation-delay:{.5+k*.15}s,{1.5+k*.3}s;flex:1;background:#fff;color:{INK};border-radius:30px;padding:30px 26px;transform:rotate({(-3,2,-2)[k%3]}deg)">'
-                 f'<div class="pill" style="background:{col};font-size:22px">{co}</div><div style="font-weight:800;font-size:44px;margin-top:26px">{nm}</div></div>'
-                 for k, (nm, co, col) in enumerate(chips[:3]))
-    lines = [l for l in s["body"].split("\n") if l.strip()]
+
+def scene_cta(s, c, i, n, dur, pal):
+    lines = [l for l in str(s.get("body", "")).split("\n") if l.strip()]
     kw = c.get("dm_keyword")
-    dm = (f'''<div class="u" style="animation-delay:1s;margin-top:60px;background:#1B1B1B;border:2px solid #ffffff1f;border-radius:30px;padding:30px 36px;display:flex;align-items:center;gap:22px">
-      <div style="font-size:40px">💬</div><div style="flex:1;font-size:38px;font-weight:700;color:#bbb">댓글에 <span style="color:{ACCENT};border:2px solid {ACCENT};border-radius:12px;padding:0 14px">{esc(kw)}</span></div>
-      <div class="pill" style="background:{ACCENT};color:{INK};font-size:26px">DM 발송</div></div>''') if kw else ""
-    return f"""<div style="position:absolute;inset:0;background:radial-gradient(900px 800px at 50% 80%,#24310f,#0E0E0E 70%)"></div>
-    {prog(i, n, dur)}{hdr(c)}
-    <div class="dark" style="position:absolute;left:72px;right:72px;top:330px">
-      <div class="u" style="animation-delay:.1s;font-weight:900;font-size:120px;line-height:1.12;letter-spacing:-.045em">{G.hl(s['title'])}</div>
-      {f'<div style="display:flex;gap:22px;margin-top:70px">{cs}</div>' if cs else ''}
-      <div class="u" style="animation-delay:1.1s;font-weight:700;font-size:46px;margin-top:70px">{esc(lines[0]) if lines else ''}</div>
-      {dm}
-      <div class="u" style="animation-delay:1.4s;margin-top:40px;display:inline-block;background:{ACCENT};color:{INK};font-weight:900;font-size:44px;padding:20px 40px;border-radius:60px"><span style="display:inline-block;animation:beat 1s ease-in-out 2s infinite">+ 팔로우 @ai.sulab</span></div>
-      <div class="u" style="animation-delay:1.6s;font-weight:600;font-size:32px;color:#9a9a9a;margin-top:30px">매일 쉬운 AI 소식</div>
+    dm = (
+        f"""<div class="u" style="animation-delay:.7s;margin-top:46px;background:var(--surface);border:2px solid var(--border);border-radius:28px;padding:28px 34px;display:flex;align-items:center;gap:20px;box-shadow:0 16px 40px #00000010">
+      <div style="font-size:38px">💬</div><div style="flex:1;font-size:34px;font-weight:700;color:var(--body)">댓글에 <span style="color:var(--accent);border:2px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:2px 14px">{esc(kw)}</span></div>
+      <div class="pill" style="background:var(--accent);color:var(--accent-ink);font-size:24px">DM 발송</div></div>"""
+        if kw
+        else ""
+    )
+    return f"""<div class="reel-root" style="{G.theme_vars(pal)}">
+      <div class="pat"></div>
+      {prog(i, n, dur)}{hdr(c, pal)}
+      <div style="position:absolute;left:68px;right:68px;top:340px">
+        <div class="pill" style="background:var(--accent-soft);color:var(--accent);border:1.5px solid var(--border);margin-bottom:26px">SAVE &amp; APPLY</div>
+        <div class="u" style="animation-delay:.1s;font-weight:900;font-size:102px;line-height:1.12;letter-spacing:-.045em;color:var(--ink)">{G.hl(s.get('title',''))}</div>
+        <div class="u" style="animation-delay:.35s;font-weight:600;font-size:40px;line-height:1.55;color:var(--body);margin-top:44px">{'<br>'.join(esc(l) for l in lines[:3])}</div>
+        {dm}
+        <div class="u" style="animation-delay:.95s;margin-top:44px;display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:40px;padding:18px 38px;border-radius:60px"><span style="display:inline-block;animation:beat 1s ease-in-out 1.8s infinite">+ 팔로우 AI SULAB</span></div>
+        <div class="u" style="animation-delay:1.15s;font-weight:600;font-size:30px;color:var(--muted);margin-top:28px">매일 실전 AI 툴 · 워크플로우</div>
+      </div>
     </div>"""
 
-def scenes(c):
-    sl = c["slides"]; n = len(sl)
-    durs = {"cover": 3.6, "cta": 4.4}
+
+def slide_narration_items(s):
+    lines = s.get("narration_lines")
+    if isinstance(lines, list) and lines:
+        out = []
+        for item in lines:
+            if isinstance(item, dict) and item.get("say"):
+                out.append({
+                    "say": str(item["say"]).strip(),
+                    "sub": str(item.get("sub") or item["say"]).strip(),
+                    "hl": str(item.get("hl") or "").strip(),
+                })
+            elif isinstance(item, str) and item.strip():
+                out.append({"say": item.strip(), "sub": item.strip(), "hl": ""})
+        if out:
+            return out
+    t_clean = G.strip_hl(s.get("title", ""))
+    b_lines = [G.strip_hl(l) for l in str(s.get("body", "")).split("\n") if l.strip()]
+    items = []
+    if t_clean:
+        items.append({"say": t_clean, "sub": t_clean, "hl": ""})
+    if b_lines:
+        items.append({"say": b_lines[0], "sub": b_lines[0], "hl": ""})
+    return items or [{"say": "AI SULAB 가이드", "sub": "AI SULAB 가이드", "hl": ""}]
+
+
+def voice_sub_html(cues):
+    if not cues:
+        return ""
+    items = []
+    for st, en, sub, hl_kw in cues:
+        dur = max(0.2, en - st)
+        if hl_kw and hl_kw in sub:
+            txt = esc(sub).replace(html.escape(hl_kw), f'<span style="color:#7DD3FC">{html.escape(hl_kw)}</span>', 1)
+        else:
+            txt = esc(sub)
+        items.append(f'<div class="voice-sub" style="--s:{st:.3f}s;--d:{dur:.3f}s">{txt}</div>')
+    return f'<div class="voice-sub-wrap">{"".join(items)}</div>'
+
+
+async def _synth_all(td, slides, voice_spec):
+    import edge_tts
+    vdir = pathlib.Path(td) / "voice"
+    vdir.mkdir(exist_ok=True)
+    lead, gap, tail = 0.15, 0.16, 0.38
+    results = []
+    for i, s in enumerate(slides):
+        spec = (VOICE_PRESETS["suri"] if s.get("type") in ("cover", "cta") else VOICE_PRESETS["female"]) if voice_spec[0] == "suri_hybrid" else voice_spec
+        vname, rate, pitch, extra_af = spec
+        items = slide_narration_items(s)
+        cues = []
+        chunks = [np.zeros((int(SR * lead), 2), dtype=np.int16)]
+        cur = lead
+        for j, it in enumerate(items):
+            mp3 = vdir / f"s{i}_{j}.mp3"
+            wav = vdir / f"s{i}_{j}.wav"
+            last_err = None
+            for _ in range(3):
+                try:
+                    await asyncio.wait_for(edge_tts.Communicate(it["say"], voice=vname, rate=rate, pitch=pitch).save(str(mp3)), timeout=45)
+                    last_err = None
+                    break
+                except Exception as exc:
+                    last_err = exc
+                    await asyncio.sleep(1.0)
+            if last_err:
+                raise last_err
+            trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+            af = f"{extra_af},{trim}" if extra_af else trim
+            subprocess.run(
+                ["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-af", af, "-ar", str(SR), "-ac", "2", "-sample_fmt", "s16", str(wav)],
+                check=True,
+            )
+            with wave.open(str(wav), "rb") as wf:
+                raw = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).reshape(-1, 2)
+            dur = len(raw) / SR
+            cues.append((cur, cur + dur + 0.12, it["sub"], it["hl"]))
+            chunks.append(raw)
+            cur += dur
+            if j < len(items) - 1:
+                chunks.append(np.zeros((int(SR * gap), 2), dtype=np.int16))
+                cur += gap
+        chunks.append(np.zeros((int(SR * tail), 2), dtype=np.int16))
+        cur += tail
+        results.append((max(3.2, round(cur, 2)), np.vstack(chunks), cues))
+    return results
+
+
+def scenes(c, pal, dur_overrides=None):
+    sl = c["slides"]
+    n = len(sl)
+    durs = {"cover": 4.2, "cta": 5.5}
     out = []
     for i, s in enumerate(sl):
-        d = durs.get(s["type"]) or round(3.2 + len(s["body"]) / 45, 1)
-        hook = scene_guide_hook if c.get("theme") == "guide" else scene_hook
-        fn = {"cover": hook, "cta": scene_cta}.get(s["type"], scene_body)
-        out.append((d, fn(s, c, i, n, d)))
+        d = dur_overrides[i] if dur_overrides else (durs.get(s["type"]) or round(max(5.0, 4.4 + len(s.get("body", "")) / 35), 1))
+        fn = {"cover": scene_hook, "cta": scene_cta}.get(s["type"], scene_body)
+        out.append((d, fn(s, c, i, n, d, pal)))
     return out
 
+
 def render_scene(pg, html_doc, path, dur, td, idx):
-    hp = pathlib.Path(td) / f"s{idx}.html"; hp.write_text(html_doc)
-    pg.goto(f"file://{hp}"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(250)
-    start = 1.3 if idx == 0 else 0.0   # 첫 장면은 첫 프레임부터 내용이 다 보이게 (썸네일·첫인상)
-    fdir = pathlib.Path(td) / f"f{idx}"; fdir.mkdir()
+    hp = pathlib.Path(td) / f"s{idx}.html"
+    hp.write_text(html_doc, encoding="utf-8")
+    pg.goto(hp.resolve().as_uri())
+    pg.evaluate("document.fonts.ready")
+    pg.wait_for_timeout(200)
+    fdir = pathlib.Path(td) / f"f{idx}"
+    fdir.mkdir()
     total = int(round((dur + XF) * FPS))
     for f in range(total):
-        t = (start + f / FPS) * 1000
+        t = (f / FPS) * 1000
         pg.evaluate(f"document.getAnimations().forEach(a=>{{a.pause();a.currentTime={t}}})")
-        pg.screenshot(path=str(fdir / f"{f:04d}.jpg"), type="jpeg", quality=93)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(fdir / "%04d.jpg"),
-                    "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(path)], check=True)
+        pg.screenshot(path=str(fdir / f"{f:04d}.jpg"), type="jpeg", quality=92)
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(fdir / "%04d.jpg"),
+         "-vf", "scale=in_range=full:out_range=limited,format=yuv420p",
+         "-c:v", "libx264", "-crf", "15", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-color_range", "tv", str(path)],
+        check=True,
+    )
 
-# ---------- 소리: 배경음(자동 생성) + 전환 효과음 ----------
-SR = 48000
-def tone(freq, dur, amp=1.0):
-    t = np.arange(int(SR * dur)) / SR
-    return amp * (np.sin(2*np.pi*freq*t) + .3*np.sin(4*np.pi*freq*t) + .12*np.sin(6*np.pi*freq*t))
 
-def env(x, a=.01, r=.3):
-    n = len(x); e = np.ones(n)
-    ai, ri = int(SR*a), int(SR*r)
-    e[:ai] = np.linspace(0, 1, ai); e[-ri:] *= np.linspace(1, 0, ri)
-    return x * e
-
-def music(total, cuts):
-    bpm = 104; beat = 60 / bpm
-    out = np.zeros(int(SR * (total + 1)))
-    def add(sig, at):
-        i = int(at * SR)
-        if i >= len(out): return
-        j = min(len(out), i + len(sig)); out[i:j] += sig[:j-i]
-    prog_ = [(57, [57, 60, 64]), (53, [53, 57, 60]), (48, [55, 60, 64]), (55, [55, 59, 62])]  # Am F C G
-    m2f = lambda m: 440 * 2 ** ((m - 69) / 12)
-    bar = beat * 4; t = 0; k = 0
-    rng = np.random.default_rng(7)
-    while t < total + 1:
-        root, ch = prog_[k % 4]
-        for note in ch:  # 패드
-            add(env(tone(m2f(note), bar, .05), .25, .6), t)
-        for b in range(4):  # 베이스 + 킥 + 하이햇 + 아르페지오
-            bt = t + b * beat
-            add(env(tone(m2f(root - 12), beat * .9, .16), .005, .25), bt)
-            kt = np.arange(int(SR * .25)) / SR
-            add(.55 * np.sin(2*np.pi*(50 + 90*np.exp(-kt*28))*kt) * np.exp(-kt*14), bt)
-            hh = rng.standard_normal(int(SR * .05)) * np.exp(-np.arange(int(SR*.05))/SR*90) * .05
-            add(np.diff(hh, prepend=0), bt + beat / 2)
-            add(env(tone(m2f(ch[(b*2) % 3] + 12), beat * .45, .035), .005, .2), bt)
-            add(env(tone(m2f(ch[(b*2+1) % 3] + 12), beat * .45, .03), .005, .2), bt + beat / 2)
-        t += bar; k += 1
-    for ct in cuts:  # 전환 효과음: 짧고 가벼운 '슉' + 맑은 '톡'
-        d = .22; n_ = int(SR * d); x = rng.standard_normal(n_)
-        f = np.linspace(.15, .6, n_); y = np.zeros(n_); acc = 0
-        for i_ in range(n_): acc += f[i_] * (x[i_] - acc); y[i_] = acc
-        y = np.diff(y, prepend=0) * np.sin(np.linspace(0, np.pi, n_)) ** 3 * .5  # 고음 쪽만 남겨 가볍게
-        add(y, max(0, ct - d * .5))
-        pt = np.arange(int(SR * .12)) / SR
-        ph = 2*np.pi*np.cumsum(700 + 900*(1 - np.exp(-pt*40))) / SR  # 700→1600Hz로 올라가는 톡
-        add((np.sin(ph) + .25*np.sin(2*ph)) * np.exp(-pt*38) * .32, ct)
-    out = out[:int(SR * total)]
-    fade = int(SR * 1.2); out[-fade:] *= np.linspace(1, 0, fade)
-    out[:int(SR*.05)] *= np.linspace(0, 1, int(SR*.05))
-    out = out / (np.abs(out).max() + 1e-9) * .6
-    return np.stack([out, out], 1)
-
-def main(post_dir):
+def main(post_dir, bgm=None, voice=None, out_name="reel.mp4"):
+    import html as _html
+    globals()["html"] = _html
     post = pathlib.Path(post_dir)
-    c = json.loads((post / "content.json").read_text())
-    sc = scenes(c)
-    with tempfile.TemporaryDirectory() as td, sync_playwright() as p:
-        b = p.chromium.launch()
-        pg = b.new_page(viewport={"width": W, "height": H})
-        clips = []
-        for idx, (d, body) in enumerate(sc):
-            doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{body}</body></html>"
-            cp = pathlib.Path(td) / f"c{idx}.mp4"; render_scene(pg, doc, cp, d, td, idx); clips.append((cp, d))
-            print("scene", idx + 1, "/", len(sc), d, "s")
-        b.close()
-        # 전환 연결
+    c = json.loads((post / "content.json").read_text(encoding="utf-8"))
+    pal = G.resolve_palette(c)
+    bgm_mode, bgm_path = resolve_bgm(post, c, bgm_arg=bgm)
+    voice_spec = resolve_voice(c, voice_arg=voice)
+    bgm_volume = float(c.get("bgm_volume", 0.14 if voice_spec else 0.35))
+    out_mp4 = post / out_name
+    with tempfile.TemporaryDirectory() as td:
+        voice_data = asyncio.run(_synth_all(td, c["slides"], voice_spec)) if voice_spec else None
+        dur_overrides = [vd[0] for vd in voice_data] if voice_data else None
+        sc = scenes(c, pal, dur_overrides=dur_overrides)
+        with sync_playwright() as p:
+            b = R.launch_browser(p)
+            pg = b.new_page(viewport={"width": W, "height": H})
+            clips = []
+            for idx, (d, body_html) in enumerate(sc):
+                if voice_data:
+                    body_html += voice_sub_html(voice_data[idx][2])
+                doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{body_html}</body></html>"
+                cp = pathlib.Path(td) / f"c{idx}.mp4"
+                render_scene(pg, doc, cp, d, td, idx)
+                clips.append((cp, d))
+                print(f"scene {idx + 1}/{len(sc)} ({d}s)")
+            b.close()
+
         inputs = sum([["-i", str(cp)] for cp, _ in clips], [])
-        fc, prev, off, cuts = [], "0:v", 0.0, []
-        trans = ["slideleft"] * (len(clips) - 2) + ["fade"]
+        fc, prev, off, starts = [], "0:v", 0.0, [0.0]
+        trans = ["slideleft"] * max(1, len(clips) - 2) + ["fade"]
         for k in range(1, len(clips)):
-            off += clips[k-1][1]; cuts.append(off)
+            off += clips[k - 1][1]
+            starts.append(off)
             lab = f"v{k}"
-            fc.append(f"[{prev}][{k}:v]xfade=transition={trans[(k-1) % len(trans)]}:duration={XF}:offset={off:.3f}[{lab}]")
+            fc.append(f"[{prev}][{k}:v]xfade=transition={trans[(k - 1) % len(trans)]}:duration={XF}:offset={off:.3f}[{lab}]")
             prev = lab
         total = sum(d for _, d in clips) + XF
-        wav = pathlib.Path(td) / "a.wav"
-        a = (music(total, cuts) * 32767).astype(np.int16)
-        with wave.open(str(wav), "wb") as w:
-            w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(a.tobytes())
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", str(wav),
-                        "-filter_complex", ";".join(fc), "-map", f"[{prev}]", "-map", f"{len(clips)}:a",
-                        "-c:v", "libx264", "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p", "-r", str(FPS),
-                        "-b:v", "6M", "-maxrate", "7M", "-bufsize", "14M", "-g", "60", "-x264-params", "open-gop=0",
-                        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart",
-                        str(post / "reel.mp4")], check=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2.2", "-i", str(post / "reel.mp4"), "-frames:v", "1", "-q:v", "2",
-                    str(post / "reel_cover.jpg")], check=True)
-    print("reel:", post / "reel.mp4", f"{total:.1f}s")
+        audio_idx = len(clips)
+
+        if voice_data:
+            master = np.zeros((int(SR * (total + 1.0)), 2), dtype=np.float32)
+            for idx, (_, pcm, _) in enumerate(voice_data):
+                pos = int(starts[idx] * SR)
+                end = min(len(master), pos + len(pcm))
+                master[pos:end] += pcm[: end - pos].astype(np.float32) / 32767.0
+            master = np.clip(master[: int(SR * total)], -0.98, 0.98)
+            vwav = pathlib.Path(td) / "voice_master.wav"
+            with wave.open(str(vwav), "wb") as w:
+                w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+                w.writeframes((master * 32767).astype(np.int16).tobytes())
+            if bgm_mode == "file":
+                audio_inputs = ["-i", str(vwav), "-stream_loop", "-1", "-i", str(bgm_path)]
+                fade_out_at = max(0.0, total - 1.5)
+                fc.append(
+                    f"[{audio_idx}:a]volume=1.0[va];"
+                    f"[{audio_idx+1}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,volume={bgm_volume:.2f},"
+                    f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_at:.2f}:d=1.5[ba];"
+                    f"[va][ba]amix=inputs=2:normalize=0,alimiter=limit=0.95[aout]"
+                )
+                audio_map = "[aout]"
+            else:
+                audio_inputs = ["-i", str(vwav)]
+                audio_map = f"{audio_idx}:a"
+        elif bgm_mode == "file":
+            audio_inputs = ["-stream_loop", "-1", "-i", str(bgm_path)]
+            fade_out_at = max(0.0, total - 1.5)
+            fc.append(
+                f"[{audio_idx}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,"
+                f"volume={bgm_volume:.2f},afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_at:.2f}:d=1.5[aout]"
+            )
+            audio_map = "[aout]"
+        else:
+            audio_inputs = ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+            audio_map = f"{audio_idx}:a"
+
+        fc.append(f"[{prev}]scale=in_range=limited:out_range=limited,format=yuv420p[vout]")
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", *inputs, *audio_inputs,
+             "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", audio_map,
+             "-c:v", "libx264", "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", str(FPS),
+             "-b:v", "6M", "-maxrate", "7M", "-bufsize", "14M", "-g", "60", "-x264-params", "open-gop=0",
+             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.3f}", "-movflags", "+faststart",
+             str(out_mp4)],
+            check=True,
+        )
+    if out_name == "reel.mp4":
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.0", "-i", str(out_mp4), "-frames:v", "1", "-q:v", "2",
+             str(post / "reel_cover.jpg")],
+            check=True,
+        )
+    vlabel = voice_spec[0] if voice_spec else "none"
+    print(f"reel: {out_mp4} ({total:.1f}s, palette={pal['name']}, voice={vlabel}, bgm={bgm_mode})")
+
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    ap = argparse.ArgumentParser()
+    ap.add_argument("post_dir", help="posts/<게시물 폴더>")
+    ap.add_argument("--bgm", default=None, help="무음(none) 또는 지정 음원 파일 경로")
+    ap.add_argument("--voice", default=None, help="내레이션 음성: suri, suri_hybrid, female, male, edge-tts 음성명, none")
+    ap.add_argument("--out", default="reel.mp4", help="출력 파일명 (기본 reel.mp4)")
+    args = ap.parse_args()
+    main(args.post_dir, bgm=args.bgm, voice=args.voice, out_name=args.out)

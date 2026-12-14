@@ -13,12 +13,13 @@ SPARK = '<svg viewBox="0 0 24 24" style="width:.95em;height:.95em;vertical-align
 PAPER = "#F2F0EA"
 
 def esc(t):
-    return html.escape(t).replace("\n", "<br>")
+    return html.escape(str(t or "")).replace("\n", "<br>")
 
+_FONT_URI = FONT_DIR.resolve().as_uri() if FONT_DIR.exists() else ""
 FONTS = "".join(
-    f"@font-face{{font-family:P;src:url('file://{FONT_DIR}/Pretendard-{n}.woff2');font-weight:{w}}}"
+    f"@font-face{{font-family:P;src:url('{_FONT_URI}/Pretendard-{n}.woff2');font-weight:{w}}}"
     for n, w in [("Regular", 400), ("Medium", 500), ("SemiBold", 600), ("Bold", 700), ("ExtraBold", 800), ("Black", 900)]
-)
+) if _FONT_URI else ""
 
 BASE_CSS = FONTS + f"""
 *{{margin:0;padding:0;box-sizing:border-box}}
@@ -176,43 +177,72 @@ def cta(s, c, i, n):
 
 TYPES = {"cover": cover, "body": body, "cta": cta}
 
-def render_video(pg, hp, mp4, seconds=6, fps=30):
-    import subprocess, tempfile, os
-    pg.goto(f"file://{hp.resolve()}"); pg.evaluate("document.fonts.ready")
+def render_video(pg, hp, mp4, seconds=9, fps=30, start=0.0):
+    import subprocess, tempfile
+    pg.goto(hp.resolve().as_uri()); pg.evaluate("document.fonts.ready")
     pg.wait_for_timeout(200)
     with tempfile.TemporaryDirectory() as td:
-        for f in range(seconds * fps):
-            t = f * 1000 / fps
+        for f in range(int(round(seconds * fps))):
+            t = (start + f / fps) * 1000
             pg.evaluate(f"document.getAnimations().forEach(a=>{{a.pause();a.currentTime={t}}})")
             pg.screenshot(path=f"{td}/{f:04d}.jpg", type="jpeg", quality=92)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", f"{td}/%04d.jpg",
-                        "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest", "-c:v", "libx264", "-profile:v", "high", "-level", "4.0", "-pix_fmt", "yuv420p", "-b:v", "3M", "-maxrate", "3.5M", "-bufsize", "7M", "-g", "60", "-x264-params", "open-gop=0:scenecut=0", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+                        "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest",
+                        "-vf", "scale=in_range=full:out_range=limited,format=yuv420p",
+                        "-c:v", "libx264", "-profile:v", "high", "-level", "4.0", "-pix_fmt", "yuv420p", "-color_range", "tv", "-b:v", "3M", "-maxrate", "3.5M", "-bufsize", "7M", "-g", "60", "-x264-params", "open-gop=0:scenecut=0", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
                         "-movflags", "+faststart", str(mp4)], check=True)
 
-def main(post_dir):
+
+def launch_browser(p):
+    for kwargs in ({}, {"channel": "chrome"}, {"channel": "msedge"}):
+        try:
+            return p.chromium.launch(**kwargs)
+        except Exception:
+            continue
+    return p.chromium.launch()
+
+
+def _use_guide_engine(c):
+    theme = str(c.get("theme", "")).strip().lower()
+    if theme in ("guide", "editorial", "blueprint", "clean", "studio", "midnight", "light"):
+        return True
+    if c.get("palette"):
+        return True
+    return False
+
+
+def main(post_dir, video=None, cover_video_only=None):
     post_dir = pathlib.Path(post_dir)
-    c = json.loads((post_dir / "content.json").read_text())
+    c = json.loads((post_dir / "content.json").read_text(encoding="utf-8"))
     out = post_dir / "slides"; out.mkdir(exist_ok=True)
     n = len(c["slides"])
+    do_video = VIDEO if video is None else video
+    cover_only = COVER_VIDEO_ONLY if cover_video_only is None else cover_video_only
     css, types = BASE_CSS, TYPES
-    if c.get("theme") == "guide":
+    use_guide = _use_guide_engine(c)
+    if use_guide:
         import guide
         css, types = guide.CSS, guide.TYPES
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = launch_browser(p)
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
         for i, s in enumerate(c["slides"], 1):
             doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{css}</style></head><body>{types[s['type']](s, c, i, n)}</body></html>"
-            hp = out / f"{i:02d}.html"; hp.write_text(doc)
-            pg.goto(f"file://{hp.resolve()}"); pg.wait_for_timeout(300)
-            pg.evaluate("document.getAnimations().forEach(a=>{a.pause();a.currentTime=5000})")
+            hp = out / f"{i:02d}.html"; hp.write_text(doc, encoding="utf-8")
+            pg.goto(hp.resolve().as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(250)
+            pg.evaluate("document.getAnimations().forEach(a=>{a.pause();a.currentTime=5500})")
             pg.screenshot(path=str(out / f"{i:02d}.png"))
-            if VIDEO:
-                render_video(pg, hp, out / f"{i:02d}.mp4")
+            if do_video and (not cover_only or i == 1):
+                is_cover = s.get("type") == "cover"
+                # 표지는 첫 프레임부터 제목이 보이도록(레거시 테마는 1.2s 시작, 멀티 테마는 0.0s부터 완성 고정)
+                vid_sec = 5.5 if is_cover else 9.0
+                vid_start = 0.0 if (use_guide or not is_cover) else 1.2
+                render_video(pg, hp, out / f"{i:02d}.mp4", seconds=vid_sec, start=vid_start)
             print("rendered", i)
         b.close()
 
 VIDEO = "--video" in sys.argv
+COVER_VIDEO_ONLY = "--cover-video-only" in sys.argv
 
 if __name__ == "__main__":
     main(sys.argv[1])

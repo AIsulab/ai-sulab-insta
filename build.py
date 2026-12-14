@@ -7,7 +7,7 @@
 import json, sys, pathlib, subprocess
 
 def caption(post):
-    c = json.loads((post / "content.json").read_text())
+    c = json.loads((post / "content.json").read_text(encoding="utf-8"))
     foot_en = c.get("caption_footer_en", "Editor ・ SULAB\nSource ・ Credited at the bottom of each image\nContent curated by @ai.sulab")
     parts = [c["caption_ko"].rstrip(), c.get("caption_footer", "").rstrip()]
     if c.get("caption_en"):
@@ -15,7 +15,7 @@ def caption(post):
     parts.append(c.get("hashtags", ""))
     txt = "\n\n".join(p for p in parts if p)
     assert len(txt) <= 2200, f"캡션이 인스타 한도(2,200자)를 넘어요: {len(txt)}자"
-    (post / "caption.txt").write_text(txt + "\n")
+    (post / "caption.txt").write_text(txt + "\n", encoding="utf-8")
 
 def jpegs(post):
     """slides/NN.png → NN.jpg. 영상 캐러셀이 인스타에서 실패할 때 쓰는 이미지 캐러셀용(인스타는 JPEG만 받는다)."""

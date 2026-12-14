@@ -37,10 +37,14 @@
 | 토 | GUIDE | 쉼 |
 | 일 | WEEKLY | GUIDE |
 
-- NEWS: 최근 48시간 공식 발표·업데이트 1건. 검정 뉴스 테마(`"theme": "news"`).
-- GUIDE: 클로드·챗GPT·제미나이 등의 기능을 따라 하면 되는 단계로. 밝은 가이드 테마(`"theme": "guide"`). 댓글 키워드 필수.
-- PROMPT: 복붙 프롬프트 3~5개 + 결과 예시. 가이드 테마, 시연 부품은 `prompt`/`chat`. 댓글 키워드 필수.
-- WEEKLY: 이번 주 꼭 알아야 할 AI 5가지 순위. 뉴스 테마.
+- NEWS: 최근 48시간 공식 발표·업데이트 1건. 멀티 테마(`"theme": "guide"`, `"palette": "studio"` 또는 `"blueprint"` — 검정+라임 거대 이모지 표지 대신 밝은 브리핑·설계도 구조 표지 사용).
+- GUIDE: 클로드·챗GPT·제미나이 등의 기능을 따라 하면 되는 단계로. 멀티 테마(`"theme": "guide"`, `"palette": "editorial"` 또는 `"blueprint"`). 댓글 키워드 필수(DM 연결 검증 시).
+- PROMPT: 복붙 프롬프트 3~5개 + 결과 예시. 멀티 테마(`"theme": "guide"`, `"palette": "clean"` 또는 `"editorial"`), 시연 부품은 `prompt`/`chat`.
+- WEEKLY: 이번 주 꼭 알아야 할 AI 5가지 순위. 멀티 테마(`"theme": "guide"`, `"palette": "studio"` 또는 `"editorial"`).
+- ※ 디자인 원칙 (2026-12-14 대표 확정, `references/log/2026-12-14-3dragon-pd-ai-team.md`):
+  - 검정+라임 단일 스타일·거대 이모지 표지를 고집하지 않고 5종 멀티 테마(`editorial`, `blueprint`, `clean`, `studio`, 코드 중심일 때만 `midnight`)를 로테이션한다.
+  - 표지(01)는 0.00초 첫 프레임부터 굵은 2줄 제목과 전체 구조 레이어 카드가 고정 노출되어 인스타 그리드에서 백지 썸네일이 나오지 않게 한다.
+  - 릴스(`reel2.py`)는 페이지 넘김 효과음을 쓰지 않으며, 기본 무음(플랫폼 무료 음원 선택용) 또는 지정 BGM/보이스(`--voice suri/female/male`)를 사용한다.
 
 ## 2. 주제 고르기
 
