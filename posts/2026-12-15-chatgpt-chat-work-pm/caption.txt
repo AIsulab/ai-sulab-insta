@@ -1,0 +1,37 @@
+탭을 오가던 습관, 이제 필요 없어요 💬
+
+OpenAI가 12월 14일 챗GPT의 Chat·Work 탭을 하나로 합쳤어요. 가벼운 질문도 큰 작업도 한 대화에서 이어서 할 수 있어요.
+
+복붙해서 써 볼 프롬프트 4개예요.
+1️⃣ 질문→작업: 지출 내역을 표로 분류
+2️⃣ 파일 만들기: 회의 안건 한 장 문서
+3️⃣ 브라우저 조사: 무료 앱 3개 비교표
+4️⃣ 속도 되돌리기: 짧은 답으로 전환
+
+⚠️ 알아 둘 것
+· Plus·Pro·Business에 순차 제공 중이고, Enterprise는 베타예요.
+· 추론을 '중간' 이상으로 두면 파일 만들기·내장 브라우저를 쓸 수 있어요.
+· 챗GPT와 Codex가 사용량 한도를 함께 써요. 남은 양은 설정 → 사용량.
+· 내 계정에 언제 열리는지는 OpenAI 릴리스 노트를 확인하세요.
+· 위 프롬프트는 공식 설명을 바탕으로 우리가 만든 문장이에요.
+
+📋 복사용
+다음 주 팀 회의 안건 5개를 정리해서 한 장짜리 문서 파일로 만들어 줘.
+
+📌 저장해 두고, 챗GPT 쓰는 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ OpenAI ChatGPT release notes (2026.12.14)
+Content curated by @ai.sulab
+
+-
+
+ChatGPT's Chat and Work tabs are now one 💬
+
+On Dec 14 OpenAI merged them into a single conversation, rolling out to Plus, Pro and Business (Enterprise in beta). At medium reasoning or higher, any model can create cloud files and use the built-in browser. ChatGPT and Codex share one usage allowance. Four copy-paste prompts inside.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#챗GPT #ChatGPT #프롬프트 #AI활용 #AI툴 #인공지능 #생산성 #수랩
