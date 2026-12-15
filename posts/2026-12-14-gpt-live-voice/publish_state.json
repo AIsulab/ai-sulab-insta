@@ -1,0 +1,103 @@
+{
+  "version": 2,
+  "channels": {
+    "instagram_carousel": {
+      "status": "success",
+      "attempts": 1,
+      "at": "2026-12-15T09:21:59+09:00",
+      "url": "https://www.instagram.com/p/Dg8tJo_k_iR/",
+      "history": [
+        {
+          "status": "success",
+          "attempts": 1,
+          "at": "2026-12-15T09:21:59+09:00",
+          "url": "https://www.instagram.com/p/Dg8tJo_k_iR/"
+        }
+      ]
+    },
+    "instagram_reel": {
+      "status": "success",
+      "attempts": 1,
+      "at": "2026-12-15T09:21:59+09:00",
+      "url": "https://www.instagram.com/reel/Dg8tXGSveeh/",
+      "history": [
+        {
+          "status": "success",
+          "attempts": 1,
+          "at": "2026-12-15T09:21:59+09:00",
+          "url": "https://www.instagram.com/reel/Dg8tXGSveeh/"
+        }
+      ]
+    },
+    "threads": {
+      "status": "success",
+      "attempts": 1,
+      "at": "2026-12-15T09:21:59+09:00",
+      "url": "https://www.threads.com/@ai.sulab/post/Dg8tooKk1Z0",
+      "history": [
+        {
+          "status": "success",
+          "attempts": 1,
+          "at": "2026-12-15T09:21:59+09:00",
+          "url": "https://www.threads.com/@ai.sulab/post/Dg8tooKk1Z0"
+        }
+      ]
+    },
+    "x": {
+      "status": "success",
+      "attempts": 1,
+      "at": "2026-12-15T09:22:00+09:00",
+      "url": "https://x.com/aisulab/status/2132630011605852296",
+      "history": [
+        {
+          "status": "success",
+          "attempts": 1,
+          "at": "2026-12-15T09:22:00+09:00",
+          "url": "https://x.com/aisulab/status/2132630011605852296"
+        }
+      ]
+    },
+    "youtube_short": {
+      "status": "success",
+      "attempts": 1,
+      "at": "2026-12-15T09:22:00+09:00",
+      "url": "https://youtube.com/shorts/HRrcmhFOj1A",
+      "history": [
+        {
+          "status": "success",
+          "attempts": 1,
+          "at": "2026-12-15T09:22:00+09:00",
+          "url": "https://youtube.com/shorts/HRrcmhFOj1A"
+        }
+      ]
+    },
+    "tiktok": {
+      "status": "success",
+      "attempts": 1,
+      "at": "2026-12-15T09:22:00+09:00",
+      "url": "https://www.tiktok.com/@ai.sulab/video/7719318410131148039",
+      "history": [
+        {
+          "status": "success",
+          "attempts": 1,
+          "at": "2026-12-15T09:22:00+09:00",
+          "url": "https://www.tiktok.com/@ai.sulab/video/7719318410131148039"
+        }
+      ]
+    },
+    "naver_blog": {
+      "status": "success",
+      "attempts": 1,
+      "at": "2026-12-15T09:22:00+09:00",
+      "url": "https://blog.naver.com/qudgnwkd123/224516626488",
+      "history": [
+        {
+          "status": "success",
+          "attempts": 1,
+          "at": "2026-12-15T09:22:00+09:00",
+          "url": "https://blog.naver.com/qudgnwkd123/224516626488"
+        }
+      ]
+    }
+  }
+}
