@@ -40,3 +40,8 @@
 - 확인한 것: 위 명령·layout-check.json·motion-check.json·media-check.json·원본 렌더 화면
 - 확인 못 한 것: 교차 편집 검수·실제 게시 후 재생·성과
 - 다음 담당: Claude — 질문·주의 문구 최종 검토 / AGY — preview.html 및 reel.mp4 실제 재생·가독성 교차 확인 / 대표 — 게시 여부 결정
+
+## 2026-12-15 발행 전 전수 오타·오류 검수 (Antigravity)
+- [x] 슬라이드 `01.png`~`08.png` 전수 육안 확인: 오타·띄어쓰기·겹침·잘림 0건, 장 번호 `01—08` 정상.
+- [x] 고친 것: 상단 반복 문구를 장별 핵심 요약으로 교체 + `caption.txt` 중복 서명(Editor/Source 2회 표기) 제거.
+- [x] `engine check` PASS `30/30` · `test_make_post.py` 3/3 OK · `engine media` 8/8 OK.

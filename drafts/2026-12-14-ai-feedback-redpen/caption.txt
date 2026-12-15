@@ -17,15 +17,12 @@ AI가 맨날 좋대요? 질문 3개만 바꿔 보세요.
 
 📌 다음 초안 검수 때 저장해서 쓰고, AI 답을 그대로 믿는 동료에게 공유해 주세요.
 
-Editor · AI SULAB
-Source · Anthropic official docs (checked 2026-12-14)
-
 -
 
 A practical three-question review: find vague wording, ask for missing context, then rewrite using only supplied facts. Original prompts by AI SULAB. Illustrative scenes, not a live product demo. No guarantee against AI errors.
 
-Editor ・ SULAB
-Source ・ Credited at the bottom of each image
+Editor · AI SULAB
+Source · Anthropic official docs (checked 2026-12-14)
 Content curated by @ai.sulab
 
 #AI활용 #프롬프트 #챗GPT #글쓰기 #수랩
