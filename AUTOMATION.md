@@ -46,6 +46,20 @@
   - 표지(01)는 0.00초 첫 프레임부터 굵은 2줄 제목과 전체 구조 레이어 카드가 고정 노출되어 인스타 그리드에서 백지 썸네일이 나오지 않게 한다.
   - 릴스(`reel2.py`)는 페이지 넘김 효과음을 쓰지 않으며, 기본 무음(플랫폼 무료 음원 선택용) 또는 지정 BGM/보이스(`--voice suri/female/male`)를 사용한다.
 
+### 1-1. 3-AI 시그니처 로테이션 규칙 (2026-12-15 대표 확정)
+
+한 포맷만 반복해 피드 피로도가 쌓이지 않도록, 세 AI(Antigravity · Codex · Claude Code)의 강점을 살려 순환 제작한다. 모든 작업물은 `python -m engine check` PASS와 `python -m engine media` 통과를 공통 필수 관문으로 삼는다.
+
+| 담당 AI | 시그니처 포맷 | 주력 주제 | 공용 파일 충돌 방지 규칙 |
+|---|---|---|---|
+| **Antigravity (AGY)** | **매거진 비주얼형** (다크/크림 교차, 커스텀 3D 커버·다이어그램) 또는 **v4 커버아트 통합 가이드** | 빅테크 신기능 속보(NEWS), 비주얼 이슈 브리핑, 스크롤 스톱 릴스 | 탈-템플릿 수제 HTML은 반드시 `posts/<폴더>/deck.html` 내부에만 두고 공용 `guide.py`·`render.py`를 임의 수정하지 않는다. |
+| **Codex (GPT)** | **RED PEN 교정노트형** (크림 종이·빨간펜 취소선·포스트잇·체크리스트) | 프롬프트 교정(PROMPT), Before/After 비교, 실무 체크리스트 | 전용 제작기(`make_post.py`)·테스트(`test_make_post.py`)는 해당 게시물 폴더 안에 독립 보관해 공용 렌더러에 영향을 주지 않는다. |
+| **Claude Code** | **Editorial 실전 가이드형** (v4 `guide.py` + `compare`/`terminal` + `cover_art.png`) | 따라 하기 튜토리얼(GUIDE), 도구 사용법, 매일 08:00/19:00 정기 자동 발행 | `main`의 공용 엔진(`build.py`, `guide.py`, `reel2.py`)을 기준으로 안정적으로 대량·정기 공급한다. |
+
+- **권장 주간 로테이션**: 월(AGY 매거진 속보) → 수(Codex RED PEN 프롬프트·교정) → 금(Claude 실전 가이드), 정기 자동 슬롯은 `main` 공용 엔진으로 안정 운영.
+- **공용 엔진 변경 원칙**: `guide.py`·`render.py`·`reel2.py`·`engine/` 수정은 별도 PR/브랜치에서 `python -m unittest`·`engine check` 검증을 마친 뒤 `main`에 단일 반영한다.
+
+
 ## 2. 주제 고르기
 
 0. 먼저 `topics/queue.md`(대표 제보함)를 본다. 표시가 없는 후보가 이번 회차 성격(NEWS/GUIDE/PROMPT)에 맞고 공식 출처가 확인되면 그 주제를 쓰고, 그 줄에 `[사용: posts/<폴더>]` 를 붙여 함께 커밋한다. 확인이 안 되면 `[보류: 이유]` 를 붙이고 아래 순서로 넘어간다.

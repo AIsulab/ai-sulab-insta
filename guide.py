@@ -7,8 +7,9 @@
 - 본문 시연 부품: prompt, steps, chat, window, stat (기존 content.json 100% 호환)
 """
 import hashlib
+import pathlib
 import re
-from render import FONTS, esc
+from render import FONTS, ROOT, esc
 
 PALETTES = {
     "editorial": {
@@ -167,7 +168,14 @@ body{width:1080px;height:1350px;font-family:P,'Malgun Gothic','Apple SD Gothic N
 .txt{position:absolute;left:72px;right:72px;top:990px;font-weight:500;font-size:30px;line-height:1.58;color:var(--body,#44403C)}
 .txt .last{display:block;font-weight:800;color:var(--ink,#1C1917);margin-top:8px}
 .txt .last:before{content:"→ ";color:var(--accent,#E85D2A)}
-.foot{position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--muted,#78716C);font-weight:500;z-index:5}
+.foot{position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:20px;color:var(--muted,#78716C);font-weight:500;z-index:5}
+.foot>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.foot .brand{white-space:nowrap;flex-shrink:0}
+.mascot-chip{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--accent,#E85D2A);box-shadow:0 6px 16px #00000018;background:var(--surface,#fff);flex-shrink:0}
+.hero-art{width:100%;height:420px;border-radius:28px;overflow:hidden;border:2px solid var(--border,#E2D5C8);box-shadow:0 22px 54px #00000018;position:relative;background:var(--surface,#fff)}
+.hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+.cmp-strike{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#DC262699;opacity:.72}
+.win.dark-term .hl{background:rgba(251,191,36,.18);color:#FBBF24;padding:0 6px;border-radius:6px}
 .swipe{position:absolute;right:40px;top:36px;z-index:6;display:inline-flex;align-items:center;gap:10px;font-weight:800;border-radius:40px;background:var(--ink,#1C1917);color:var(--bg,#FAF7F2);font-size:23px;padding:11px 22px}
 .swipe i{font-style:normal;color:var(--accent,#E85D2A);display:inline-block;animation:nudge 1s ease-in-out infinite}
 .pill{display:inline-block;padding:10px 22px;border-radius:40px;font-weight:800;font-size:23px}
@@ -254,7 +262,109 @@ def d_stat(s):
       <div style="display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;justify-content:center">{chips}</div></div>"""
 
 
-DEMOS = {"prompt": d_prompt, "steps": d_steps, "chat": d_chat, "window": d_window, "stat": d_stat}
+def _resolve_img_uri(c, rel):
+    if not rel:
+        return ""
+    s = str(rel).strip()
+    if s.startswith(("http://", "https://", "file://", "data:")):
+        return s
+    cand = []
+    if c and c.get("_post_dir"):
+        cand.append(pathlib.Path(c["_post_dir"]) / s)
+    cand.append(ROOT / s)
+    cand.append(pathlib.Path(s))
+    for p in cand:
+        try:
+            if p.exists() and p.is_file():
+                return p.resolve().as_uri()
+        except OSError:
+            pass
+    return ""
+
+
+def _mascot_uri(c):
+    if c and c.get("mascot") is False:
+        return ""
+    return _resolve_img_uri(c, (c or {}).get("mascot_image") or "assets/mascot/suri.png")
+
+
+def _cover_art_uri(s, c):
+    rel = s.get("cover_image") or s.get("image") or (c or {}).get("cover_image")
+    return _resolve_img_uri(c, rel)
+
+
+def d_compare(s):
+    before_lbl = esc(s.get("before_label", "기존 방식 (뻔한 요청)"))
+    before_txt = esc(s.get("before", "그냥 알아서 잘 정리해 줘"))
+    before_note = esc(s.get("before_note", "맥락이 섞여 매번 다시 지시"))
+    after_lbl = esc(s.get("after_label", "고도화 방식 (전담 역할)"))
+    after_txt = hl(s.get("after", "읽기 전용 전담 직원에게 맡겨 ==핵심 3줄==만 보고"))
+    after_note = esc(s.get("after_note", "독립 창 처리 · 결과 품질 일정"))
+    return f"""<div class="win p" style="animation-delay:.2s">{bar(s.get('app','Before vs After'))}
+      <div style="padding:26px 34px;display:flex;flex-direction:column;gap:18px;height:calc(100% - 58px);justify-content:center">
+        <div class="u" style="animation-delay:.35s;background:var(--surface-alt);border:1.5px solid var(--border);border-radius:22px;padding:24px 28px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <span style="font-weight:800;font-size:21px;color:var(--muted)">✕ {before_lbl}</span>
+            <span style="font-size:19px;font-weight:700;color:#B91C1C;background:#FEE2E2;padding:5px 14px;border-radius:10px">{before_note}</span>
+          </div>
+          <div class="cmp-strike" style="font-size:30px;font-weight:700;line-height:1.4;color:var(--body)">“{before_txt}”</div>
+        </div>
+        <div style="display:flex;justify-content:center;margin:-6px 0">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px">↓</div>
+        </div>
+        <div class="u" style="animation-delay:.85s;background:var(--surface);border:2.5px solid var(--accent);border-radius:22px;padding:26px 28px;box-shadow:0 14px 32px #00000012">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <span style="font-weight:900;font-size:22px;color:var(--accent)">✓ {after_lbl}</span>
+            <span style="font-size:19px;font-weight:800;color:var(--accent-ink);background:var(--accent);padding:5px 14px;border-radius:10px">{after_note}</span>
+          </div>
+          <div style="font-size:31px;font-weight:800;line-height:1.4;color:var(--ink)">“{after_txt}”</div>
+        </div>
+      </div></div>"""
+
+
+def d_terminal(s):
+    badge = esc(s.get("badge", "실행 완료!"))
+    cmd = esc(s.get("command", "> code-improver 에이전트로 검토해 줘"))
+    status = esc(s.get("status", "전담 직원이 독립 창에서 분석 중..."))
+    lines = s.get("output", ["문제점 3건 탐지", "수정 코드 제안 완료", "원본 파일 수정 0건 (읽기 전용)"])[:4]
+    done = esc(s.get("done", "→ 핵심 요약 3줄 보고 완료"))
+    cards = s.get("cards", ["reviewer.md", "researcher.md", "writer.md"])[:3]
+    out_html = "".join(
+        f'<div class="u" style="animation-delay:{0.9 + k * 0.45:.2f}s;font-size:25px;font-weight:600;color:#F1F5F9;line-height:1.5;margin-top:8px">• {hl(ln)}</div>'
+        for k, ln in enumerate(lines)
+    )
+    card_html = "".join(
+        f"""<div class="p" style="animation-delay:{1.1 + k * 0.45:.2f}s;background:#FFFFFF;border-radius:14px;padding:12px 14px;box-shadow:0 12px 24px #00000055;transform:rotate({(-4, 3, -2)[k]}deg);margin-bottom:14px">
+          <div style="background:#181C24;color:#FBBF24;font:700 18px Consolas,Menlo,monospace;padding:6px 10px;border-radius:8px;margin-bottom:8px">{esc(cd)}</div>
+          <div style="height:6px;background:#CBD5E1;border-radius:4px;margin-bottom:6px;width:90%"></div>
+          <div style="height:6px;background:#E2E8F0;border-radius:4px;width:68%"></div>
+        </div>"""
+        for k, cd in enumerate(cards)
+    )
+    return f"""<div class="win dark-term p" style="animation-delay:.2s;background:#14181F;border-color:#2A3140">
+      <div class="bar" style="background:#1C222D;border-bottom-color:#2A3140"><i></i><i></i><i></i><span style="color:#94A3B8">{esc(s.get('app','Claude Code · 실행 화면'))}</span>
+        <span class="p" style="animation-delay:2.2s;margin-left:auto;background:#FBBF24;color:#111827;font-weight:900;font-size:18px;padding:5px 14px;border-radius:20px">{badge}</span>
+      </div>
+      <div style="display:flex;height:calc(100% - 58px);padding:26px 28px;gap:24px;align-items:center">
+        <div style="flex:1;min-width:0">
+          <div class="u" style="animation-delay:.35s;font:700 26px Consolas,Menlo,monospace;color:#FBBF24;line-height:1.4">{cmd}</div>
+          <div class="u" style="animation-delay:.65s;font-size:21px;font-weight:600;color:#94A3B8;margin-top:12px">● {status}</div>
+          <div style="margin-top:14px">{out_html}</div>
+          <div class="u" style="animation-delay:2.2s;font-size:23px;font-weight:800;color:#4ADE80;margin-top:16px">{done}</div>
+        </div>
+        <div style="width:230px;flex-shrink:0">{card_html}</div>
+      </div></div>"""
+
+
+DEMOS = {
+    "prompt": d_prompt,
+    "steps": d_steps,
+    "chat": d_chat,
+    "window": d_window,
+    "stat": d_stat,
+    "compare": d_compare,
+    "terminal": d_terminal,
+}
 
 
 def _cover_layers(c):
@@ -284,38 +394,67 @@ def cover(s, c, i, n):
     icon = s.get("icon", "✦")
     subtitle = strip_hl(s.get("subtitle") or "")
     layers = _cover_layers(c)
-    layer_html = "".join(
-        f"""<div class="cover-layer" style="--at:{0.45 + idx * 0.85:.2f}s">
-          <div class="lnum">{num}</div>
-          <div style="flex:1;min-width:0">
-            <div style="font-weight:800;font-size:32px;line-height:1.25;color:var(--ink)">{esc(ttl)}</div>
-          </div>
-          <div class="lstat">{esc(tag[:16])}</div>
-        </div>"""
-        for idx, (num, ttl, tag) in enumerate(layers)
+    art_uri = _cover_art_uri(s, c)
+    mascot_uri = _mascot_uri(c)
+    badge_icon = (
+        f'<img class="mascot-chip" src="{mascot_uri}" alt="Suri">'
+        if mascot_uri
+        else f'<span style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:var(--surface);border:1.5px solid var(--border);font-size:26px">{icon}</span>'
     )
-    # 0.00초 첫 프레임부터 제목·구조 카드·푸터 전부 opacity:1 고정 (백지 썸네일 원천 차단)
+    if art_uri:
+        # v4 매거진 히어로 표지: 0.00초 고정 히어로 아트워크 + 3단계 핵심 요약 칩
+        mini_cards = "".join(
+            f"""<div class="cover-layer" style="--at:{0.35 + idx * 0.55:.2f}s;padding:16px 20px;border-radius:18px;gap:14px">
+              <div class="lnum" style="width:42px;height:42px;border-radius:12px;font-size:20px">{num}</div>
+              <div style="flex:1;min-width:0;font-weight:800;font-size:25px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(ttl)}</div>
+              <div class="lstat" style="font-size:18px;padding:6px 13px">{esc(tag[:16])}</div>
+            </div>"""
+            for idx, (num, ttl, tag) in enumerate(layers[:3])
+        )
+        middle_html = f"""
+      <div style="position:absolute;left:72px;right:72px;top:435px;display:flex;flex-direction:column;gap:20px">
+        <div class="hero-art">
+          <img src="{art_uri}" alt="cover visual">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          {mini_cards}
+        </div>
+      </div>"""
+        title_size = "78px"
+    else:
+        layer_html = "".join(
+            f"""<div class="cover-layer" style="--at:{0.45 + idx * 0.85:.2f}s">
+              <div class="lnum">{num}</div>
+              <div style="flex:1;min-width:0">
+                <div style="font-weight:800;font-size:32px;line-height:1.25;color:var(--ink)">{esc(ttl)}</div>
+              </div>
+              <div class="lstat">{esc(tag[:18])}</div>
+            </div>"""
+            for idx, (num, ttl, tag) in enumerate(layers)
+        )
+        middle_html = f"""
+      <div style="position:absolute;left:72px;right:72px;top:515px;display:flex;flex-direction:column;gap:20px">
+        <div style="font:700 20px Consolas,Menlo,monospace;color:var(--muted);letter-spacing:.08em">STRUCTURE OVERVIEW · {len(layers)} STEPS</div>
+        {layer_html}
+      </div>"""
+        title_size = "84px"
+    # 0.00초 첫 프레임부터 제목·히어로 비주얼·구조 카드·푸터 전부 opacity:1 고정 (백지 썸네일 원천 차단)
     return f"""<div style="position:absolute;inset:0;{theme_vars(pal)};background:var(--bg);color:var(--ink)">
       <div class="pat"></div><div class="frame"></div>
       <div class="sheet-meta">AI SULAB / {pal['label']} · 01/{n:02d}</div>
       <div style="position:absolute;right:44px;top:32px" class="brand">{spark}<b>AI</b> SULAB</div>
 
-      <div style="position:absolute;left:72px;right:72px;top:118px">
+      <div style="position:absolute;left:72px;right:72px;top:112px">
         <div style="display:flex;align-items:center;gap:14px">
           <span class="pill" style="background:var(--accent-soft);color:var(--accent);border:1.5px solid var(--border);font-size:23px;padding:9px 22px">{label}</span>
-          <span style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:var(--surface);border:1.5px solid var(--border);font-size:26px">{icon}</span>
+          {badge_icon}
         </div>
-        <div style="font-weight:900;font-size:84px;line-height:1.15;letter-spacing:-.04em;margin-top:26px;color:var(--ink)">{hl(s.get('title',''))}</div>
-        {f'<div style="font-weight:600;font-size:30px;color:var(--body);margin-top:18px;line-height:1.45">{esc(subtitle)}</div>' if subtitle else ''}
+        <div style="font-weight:900;font-size:{title_size};line-height:1.15;letter-spacing:-.04em;margin-top:22px;color:var(--ink)">{hl(s.get('title',''))}</div>
+        {f'<div style="font-weight:600;font-size:28px;color:var(--body);margin-top:14px;line-height:1.4">{esc(subtitle)}</div>' if subtitle else ''}
       </div>
-
-      <div style="position:absolute;left:72px;right:72px;top:515px;display:flex;flex-direction:column;gap:20px">
-        <div style="font:700 20px Consolas,Menlo,monospace;color:var(--muted);letter-spacing:.08em">STRUCTURE OVERVIEW · {len(layers)} STEPS</div>
-        {layer_html}
-      </div>
-
-      <div class="foot" style="bottom:48px">
-        <span style="margin-right:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{esc(c.get('source',''))}</span>
+      {middle_html}
+      <div class="foot" style="bottom:44px">
+        <span>{esc(c.get('source',''))}</span>
         <span style="display:inline-flex;flex-shrink:0;white-space:nowrap;gap:10px;background:var(--accent);color:var(--accent-ink);font-size:26px;font-weight:800;padding:13px 26px;border-radius:40px">옆으로 넘기기 <i style="font-style:normal;animation:nudge 1s infinite">→</i></span>
       </div>
     </div>"""
@@ -350,22 +489,31 @@ def cta(s, c, i, n):
     pal = resolve_palette(c)
     spark = spark_svg(pal["accent"])
     kw = c.get("dm_keyword")
-    box = f"""<div class="u" style="animation-delay:.6s;margin-top:52px;background:var(--surface);border:2px solid var(--border);border-radius:26px;padding:30px 36px;display:flex;align-items:center;gap:22px;box-shadow:0 16px 40px #00000010">
-      <div style="width:66px;height:66px;border-radius:18px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:32px">💬</div>
-      <div style="flex:1;font-size:32px;font-weight:700;color:var(--body)">댓글에 <span style="color:var(--accent);border:2px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:2px 16px;font-weight:900">{esc(kw)}</span> 남기면</div>
-      <div class="pill" style="background:var(--accent);color:var(--accent-ink)">DM 발송</div></div>
-      <div class="u" style="animation-delay:.8s;font-size:28px;color:var(--body);margin-top:18px;font-weight:600">{esc(c.get('dm_gift','전체 자료를 DM으로 보내드려요'))}</div>""" if kw else ""
+    mascot_uri = _mascot_uri(c)
+    mascot_box = (
+        f'<img src="{mascot_uri}" alt="Suri" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);box-shadow:0 12px 28px #00000018">'
+        if mascot_uri
+        else ""
+    )
+    box = f"""<div class="u" style="animation-delay:.55s;margin-top:46px;background:var(--surface);border:2px solid var(--border);border-radius:28px;padding:26px 32px;display:flex;align-items:center;gap:20px;box-shadow:0 18px 42px #00000012">
+      <div style="width:60px;height:60px;border-radius:50%;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0">💬</div>
+      <div style="flex:1;font-size:30px;font-weight:700;color:var(--muted)">댓글 달기… <span style="color:var(--accent);border:2px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:3px 16px;font-weight:900;margin-left:6px">{esc(kw)}</span></div>
+      <div class="pill" style="background:var(--accent);color:var(--accent-ink);font-size:24px;padding:12px 26px">게시</div></div>
+      <div class="u" style="animation-delay:.75s;font-size:26px;color:var(--body);margin-top:16px;font-weight:700">✦ {esc(c.get('dm_gift','전체 자료를 DM으로 보내드려요'))}</div>""" if kw else ""
     body_html = esc(s.get("body", "")).replace("\n", "<br>")
     return f"""<div style="position:absolute;inset:0;{theme_vars(pal)};background:var(--bg);color:var(--ink)">
       <div class="pat"></div><div class="frame"></div>
       <div class="sheet-meta">AI SULAB / {pal['label']} · {i:02d}/{n:02d}</div>
       <div style="position:absolute;right:44px;top:32px" class="brand">{spark}<b>AI</b> SULAB</div>
-      <div style="position:absolute;left:72px;right:72px;top:210px">
-        <div class="pill" style="background:var(--accent-soft);color:var(--accent);border:1.5px solid var(--border);margin-bottom:26px">SAVE &amp; APPLY</div>
-        <div class="u" style="font-weight:900;font-size:94px;line-height:1.15;letter-spacing:-.04em;color:var(--ink)">{hl(s.get('title',''))}</div>
-        <div class="u" style="animation-delay:.25s;font-weight:600;font-size:34px;line-height:1.6;color:var(--body);margin-top:36px">{body_html}</div>
+      <div style="position:absolute;left:72px;right:72px;top:195px">
+        <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px">
+          {mascot_box}
+          <div class="pill" style="background:var(--accent-soft);color:var(--accent);border:1.5px solid var(--border)">SAVE &amp; APPLY · AI SULAB</div>
+        </div>
+        <div class="u" style="font-weight:900;font-size:90px;line-height:1.15;letter-spacing:-.04em;color:var(--ink)">{hl(s.get('title',''))}</div>
+        <div class="u" style="animation-delay:.25s;font-weight:600;font-size:34px;line-height:1.6;color:var(--body);margin-top:34px">{body_html}</div>
         {box}
-        <div class="u" style="animation-delay:.95s;display:flex;gap:16px;margin-top:46px;flex-wrap:wrap">
+        <div class="u" style="animation-delay:.95s;display:flex;gap:16px;margin-top:44px;flex-wrap:wrap">
           <div class="pill" style="background:var(--surface);color:var(--ink);border:1.5px solid var(--border)">📌 저장하기</div>
           <div class="pill" style="background:var(--surface);color:var(--ink);border:1.5px solid var(--border)">↗ 공유하기</div>
           <div class="pill" style="background:var(--accent);color:var(--accent-ink)">+ 팔로우 AI SULAB</div></div></div>

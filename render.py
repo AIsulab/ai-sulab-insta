@@ -214,6 +214,7 @@ def _use_guide_engine(c):
 def main(post_dir, video=None, cover_video_only=None):
     post_dir = pathlib.Path(post_dir)
     c = json.loads((post_dir / "content.json").read_text(encoding="utf-8"))
+    c["_post_dir"] = str(post_dir.resolve())
     out = post_dir / "slides"; out.mkdir(exist_ok=True)
     n = len(c["slides"])
     do_video = VIDEO if video is None else video
