@@ -1,0 +1,37 @@
+이제 제미나이 앱에서 한국어로 에이전트를 무료로 써 볼 수 있어요 🤖
+
+구글이 12월 14일 제미나이 앱에 새 에이전트를 열었어요. 한 대화에서 타이핑과 말하기를 오가며 여러 일을 한꺼번에 맡길 수 있어요.
+
+1️⃣ 제미나이 앱 왼쪽 메뉴에서 Agent 누르기
+2️⃣ Gmail·캘린더 연결하기(선택)
+3️⃣ 할 일을 말하거나 적고, 진행 상황 확인하기
+
+맡기는 동안에도 대화를 이어 갈 수 있고, 아침 브리핑과 급한 일 알림도 받아요. 움직이기 전에는 나에게 먼저 확인해요.
+같은 날 새 제미나이 라이브도 나왔어요. 음성으로 할 일을 여러 개 맡기면 전화를 끊어도 이어서 하고, 끝나면 알려 줘요.
+
+⚠️ 알아 둘 것
+· 개인 구글 계정을 쓰는 만 18세 이상만 쓸 수 있어요.
+· 가게에 전화하고 구글페이로 결제하는 기능은 미국에서만 안내됐어요.
+· 라이브는 EEA·영국·스위스·나이지리아에서는 쓸 수 없고, 일부 기능은 설정이나 구독이 필요해요.
+· 단계적으로 열리고 있어서 아직 메뉴가 안 보일 수 있어요.
+
+📋 복사용
+내일 일정 정리하고, 안 읽은 메일 중 급한 것만 알려 줘
+
+📌 AI 비서가 궁금한 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ Google Gemini Release Notes
+Content curated by @ai.sulab
+
+-
+
+Gemini's new agent is rolling out free (Dec 14), including Korean in South Korea 🤖
+
+Tap "Agent" in the Gemini app's left menu, connect Gmail and Calendar, and hand off several tasks while you keep chatting. It checks with you before acting. Next-gen Gemini Live also lets you hand off tasks by voice.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#제미나이 #Gemini #AI에이전트 #AI소식 #AI활용 #생산성 #AI툴 #수랩

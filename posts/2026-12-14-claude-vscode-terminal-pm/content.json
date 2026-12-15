@@ -1,0 +1,108 @@
+{
+  "id": "2026-12-14-claude-vscode-terminal-pm",
+  "theme": "guide",
+  "palette": "blueprint",
+  "pillar": "GUIDE",
+  "brand": "AI SULAB",
+  "tool": "클로드 코드",
+  "category": "AI GUIDE | 클로드 코드",
+  "source": "출처 · Claude 변경 기록 'Ask about your VS Code terminal' (2026-12-13)",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "🖥️",
+      "title": "에러 ==복붙 그만==\n클로드가 터미널을 읽어요"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "이제 ==복사==할 필요 없어요",
+      "sub": "VS Code에서 ==물어보면== 끝",
+      "stat": "0번",
+      "unit": "복붙",
+      "label": "12월 13일 · VS Code 확장",
+      "chips": ["12월 13일 공개", "VS Code 확장", "Claude Code"],
+      "body": "12월 13일, 클로드 코드의 VS Code 확장에 기능이 생겼어요.\n통합 터미널에서 최근 실행한 명령과 출력을 읽어요.\n열어 둔 탭의 파일 이름도 볼 수 있어요.\n에러 내용을 프롬프트에 붙여 넣지 않아도 돼요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "chat",
+      "title": "채팅창에 ==그냥== 물어보세요",
+      "sub": "질문은 ==딱 한 줄==",
+      "app": "VS Code · Claude 채팅 패널",
+      "chat": [
+        ["me", "방금 빌드가 왜 실패했어?"],
+        ["ai", "터미널의 최근 명령과 출력을 확인하고 원인을 찾아볼게요 🔎"]
+      ],
+      "body": "Claude 채팅 패널에서 평소처럼 질문하면 돼요.\n\"빌드가 왜 실패했어?\"처럼 짧게 물어도 충분해요.\n클로드가 필요하면 터미널 기록과 열린 탭을 직접 찾아봐요.\n따로 켜는 메뉴 이름은 공식 문서에 없어요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "steps",
+      "title": "권한 모드별로 ==다르게== 움직여요",
+      "sub": "모드는 ==5가지==",
+      "app": "Claude Code · 권한 모드",
+      "steps": [
+        "Auto·Plan·Bypass: 묻지 않고 조회할 수 있음",
+        "Manual·Accept edits: 먼저 물어봄",
+        "권한 규칙으로 매번 승인 요구 가능"
+      ],
+      "body": "\"Auto\"(기본)·\"Plan\"·\"Bypass permissions\"에선 안 묻고 볼 수 있어요.\n\"Manual\"·\"Accept edits\"에선 조회 전에 먼저 물어봐요.\n권한 규칙으로 어떤 모드든 매번 승인받게 할 수 있어요.\n민감한 출력이 많다면 승인 방식이 안전해요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "steps",
+      "title": "싫으면 ==2가지==를 끄세요",
+      "sub": "터미널·탭을 ==따로== 막아요",
+      "app": "Claude Code · 권한 규칙",
+      "steps": [
+        "최근 터미널 명령 접근 끄기",
+        "열린 탭 접근 끄기",
+        "둘 다 끄기도 가능"
+      ],
+      "body": "권한 규칙으로 최근 터미널 명령 접근을 끌 수 있어요.\n열린 탭 접근만 따로 끌 수도 있고 둘 다 끌 수도 있어요.\n자세한 설정은 공식 VS Code 가이드 해당 항목에 있어요.\n터미널에 비밀번호가 찍혔다면 먼저 확인하세요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "steps",
+      "title": "이런 질문에 ==써요== 3가지",
+      "sub": "복붙 없이 ==바로== 물어보기",
+      "app": "VS Code · 활용 예시",
+      "steps": [
+        "\"빌드가 왜 실패했어?\"",
+        "\"방금 명령 에러 원인 알려 줘\"",
+        "\"열린 파일들 기준으로 고쳐 줘\""
+      ],
+      "body": "빌드·설치·테스트가 실패했을 때 원인을 물어봐요.\n방금 실행한 명령의 에러를 풀어 달라고 해도 돼요.\n열린 탭을 기준으로 어느 파일을 고칠지 물어봐요.\n긴 에러 로그를 자르거나 붙일 일이 줄어요."
+    },
+    {
+      "type": "body",
+      "num": 6,
+      "visual": "steps",
+      "title": "알아 둘 ==한계== 3가지",
+      "sub": "쓰기 전에 ==꼭== 확인",
+      "app": "Claude Code · 제한 사항",
+      "steps": [
+        "VS Code 확장에서만",
+        "서드파티 제공자에선 사용 불가",
+        "텔레메트리를 끄면 사용 불가"
+      ],
+      "body": "VS Code 확장에서 쓰는 기능이에요.\n서드파티 제공자를 쓰는 환경에선 쓸 수 없어요.\n텔레메트리(사용 데이터 전송)를 끈 경우에도 쓸 수 없어요.\n기록을 얼마나 거슬러 보는지는 공식 문서에 없어요."
+    },
+    {
+      "type": "cta",
+      "title": "에러 복붙하던\n동료에게 보내요",
+      "body": "VS Code 쓰는 동료에게 공유해 보세요 📤\n질문 예시와 한계는 캡션에 정리했어요 📋\n매일 쉬운 AI 정보는 @ai.sulab에서"
+    }
+  ],
+  "caption_ko": "빌드 에러, 이제 복사해서 붙여 넣지 않아도 돼요 🖥️\n\n12월 13일 클로드 코드의 VS Code 확장에서 클로드가 통합 터미널의 최근 명령·출력과 열어 둔 탭을 읽을 수 있게 됐어요.\n\n1️⃣ VS Code에서 Claude 채팅 패널을 열어요\n2️⃣ \"빌드가 왜 실패했어?\"처럼 그냥 물어봐요\n3️⃣ 필요하면 권한 규칙으로 터미널·탭 접근을 매번 승인받거나 꺼요\n\n⚠️ 알아 둘 것\n· \"Auto\"(기본)·\"Plan\"·\"Bypass permissions\" 모드에선 조회 전에 묻지 않을 수 있어요.\n· \"Manual\"·\"Accept edits\" 모드에선 먼저 물어봐요.\n· 서드파티 제공자 환경, 텔레메트리를 끈 경우에는 쓸 수 없어요.\n· 공식 문서에 최소 확장 버전·적용 플랜은 안내돼 있지 않아요.\n· 터미널에 비밀번호·키가 출력됐다면 조심하세요.\n\n📋 복사용\n방금 터미널에서 실행한 명령이 왜 실패했는지 원인과 고치는 법을 알려 줘.\n\n출처: https://claude.com/changelog/vs-code-reads-terminal-and-tabs\n\n📌 VS Code 쓰는 동료에게 공유해 주세요.",
+  "caption_en": "Claude Code in VS Code can now read your recent terminal commands and output plus open tabs (Dec 13). Just ask \"why did my build fail?\" without pasting the error. Permission modes and rules control lookups; unavailable with third-party providers or telemetry off.",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Claude Changelog\nContent curated by @ai.sulab",
+  "hashtags": "#클로드코드 #Claude #VSCode #AI활용 #개발자 #AI소식 #AI툴 #수랩",
+  "topic": "claude-code/vscode-terminal"
+}

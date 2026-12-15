@@ -1,0 +1,35 @@
+빌드 에러, 이제 복사해서 붙여 넣지 않아도 돼요 🖥️
+
+12월 13일 클로드 코드의 VS Code 확장에서 클로드가 통합 터미널의 최근 명령·출력과 열어 둔 탭을 읽을 수 있게 됐어요.
+
+1️⃣ VS Code에서 Claude 채팅 패널을 열어요
+2️⃣ "빌드가 왜 실패했어?"처럼 그냥 물어봐요
+3️⃣ 필요하면 권한 규칙으로 터미널·탭 접근을 매번 승인받거나 꺼요
+
+⚠️ 알아 둘 것
+· "Auto"(기본)·"Plan"·"Bypass permissions" 모드에선 조회 전에 묻지 않을 수 있어요.
+· "Manual"·"Accept edits" 모드에선 먼저 물어봐요.
+· 서드파티 제공자 환경, 텔레메트리를 끈 경우에는 쓸 수 없어요.
+· 공식 문서에 최소 확장 버전·적용 플랜은 안내돼 있지 않아요.
+· 터미널에 비밀번호·키가 출력됐다면 조심하세요.
+
+📋 복사용
+방금 터미널에서 실행한 명령이 왜 실패했는지 원인과 고치는 법을 알려 줘.
+
+출처: https://claude.com/changelog/vs-code-reads-terminal-and-tabs
+
+📌 VS Code 쓰는 동료에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ Claude Changelog
+Content curated by @ai.sulab
+
+-
+
+Claude Code in VS Code can now read your recent terminal commands and output plus open tabs (Dec 13). Just ask "why did my build fail?" without pasting the error. Permission modes and rules control lookups; unavailable with third-party providers or telemetry off.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#클로드코드 #Claude #VSCode #AI활용 #개발자 #AI소식 #AI툴 #수랩
