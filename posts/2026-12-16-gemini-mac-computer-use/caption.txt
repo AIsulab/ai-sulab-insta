@@ -1,0 +1,36 @@
+맥에서 반복 작업, 이제 제미나이한테 맡겨 보세요 🖥️
+
+구글이 12월 15일 맥용 제미나이 앱의 컴퓨터 사용을 무료 사용자에게도 열었어요. 로컬 파일·데스크톱 앱·웹을 오가는 반복 작업을 맡길 수 있어요.
+
+1️⃣ gemini.google/desktop 에서 맥 앱 받기
+2️⃣ 제미나이가 접근할 앱을 직접 고르기
+3️⃣ 할 일을 적고 채팅에서 진행 보기
+
+작업은 별도 가상 화면에서 돌아가서 내 화면과 커서는 그대로 쓸 수 있어요. 민감한 행동은 먼저 확인하고, 한 번 클릭으로 멈출 수 있어요. 같은 날 애플 Mail·Notes·Reminders·Calendar·Messages 연결과 docx·pptx·xlsx·csv·md·pdf 파일 생성도 맥 앱에 추가됐어요.
+
+⚠️ 알아 둘 것
+· 컴퓨터 사용 무료 개방은 영어로, 개인 구글 계정(만 18세 이상)에 미국·인도·일본·한국에서 단계적으로 열려요.
+· 애플 앱 연결은 영어·미국부터이고 나라는 추가될 예정이에요.
+· 폴더에서 파일 만들기는 EEA·나이지리아·스위스·영국에서는 쓸 수 없어요.
+· 단계적 출시라 아직 안 보일 수 있어요.
+
+📋 복사용
+gemini.google/desktop
+
+📌 맥 쓰는 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ Google Gemini Release Notes
+Content curated by @ai.sulab
+
+-
+
+Computer use in the Gemini app for Mac is now free (Dec 15) 🖥️
+
+Free users can hand off repetitive desktop tasks. Gemini works in its own virtual display, you choose which apps it can access, and you can stop it in one click. Rolling out in English for personal accounts (18+) in the U.S., India, Japan and Korea. Download: gemini.google/desktop
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#제미나이 #Gemini #맥 #AI에이전트 #AI소식 #AI활용 #생산성 #수랩

@@ -1,0 +1,114 @@
+{
+  "id": "2026-12-16-gemini-mac-computer-use",
+  "theme": "guide",
+  "palette": "blueprint",
+  "pillar": "NEWS",
+  "brand": "AI SULAB",
+  "tool": "제미나이",
+  "category": "AI NEWS | 제미나이",
+  "source": "출처 · Google Gemini 앱 릴리스 노트 (2026-12-15)",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "🖥️",
+      "title": "맥 제미나이가 ==대신 클릭==\n컴퓨터 사용 무료 개방"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "컴퓨터 사용이 ==0원==으로 열렸어요",
+      "sub": "12월 15일 ==맥용 제미나이 앱==",
+      "stat": "0원",
+      "unit": "",
+      "label": "개인 구글 계정 · 만 18세 이상",
+      "chips": [
+        "12/15 공개",
+        "영어 · 한국 포함 4개국",
+        "맥 앱"
+      ],
+      "body": "맥용 제미나이 앱의 컴퓨터 사용이 유료 요금제 밖으로 확대됐어요.\n무료 사용자도 반복되는 데스크톱 작업을 맡길 수 있어요.\n대상은 개인 구글 계정을 쓰는 만 18세 이상이에요.\n미국·인도·일본·한국에서 영어로 단계적으로 열려요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "steps",
+      "title": "맡길 수 있는 건 ==이런 일==",
+      "sub": "반복 작업 ==3가지==",
+      "app": "Gemini 앱 · 맥",
+      "steps": [
+        "PDF 사양을 웹 양식에 옮겨 적기",
+        "사진 편집기에서 인물 사진 일괄 보정",
+        "사진 폴더로 중고 판매글 초안 만들기"
+      ],
+      "body": "\"컴퓨터 사용\"의 공식 예시는 PDF 사양으로 웹 양식 채우기예요.\n배송 견적 비교, 가격 확인 같은 웹 작업도 맡겨요.\n사진 편집기에서 인물 사진을 한꺼번에 고치기도 해요.\n클릭 수십 번 걸리던 일을 넘기는 거예요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "steps",
+      "title": "내 화면은 ==그대로 써요==",
+      "sub": "통제 장치 ==4가지==",
+      "app": "Gemini 앱 · 컴퓨터 사용",
+      "steps": [
+        "별도 가상 화면에서 작업",
+        "접근할 앱을 내가 고르기",
+        "채팅에서 실시간 지켜보기",
+        "한 번 클릭으로 중단"
+      ],
+      "body": "작업은 따로 마련된 \"가상 화면\"에서 돌아가요.\n그래서 내 화면과 커서는 계속 쓸 수 있어요.\n통제 장치 4가지는 가상 화면·앱 선택·실시간 보기·중단이에요.\n민감한 행동은 먼저 묻고, 언제든 한 번에 멈춰요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "steps",
+      "title": "애플 앱 ==5개==도 연결돼요",
+      "sub": "메일부터 메시지까지",
+      "app": "Gemini 앱 · 맥 · 연결 앱",
+      "steps": [
+        "Mail · Notes · Reminders",
+        "Calendar · Messages",
+        "메시지 약속을 미리알림으로"
+      ],
+      "body": "제미나이가 \"Mail\", \"Notes\", \"Reminders\"에 바로 연결돼요.\n\"Calendar\"와 \"Messages\"까지 5개를 쓸 수 있어요.\n문자·메일 속 약속을 미리알림으로 모아 줘요.\n이 연결은 영어·미국부터, 나라는 추가 예정이에요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "steps",
+      "title": "파일 만들기도 ==바로 옆에서==",
+      "sub": "6가지 형식 + ==탭 작업 공간==",
+      "app": "Gemini 앱 · 맥 · 파일 생성",
+      "steps": [
+        "docx·pptx·xlsx·csv·md·pdf 생성",
+        "채팅 옆 탭에서 열어 보기",
+        "구글 문서·시트는 바로 편집"
+      ],
+      "body": "문서·발표 자료·스프레드시트·PDF·웹 앱을 만들어 줘요.\n파일 형식은 docx·pptx·xlsx·csv·md·pdf 6가지예요.\n결과물은 채팅 옆 탭 작업 공간에서 바로 열려요.\n마음에 들면 내 맥이나 드라이브에 바로 저장해요."
+    },
+    {
+      "type": "body",
+      "num": 6,
+      "visual": "steps",
+      "title": "써 보기 전 ==알아 둘== 3가지",
+      "sub": "공식 안내 ==그대로==",
+      "app": "Gemini · 제공 범위",
+      "steps": [
+        "컴퓨터 사용은 영어 · 4개국부터",
+        "연결 앱은 영어 · 미국부터",
+        "앱은 gemini.google/desktop"
+      ],
+      "body": "컴퓨터 사용은 영어로, 미국·인도·일본·한국에서 열려요.\n애플 앱 연결은 영어 미국부터 시작해요.\n맥 앱은 gemini.google/desktop 에서 받아요.\n단계적으로 열려서 아직 안 보일 수도 있어요."
+    },
+    {
+      "type": "cta",
+      "title": "맥 쓰는 친구에게\n알려 줄까요?",
+      "body": "반복 작업에 지친 친구에게 보내 주세요 📤\n나중에 써 보려면 저장해 두세요 📌\n매일 쉬운 AI 정보는 @ai.sulab에서"
+    }
+  ],
+  "caption_ko": "맥에서 반복 작업, 이제 제미나이한테 맡겨 보세요 🖥️\n\n구글이 12월 15일 맥용 제미나이 앱의 컴퓨터 사용을 무료 사용자에게도 열었어요. 로컬 파일·데스크톱 앱·웹을 오가는 반복 작업을 맡길 수 있어요.\n\n1️⃣ gemini.google/desktop 에서 맥 앱 받기\n2️⃣ 제미나이가 접근할 앱을 직접 고르기\n3️⃣ 할 일을 적고 채팅에서 진행 보기\n\n작업은 별도 가상 화면에서 돌아가서 내 화면과 커서는 그대로 쓸 수 있어요. 민감한 행동은 먼저 확인하고, 한 번 클릭으로 멈출 수 있어요. 같은 날 애플 Mail·Notes·Reminders·Calendar·Messages 연결과 docx·pptx·xlsx·csv·md·pdf 파일 생성도 맥 앱에 추가됐어요.\n\n⚠️ 알아 둘 것\n· 컴퓨터 사용 무료 개방은 영어로, 개인 구글 계정(만 18세 이상)에 미국·인도·일본·한국에서 단계적으로 열려요.\n· 애플 앱 연결은 영어·미국부터이고 나라는 추가될 예정이에요.\n· 폴더에서 파일 만들기는 EEA·나이지리아·스위스·영국에서는 쓸 수 없어요.\n· 단계적 출시라 아직 안 보일 수 있어요.\n\n📋 복사용\ngemini.google/desktop\n\n📌 맥 쓰는 친구에게 공유해 주세요.",
+  "caption_en": "Computer use in the Gemini app for Mac is now free (Dec 15) 🖥️\n\nFree users can hand off repetitive desktop tasks. Gemini works in its own virtual display, you choose which apps it can access, and you can stop it in one click. Rolling out in English for personal accounts (18+) in the U.S., India, Japan and Korea. Download: gemini.google/desktop",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Google Gemini Release Notes\nContent curated by @ai.sulab",
+  "hashtags": "#제미나이 #Gemini #맥 #AI에이전트 #AI소식 #AI활용 #생산성 #수랩",
+  "topic": "gemini/mac-computer-use"
+}
