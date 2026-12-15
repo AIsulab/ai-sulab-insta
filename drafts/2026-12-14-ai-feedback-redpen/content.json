@@ -1,0 +1,185 @@
+{
+  "id": "2026-12-14-ai-feedback-redpen",
+  "theme": "recorded",
+  "render_mode": "authored_motion",
+  "pillar": "PROMPT",
+  "category": "AI PROMPT | 초안 검수",
+  "title": "AI가 맨날 좋대요?\n질문 3개만 바꾸세요",
+  "topic": "prompting/criteria-based-draft-review",
+  "source": "Anthropic 공식 Prompting best practices · 확인 2026-12-14",
+  "sources": [
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked_at": "2026-12-14T20:41:27.476635+09:00",
+      "supports": "명확한 지시와 원하는 출력 형식 지정. 3개 질문은 수랩의 응용 예시이며 효능 실험이 아님."
+    },
+    {
+      "url": "https://openai.com/index/sycophancy-in-gpt-4o/",
+      "checked_at": "2026-12-14T20:41:27.476635+09:00",
+      "supports": "2025-04-29 GPT-4o 업데이트의 과도한 동조 회고. 현재 모델 전체의 행동을 단정하지 않음."
+    }
+  ],
+  "caption_ko": "AI가 맨날 좋대요? 질문 3개만 바꿔 보세요.\n\n초안에 “어때?”만 묻기보다, 무엇을 찾아 어떤 형식으로 돌려받을지 정해 보세요. 칭찬 대신 수정할 근거를 요청하는 검수용 프롬프트예요.\n\n📋 그대로 복사하세요\n① 칭찬은 생략하고, 이 초안의 모호한 표현을 최대 3개 찾아 줘. 각 표현이 왜 모호한지 한 줄씩 설명해. 없으면 없다고 해.\n\n② 고쳐 쓰기 전에, 대상·전달할 사실·원하는 행동 중 빠진 정보를 최대 3개 질문해 줘. 답을 지어내지 마.\n\n③ 내가 답한 사실만 써서 초안을 2안으로 다시 써 줘. 각 안이 어떤 문제를 고쳤는지 덧붙이고, 확인이 필요한 주장은 따로 표시해.\n\n사용 순서: 내 초안 입력 → ① 문제 찾기 → ② 질문에 답하기 → ③ 다시 쓰기 → 같은 기준으로 원문과 비교.\n\n⚠️ 프롬프트가 아첨·오류를 없애 준다는 보장은 없어요. AI가 지적한 문제도 틀릴 수 있어요. 숫자·사실·최종 문구는 직접 확인하세요. 화면과 카페 예시는 모두 설명용 연출이며 실제 서비스 실행 기록이 아니에요.\n\n원칙 근거: Anthropic 공식 문서의 명확한 지시·원하는 출력 지정. 위 3문장은 이를 응용한 수랩 작성 예시예요. OpenAI의 2025년 아첨 문제 회고는 배경 자료로만 참고했어요. 최신 모델 전체에 대한 성능 주장이 아니에요.\n\n📌 다음 초안 검수 때 저장해서 쓰고, AI 답을 그대로 믿는 동료에게 공유해 주세요.",
+  "caption_en": "A practical three-question review: find vague wording, ask for missing context, then rewrite using only supplied facts. Original prompts by AI SULAB. Illustrative scenes, not a live product demo. No guarantee against AI errors.",
+  "caption_footer": "Editor · AI SULAB\nSource · Anthropic official docs (checked 2026-12-14)",
+  "hashtags": "#AI활용 #프롬프트 #챗GPT #글쓰기 #수랩",
+  "publication_status": "draft_pending_editorial_review",
+  "prompts": [
+    "칭찬은 생략하고, 이 초안의 모호한 표현을 최대 3개 찾아 줘. 각 표현이 왜 모호한지 한 줄씩 설명해. 없으면 없다고 해.",
+    "고쳐 쓰기 전에, 대상·전달할 사실·원하는 행동 중 빠진 정보를 최대 3개 질문해 줘. 답을 지어내지 마.",
+    "내가 답한 사실만 써서 초안을 2안으로 다시 써 줘. 각 안이 어떤 문제를 고쳤는지 덧붙이고, 확인이 필요한 주장은 따로 표시해."
+  ],
+  "slides": [
+    {
+      "type": "video",
+      "role": "cover",
+      "file": "slides/01.mp4",
+      "num": 0,
+      "title": "AI가 맨날 좋대요?\n질문 3개만 바꾸세요",
+      "body": "칭찬 말고 고칠 곳을 찾는 검수 질문 3개.",
+      "source": "Anthropic 공식 Prompting best practices · 확인 2026-12-14",
+      "subtitles": [
+        "AI가 늘 좋다고 해도",
+        "고칠 곳이 없는 건 아니에요",
+        "초안의 빈칸을 찾는",
+        "질문 3개를 써 보세요"
+      ],
+      "duration": 6
+    },
+    {
+      "type": "video",
+      "role": "body",
+      "file": "slides/02.mp4",
+      "num": 1,
+      "title": "“어때?” 대신\n검수 기준을 주세요",
+      "body": "1번 질문 전에 검수 기준을 정해요.\n화면의 대화는 설명용 연출이에요.",
+      "source": "Anthropic 공식 Prompting best practices · 확인 2026-12-14",
+      "subtitles": [
+        "어때? 대신",
+        "무엇을 고칠지 정해요",
+        "칭찬은 잠시 빼고",
+        "이유를 요청하세요"
+      ],
+      "duration": 6
+    },
+    {
+      "type": "video",
+      "role": "body",
+      "file": "slides/03.mp4",
+      "num": 2,
+      "title": "질문 1. 모호한 표현\n최대 3개만 찾아 줘",
+      "body": "모호한 표현은 최대 3개만 요청해요.\n문제가 없으면 없다고 하게 해요.",
+      "source": "Anthropic 공식 Prompting best practices · 확인 2026-12-14",
+      "subtitles": [
+        "첫 번째 질문",
+        "모호한 표현을 찾아 줘",
+        "없으면 없다고",
+        "왜 모호한지도 함께"
+      ],
+      "duration": 6
+    },
+    {
+      "type": "video",
+      "role": "body",
+      "file": "slides/04.mp4",
+      "num": 3,
+      "title": "질문 2. 쓰기 전에\n빠진 정보부터 물어봐",
+      "body": "대상·사실·행동 중 빠진 정보를 물어요.\n카페 설정 3가지는 가상의 예시예요.",
+      "source": "Anthropic 공식 Prompting best practices · 확인 2026-12-14",
+      "subtitles": [
+        "두 번째 질문",
+        "고쳐 쓰기 전에 물어봐",
+        "누구에게, 어떤 사실을",
+        "무슨 행동을 원하나요"
+      ],
+      "duration": 6
+    },
+    {
+      "type": "video",
+      "role": "body",
+      "file": "slides/05.mp4",
+      "num": 4,
+      "title": "질문 3. 준 사실로만\n2안을 다시 써 줘",
+      "body": "제공한 사실만 사용해 2안을 만들어요.\n새로 덧붙인 주장은 직접 확인해요.",
+      "source": "Anthropic 공식 Prompting best practices · 확인 2026-12-14",
+      "subtitles": [
+        "세 번째 질문",
+        "준 사실만 써서 2안",
+        "없는 정보는 추가하지 마",
+        "확인할 주장은 표시해"
+      ],
+      "duration": 6
+    },
+    {
+      "type": "video",
+      "role": "body",
+      "file": "slides/06.mp4",
+      "num": 5,
+      "title": "고친 글도\n같은 3기준으로 비교",
+      "body": "대상·사실·과장 3가지로 다시 확인해요.\nAI의 검수도 정답으로 단정하지 않아요.",
+      "source": "Anthropic 공식 Prompting best practices · 확인 2026-12-14",
+      "subtitles": [
+        "고친 글도 다시 봐요",
+        "대상이 보이나요",
+        "준 사실만 썼나요",
+        "과장된 약속은 없나요"
+      ],
+      "duration": 6
+    },
+    {
+      "type": "video",
+      "role": "body",
+      "file": "slides/07.mp4",
+      "num": 6,
+      "title": "복사해서 쓰는\n검수 질문 3개",
+      "body": "질문 1 → 문제와 이유를 찾기.\n질문 2 → 빈칸 묻기, 질문 3 → 다시 쓰기.",
+      "source": "Anthropic 공식 Prompting best practices · 확인 2026-12-14",
+      "subtitles": [
+        "문제와 이유 찾기",
+        "빈칸 먼저 물어보기",
+        "준 사실로 다시 쓰기",
+        "전문은 캡션에 있어요"
+      ],
+      "duration": 6
+    },
+    {
+      "type": "video",
+      "role": "cta",
+      "file": "slides/08.mp4",
+      "num": 7,
+      "title": "AI의 칭찬보다\n내 기준이 먼저예요",
+      "body": "복사용 질문 3개는 캡션에도 있어요.\n다음 초안을 함께 쓰는 동료에게 공유해요.",
+      "source": "Anthropic 공식 Prompting best practices · 확인 2026-12-14",
+      "subtitles": [
+        "칭찬보다 필요한 건",
+        "내가 정한 검수 기준",
+        "저장해서 다음에 쓰고",
+        "함께 쓰는 동료에게 공유"
+      ],
+      "duration": 6
+    }
+  ],
+  "reference_techniques": [
+    {
+      "url": "https://www.instagram.com/reel/Dfwz3Z9M2Y-/",
+      "account": "ai.marketing.honey",
+      "observed": "2026-12-14",
+      "visible_reactions": {
+        "likes": 1194,
+        "comments": 1117,
+        "shares": 719
+      },
+      "technique": "불편을 먼저 짚기, UI 안쪽 연속 모션, 공유 엔딩. 문장·화면은 새 제작."
+    },
+    {
+      "url": "https://www.instagram.com/p/Dg6ADsZnzGJ/",
+      "account": "kirin.cookie",
+      "observed": "2026-12-14",
+      "visible_reactions": {
+        "likes": 64,
+        "comments": 210
+      },
+      "technique": "2장 반전, 복사용 질문, 끝에서 두 번째 장 요약. 절대 성과나 원인관계 검증 아님."
+    }
+  ]
+}

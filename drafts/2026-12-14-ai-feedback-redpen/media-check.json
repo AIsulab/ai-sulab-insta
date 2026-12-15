@@ -1,0 +1,101 @@
+[
+  {
+    "file": "slides/01.mp4",
+    "width": 1080,
+    "height": 1350,
+    "fps": "30/1",
+    "frames": 180,
+    "seconds": 6.0,
+    "pixel_format": "yuv420p",
+    "color_range": "tv",
+    "bytes": 389206
+  },
+  {
+    "file": "slides/02.mp4",
+    "width": 1080,
+    "height": 1350,
+    "fps": "30/1",
+    "frames": 180,
+    "seconds": 6.0,
+    "pixel_format": "yuv420p",
+    "color_range": "tv",
+    "bytes": 220240
+  },
+  {
+    "file": "slides/03.mp4",
+    "width": 1080,
+    "height": 1350,
+    "fps": "30/1",
+    "frames": 180,
+    "seconds": 6.0,
+    "pixel_format": "yuv420p",
+    "color_range": "tv",
+    "bytes": 287782
+  },
+  {
+    "file": "slides/04.mp4",
+    "width": 1080,
+    "height": 1350,
+    "fps": "30/1",
+    "frames": 180,
+    "seconds": 6.0,
+    "pixel_format": "yuv420p",
+    "color_range": "tv",
+    "bytes": 271253
+  },
+  {
+    "file": "slides/05.mp4",
+    "width": 1080,
+    "height": 1350,
+    "fps": "30/1",
+    "frames": 180,
+    "seconds": 6.0,
+    "pixel_format": "yuv420p",
+    "color_range": "tv",
+    "bytes": 327683
+  },
+  {
+    "file": "slides/06.mp4",
+    "width": 1080,
+    "height": 1350,
+    "fps": "30/1",
+    "frames": 180,
+    "seconds": 6.0,
+    "pixel_format": "yuv420p",
+    "color_range": "tv",
+    "bytes": 246052
+  },
+  {
+    "file": "slides/07.mp4",
+    "width": 1080,
+    "height": 1350,
+    "fps": "30/1",
+    "frames": 180,
+    "seconds": 6.0,
+    "pixel_format": "yuv420p",
+    "color_range": "tv",
+    "bytes": 299309
+  },
+  {
+    "file": "slides/08.mp4",
+    "width": 1080,
+    "height": 1350,
+    "fps": "30/1",
+    "frames": 180,
+    "seconds": 6.0,
+    "pixel_format": "yuv420p",
+    "color_range": "tv",
+    "bytes": 313922
+  },
+  {
+    "file": "reel.mp4",
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "frames": 1200,
+    "seconds": 40.021029,
+    "pixel_format": "yuv420p",
+    "color_range": "tv",
+    "bytes": 2142426
+  }
+]

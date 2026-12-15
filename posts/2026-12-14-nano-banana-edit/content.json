@@ -1,0 +1,112 @@
+{
+  "id": "2026-12-14-nano-banana-edit",
+  "theme": "guide",
+  "palette": "editorial",
+  "pillar": "GUIDE",
+  "brand": "AI SULAB",
+  "tool": "제미나이",
+  "topic": "gemini/nano-banana-3-edit-guide",
+  "category": "AI GUIDE | 제미나이",
+  "source": "출처 · Google 블로그 'Nano Banana 3' (2026-12-08)",
+  "sources": [
+    {
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+      "checked_at": "2026-12-14T20:36:21+09:00"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "checked_at": "2026-12-14T20:36:21+09:00"
+    }
+  ],
+  "reference_technique": "references/log/2026-12-05-reel-gpt-claude-honey.md — 귀찮은 행동 지적 훅, 앱 목업, 정보 2~3개, 공유 유도 엔딩(문장·디자인은 새로 씀)",
+  "hook_candidates": [
+    "H1 | 제미나이 새 이미지 편집 ==3가지==",
+    "H2 | 제미나이 이미지, ==물건만 골라== 고쳐요",
+    "H3 | 포토샵 없이 ==배경만 투명==하게",
+    "H4 | 누끼 따기 그만, ==물건만== 골라 고치는 법  ← 채택",
+    "H5 | 제미나이 쓰는 18세 이상이라면 지금 확인"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "✂️",
+      "title": "누끼 따기 그만,\n==물건만== 골라 고치는 법",
+      "subtitle": "제미나이 Nano Banana 3 · 12월 8일 공개"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "compare",
+      "title": "다시 뽑지 말고\n==물건 하나만== 고쳐요",
+      "sub": "나머지 장면은 ==그대로==",
+      "before_label": "예전 방식",
+      "before": "컵 색만 바꿔 줘 → 사진 전체를 다시 생성",
+      "before_note": "배경·인물까지 같이 바뀜",
+      "after_label": "Nano Banana 3",
+      "after": "컵만 골라서 ==색만 변경==",
+      "after_note": "나머지 장면은 그대로 유지",
+      "body": "구글이 12월 8일 Nano Banana 3를 냈어요.\n그림 속 물체를 하나 골라 그것만 고칠 수 있어요.\n공식 설명: 나머지 장면은 그대로 유지돼요.\n색 하나 바꾸려고 처음부터 다시 뽑지 않아도 돼요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "chat",
+      "title": "배경은\n==처음부터 투명==하게",
+      "sub": "누끼 작업 ==0단계==",
+      "app": "Gemini · 이미지",
+      "chat": [
+        ["me", "카페 메뉴판에 넣을 라떼 컵 이미지, 투명 배경으로 만들어 줘"],
+        ["ai", "배경 없이 라떼 컵만 남긴 투명 이미지예요 ☕"],
+        ["me", "인쇄용 상세페이지에도 쓰게 4K로 업스케일해 줘"],
+        ["ai", "4K 업스케일 완료! 누끼 작업 없이 바로 올려 쓰세요 ✓"]
+      ],
+      "body": "12월 8일부터 투명 배경 이미지를 바로 만들어요.\n누끼를 따로 따는 단계가 없어져요.\n로고·스티커·상세페이지 소스에 바로 써요.\n화면은 이해를 돕는 설명용 연출이에요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "prompt",
+      "title": "내 스타일은\n==@이름==으로 불러요",
+      "sub": "참고 이미지 ==몇 장==이면 OK",
+      "app": "Gemini · 커스텀 스타일",
+      "prompt": "@mybrand 스타일로 겨울 신메뉴 포스터 만들어 줘. 글자는 넣지 마.",
+      "body": "12월 8일 새로 생긴 커스텀 스타일 기능이에요.\n참고 이미지 몇 장이나 색·글꼴을 저장해요.\n프롬프트에 @스타일이름을 붙여 불러와요.\n매번 색 설명을 다시 쓰지 않아도 돼요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "stat",
+      "title": "한 번에 ==4장==씩\n뽑아 고르세요",
+      "sub": "Pro·Ultra는 ==10장==",
+      "stat": "4",
+      "unit": "장",
+      "label": "한 번에 생성 · Google AI Pro·Ultra는 최대 10장",
+      "chips": ["기본 1K·2K", "업스케일 4K·8K", "새 갤러리·스타일"],
+      "body": "한 번에 최대 4장을 만들어 비교할 수 있어요.\nGoogle AI Pro·Ultra 구독자는 최대 10장이에요.\n기본 1K·2K, 업스케일은 4K·8K까지 고를 수 있어요.\n새 갤러리에서 템플릿·스타일도 골라 써요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "steps",
+      "title": "쓰기 전에\n==3가지== 확인",
+      "sub": "과장 없이 ==현실 체크==",
+      "app": "Nano Banana 3 · 알아 둘 것",
+      "steps": [
+        "만 18세 이상 사용자만",
+        "구독마다 사용 한도 다름",
+        "AI 생성 표시(SynthID) 포함"
+      ],
+      "body": "제미나이를 쓰는 만 18세 이상이면 쓸 수 있어요.\n사용 한도는 구독마다 다르고 숫자는 공개 안 됐어요.\n결과물엔 SynthID·C2PA 같은 AI 표시가 들어가요.\n제품·지역마다 기능이 다를 수 있어요."
+    },
+    {
+      "type": "cta",
+      "title": "아직 누끼 따는\n동료에게 보내 주세요",
+      "body": "누끼로 고생하는 사람이 떠오르면 공유 📤\n시작 주소와 프롬프트는 캡션에 있어요 📋\n매일 쉬운 AI 정보는 @ai.sulab에서"
+    }
+  ],
+  "caption_ko": "누끼 따느라 시간 쓰는 동료가 있다면 이 글을 보내 주세요 📤\n\n구글이 12월 8일 이미지 모델 Nano Banana 3를 공개했어요.\n사진을 처음부터 다시 뽑지 않고, 고칠 물건만 골라 바꿀 수 있어요.\n\n1️⃣ 물건만 골라 고치기: 나머지 장면은 그대로 유지돼요\n2️⃣ 투명 배경 바로 만들기: 누끼 작업이 따로 필요 없어요\n3️⃣ 커스텀 스타일: 참고 이미지나 색·글꼴을 저장해 @이름으로 불러요\n\n⚠️ 알아 둘 것\n· 만 18세 이상 제미나이 사용자가 쓸 수 있고, 사용 한도는 구독마다 달라요(구체 숫자는 공개 안 됨).\n· 한 번에 최대 4장, Google AI Pro·Ultra는 최대 10장이에요.\n· 결과물에는 SynthID·C2PA AI 생성 표시가 들어가요.\n· 제품·지역마다 기능이 다를 수 있어요. 카드 속 화면은 설명용 연출이에요.\n\n📋 복사용\n시작: gemini.google.com/images\n프롬프트: \"이 사진에서 [물건]만 골라 [바꿀 내용]으로 바꿔 줘. 나머지는 그대로 둬.\"\n\n📌 저장해 두고, 디자인 맡기는 동료에게 공유해 주세요.",
+  "caption_en": "Stop cutting out backgrounds by hand ✂️\n\nGoogle's Nano Banana 3 (Dec 8) lets you pick one object in an image and edit just that, generate transparent backgrounds, and save custom styles you can call with @name. Available to Gemini users 18+; limits vary by plan. Up to 4 images at once (10 for Google AI Pro and Ultra).",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Google Blog (2026-12-08)\nContent curated by @ai.sulab",
+  "hashtags": "#제미나이 #Gemini #NanoBanana3 #AI이미지 #누끼 #AI활용 #AI툴 #수랩",
+  "publication_status": "draft_needs_review"
+}

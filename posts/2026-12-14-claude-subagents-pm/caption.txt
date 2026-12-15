@@ -1,0 +1,50 @@
+매번 "읽기 전용으로 꼼꼼히 봐 줘" 다시 치고 계셨나요? 🗂️
+
+클로드 코드의 공식 기능 '서브에이전트(Subagents)'를 쓰면 마크다운(.md) 파일 1장으로 나만의 AI 전담 직원을 만들 수 있어요.
+각 직원이 독립 컨텍스트 창에서 일하고 요약만 보고해서 메인 대화가 훨씬 깔끔해집니다.
+
+1️⃣ 말로 요청해 ~/.claude/agents/ 또는 .claude/agents/에 .md 파일 생성
+2️⃣ YAML 4줄(name · description · tools · model)과 지침 확인
+3️⃣ "code-improver 에이전트로 검토해 줘"로 바로 호출
+4️⃣ 내장 Explore·Plan에 커스텀 검수원·요약원 2명만 더해도 1인 팀 완성
+
+⚠️ 알아 둘 것
+· 서브에이전트 요청도 메인 대화와 같은 Claude 구독·사용 한도를 함께 씁니다.
+· 사용자 정의 description 전체 합계가 15,000토큰을 넘기면 시작 시 경고가 뜨므로, description은 짧게 쓰고 상세 규칙은 본문에 넣으세요.
+· 같은 .claude/agents/ 폴더(하위 폴더 포함) 안에서 name이 중복되면 1개만 로드됩니다(/doctor 명령으로 점검 가능).
+· 반복 조사·초안은 AI에게 맡기되, 최종 수정·발행 승인은 꼭 직접 확인하세요.
+
+📋 복사용 (프롬프트 + YAML 템플릿)
+[생성 요청 프롬프트]
+~/.claude/agents/에 code-improver 서브에이전트를 만들어 줘. 가독성·성능·개선점을 찾아 문제와 수정안을 설명하고, 도구는 Read, Grep, Glob만 허용하며 모델은 sonnet으로 설정해 줘.
+
+[파일 예시: .claude/agents/code-improver.md]
+---
+name: code-improver
+description: 파일 가독성과 개선점을 검토해 문제와 수정안을 제안한다.
+tools: Read, Grep, Glob
+model: sonnet
+---
+각 이슈의 문제점, 현재 내용, 개선안을 항목별로 정리해 보고하라.
+
+공식 문서: https://code.claude.com/docs/en/sub-agents
+
+📌 나중에 바로 복사해서 쓰려면 저장해 두시고, 클로드 코드 쓰는 동료에게 공유해 주세요!
+
+Editor ・ SULAB
+Source ・ Anthropic Claude Code Docs
+Content curated by @ai.sulab
+
+-
+
+Stop repeating the same instructions in Claude Code 🗂️
+
+Create custom subagents with a single Markdown file in .claude/agents/ or ~/.claude/agents/. Each subagent runs in its own context window with custom tools (e.g., Read, Grep, Glob) and model (haiku/sonnet/opus).
+
+Source: Anthropic Claude Code Docs (code.claude.com/docs/en/sub-agents)
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#클로드코드 #ClaudeCode #서브에이전트 #AI에이전트 #AI활용 #업무자동화 #수랩

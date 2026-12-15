@@ -1,0 +1,73 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>“어때?” 대신
+검수 기준을 주세요</title><style>@font-face{font-family:P;src:url('file:///C:/Users/DESKSUB/source/ai-sulab-insta/node_modules/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2');font-weight:400}@font-face{font-family:P;src:url('file:///C:/Users/DESKSUB/source/ai-sulab-insta/node_modules/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2');font-weight:600}@font-face{font-family:P;src:url('file:///C:/Users/DESKSUB/source/ai-sulab-insta/node_modules/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2');font-weight:700}@font-face{font-family:P;src:url('file:///C:/Users/DESKSUB/source/ai-sulab-insta/node_modules/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2');font-weight:800}@font-face{font-family:P;src:url('file:///C:/Users/DESKSUB/source/ai-sulab-insta/node_modules/pretendard/dist/web/static/woff2/Pretendard-Black.woff2');font-weight:900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;overflow:hidden;background:#F5F0E6;font-family:P,'Malgun Gothic',sans-serif;color:#252723;-webkit-font-smoothing:antialiased}
+.sheet{position:absolute;width:1080px;height:1350px;overflow:hidden;background:#F5F0E6}
+.sheet::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.12' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{position:absolute;top:48px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center;font-size:20px;letter-spacing:.08em;font-weight:800;border-bottom:1px solid #25272344;padding-bottom:18px}
+.top .red{color:#C63D31}.mono{font-family:Consolas,'Malgun Gothic',monospace;letter-spacing:.06em}
+h1{position:absolute;left:64px;right:64px;top:142px;font-size:76px;line-height:1.2;font-weight:900;letter-spacing:-.055em;word-break:keep-all}
+h1 em{font-style:normal;color:#C63D31}.deck{position:absolute;left:68px;right:64px;top:342px;font-size:28px;line-height:1.5;color:#6A6B63}
+.footer{position:absolute;left:64px;right:64px;bottom:35px;border-top:1px solid #25272344;padding-top:15px;display:flex;justify-content:space-between;font-size:19px;font-weight:600;color:#686B62}
+.paper{position:absolute;background:#FFFDFA;border:1px solid #DAD3C6;box-shadow:8px 12px 0 #2527230c;padding:38px}
+.tag{display:inline-block;font-size:20px;font-weight:700;letter-spacing:.06em;background:#ECE7DC;border:1px solid #D6CFC0;padding:9px 15px}
+.label{font-size:21px;font-weight:700;color:#7D7D70;letter-spacing:.05em}
+.big{font-size:48px;line-height:1.4;font-weight:800;letter-spacing:-.025em;word-break:keep-all}
+.small{font-size:27px;line-height:1.55;color:#676A60;word-break:keep-all}
+.ink{color:#252723}.red{color:#C63D31}.blue{color:#38625B}
+.redline{border-bottom:3px solid #C63D31;padding-bottom:4px}
+.sticky{background:#F1DDA5;box-shadow:6px 8px 0 #00000008;padding:28px;font-size:32px;line-height:1.4}
+.quote{font-size:36px;line-height:1.6;font-weight:700;word-break:keep-all}
+.reveal{will-change:opacity,transform}.type{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em}
+.type::after{content:'▏';color:#C63D31}.type.finished::after{content:''}
+.stamp{border:6px solid currentColor;padding:10px 25px;font-weight:900;font-size:48px;letter-spacing:.04em;transform:rotate(-12deg);color:#C63D31}
+.check{border-top:1px solid #DAD3C6;padding:25px 0;font-size:34px;font-weight:700;display:flex;gap:22px;align-items:center}
+.check b{color:#38625B;font-size:39px}.check small{font-size:23px;font-weight:600;color:#74776E}
+.rule{width:100%;height:1px;background:#DAD3C6;margin:24px 0}
+.circle-num{font-size:100px;font-family:Georgia,serif;font-style:italic;color:#C63D31;line-height:1}
+.step-box{padding:26px 0;border-top:1px solid #CCC4B6;display:grid;grid-template-columns:80px 1fr;gap:20px;align-items:start}
+.pen{position:absolute;right:55px;bottom:170px;transform:rotate(-28deg);width:40px;height:360px;background:linear-gradient(90deg,#9C2C25,#DF5C4B 35%,#BB332A 70%,#882A23);border-radius:12px 12px 0 0;box-shadow:8px 12px 15px #0002;pointer-events:none}
+.pen::after{content:'';position:absolute;bottom:-70px;left:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:70px solid #D3B799}
+.pen::before{content:'';position:absolute;top:8px;left:10px;right:10px;height:18px;background:#ECC9BB;border-radius:8px}
+.cursor{position:absolute;width:40px;height:50px;color:#C63D31;pointer-events:none;filter:drop-shadow(2px 3px 0 #fff)}
+.progress{position:absolute;left:64px;right:64px;bottom:100px;height:3px;background:#DCD4C6;overflow:hidden}
+.progress i{display:block;height:100%;background:#C63D31;transform-origin:0 0}
+.notice{position:absolute;left:70px;bottom:125px;font-size:23px;color:#686B62}
+.arrow{font-family:Georgia,serif;font-size:100px;color:#C63D31}
+.reel{height:1920px;background:#E8E2D7}
+.reel .sheet{left:75.6px;top:250px;transform:scale(.86);transform-origin:top left;box-shadow:0 20px 80px #25272315}
+.reel-head{position:absolute;left:76px;right:76px;top:185px;display:flex;justify-content:space-between;font-size:24px;font-weight:800;color:#626456}
+.subtitle{position:absolute;left:70px;right:70px;top:1460px;text-align:center;font-size:42px;font-weight:800;letter-spacing:-.025em;line-height:1.3;color:#252723}
+.subtitle em{font-style:normal;color:#C63D31}
+.reel .global-progress{position:absolute;top:1560px;left:100px;right:100px;height:4px;background:#D3CABC}
+.global-progress i{display:block;height:100%;background:#C63D31;transform-origin:0 0}
+</style></head><body class="reel"><div class="reel-head"><span>AI SULAB · 초안 검수실</span><span>질문 3개</span></div><main class="sheet">
+      <div class="top"><span>AI SULAB <span class="red">/ RED PEN CLUB</span></span><span class="mono">02 — 08</span></div>
+      <h1>“어때?” 대신<br>검수 기준을 주세요</h1><div class="deck">막연한 질문 대신 무엇을·몇 개·어떤 형식으로 고칠지 지정해요</div>
+      
+        <div class="paper" style="left:65px;top:430px;width:950px;height:255px;background:#EDE8DD;box-shadow:none">
+          <div class="label">막연한 요청</div><div class="big" style="margin-top:24px">“이 홍보 문구 어때?”</div>
+          <div class="small" style="margin-top:14px;color:#999B91">좋은 문구예요! 매력적이에요!</div>
+        </div>
+        <div class="reveal" data-at="1" style="position:absolute;left:490px;top:680px"><div class="arrow">↓</div></div>
+        <div class="paper" style="left:65px;top:815px;width:950px;height:340px;border-top:5px solid #C63D31">
+          <div class="label red">검수 요청</div>
+          <div class="type big" data-start="1.5" data-end="4.6" data-text="칭찬은 생략하고,
+모호한 표현과 이유를 찾아 줘.">칭찬은 생략하고,<br>모호한 표현과 이유를 찾아 줘.</div>
+          <div class="reveal" data-at="4.7" style=""><div class="small red" style="margin-top:20px">무엇을 · 몇 개 · 어떤 형식으로</div></div>
+        </div>
+      <div class="progress"><i></i></div>
+      <footer class="footer"><span>설명용 연출 · 출처 Anthropic 공식 지침 응용 / 수랩 예시</span><span>@ai.sulab</span></footer>
+    </main><div class="subtitle"></div><div class="global-progress"><i></i></div><script>window.slideIndex=2;window.captions=["어때? 대신", "무엇을 고칠지 정해요", "칭찬은 잠시 빼고", "이유를 요청하세요"];
+window.seek = (time, captionTime = time) => {
+ const clamp = v => Math.max(0,Math.min(1,v));
+ document.querySelectorAll('.reveal').forEach(e=>{let p=clamp((time-Number(e.dataset.at))/.38); e.style.opacity=p; e.style.translate=`0 ${(1-p)*24}px`;});
+ document.querySelectorAll('.type').forEach(e=>{let p=clamp((time-Number(e.dataset.start))/(Number(e.dataset.end)-Number(e.dataset.start))); let chars=Array.from(e.dataset.text); e.textContent=chars.slice(0,Math.ceil(chars.length*p)).join(''); e.classList.toggle('finished',p>=1);});
+ document.querySelectorAll('.draw').forEach(e=>{let p=clamp((time-Number(e.dataset.start))/(Number(e.dataset.end)-Number(e.dataset.start)));let length=e.getTotalLength();e.style.strokeDasharray=length;e.style.strokeDashoffset=length*(1-p);});
+ document.querySelectorAll('.progress i').forEach(e=>e.style.transform=`scaleX(${clamp(time/6)})`);
+ document.querySelectorAll('.global-progress i').forEach(e=>e.style.transform=`scaleX(${(window.slideIndex-1+clamp(time/6))/8})`);
+ document.querySelectorAll('.pen').forEach(e=>e.style.translate=`${Math.sin(time*1.7)*8}px ${Math.cos(time*1.7)*6}px`);
+ const sub=document.querySelector('.subtitle'); if(sub){const cs=window.captions;const index=Math.min(cs.length-1,Math.floor(captionTime/1.25));sub.textContent=cs[index];}
+};
+window.seek(6);
+</script></body></html>
