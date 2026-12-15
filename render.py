@@ -3,7 +3,10 @@
 사용법: python3 render.py posts/<post-id>
 """
 import json, sys, html, pathlib
-from playwright.sync_api import sync_playwright
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:  # unit tests import helpers without playwright installed
+    sync_playwright = None
 
 ROOT = pathlib.Path(__file__).parent
 FONT_DIR = ROOT / "node_modules/pretendard/dist/web/static/woff2"

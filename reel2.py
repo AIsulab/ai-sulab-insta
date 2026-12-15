@@ -21,8 +21,14 @@ import subprocess
 import sys
 import tempfile
 import wave
-import numpy as np
-from playwright.sync_api import sync_playwright
+try:
+    import numpy as np
+except ImportError:  # unit tests import pure-python helpers without numpy
+    np = None
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:  # unit tests import pure-python helpers without playwright
+    sync_playwright = None
 import render as R
 import guide as G
 
