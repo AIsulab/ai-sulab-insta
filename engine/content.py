@@ -14,7 +14,7 @@ import re
 THEMES = {"news", "guide", "recorded"}
 PILLARS = {"NEWS", "GUIDE", "PROMPT", "WEEKLY"}
 NEWS_VISUALS = {"intro", "phone", "chat", "tv", "train", "gauge"}
-GUIDE_VISUALS = {"prompt", "steps", "chat", "window", "stat"}
+GUIDE_VISUALS = {"prompt", "steps", "chat", "window", "stat", "compare", "terminal"}
 ID_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})-[a-z0-9][a-z0-9-]*$")
 DATE_RE = re.compile(r"(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
 

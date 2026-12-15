@@ -40,6 +40,22 @@ def _write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _legacy_is_success(val):
+    if not isinstance(val, str):
+        return False
+    s = val.strip()
+    if not s:
+        return False
+    if s.startswith("http"):
+        return True
+    if "게시됨" in s or s.startswith("Make 실행"):
+        # Explicit failure-only notes without a success marker are not treated as success
+        if "실패" in s and "성공" not in s and "사진 캐러셀" not in s and "재시도" not in s and "1차" not in s:
+            return False
+        return True
+    return False
+
+
 def load(post_dir):
     """기존 published.json + publish_state.json 을 합친 채널별 상태."""
     post_dir = pathlib.Path(post_dir)
@@ -48,7 +64,7 @@ def load(post_dir):
     merged = {}
     for k, ch in LEGACY_KEYS.items():
         url = legacy.get(k)
-        if isinstance(url, str) and url.startswith("http"):
+        if _legacy_is_success(url):
             merged[ch] = {"status": "success", "url": url, "at": legacy.get("published_at"), "attempts": 1, "source": "published.json"}
     for ch, v in state.items():
         if ch in merged and v.get("status") != "success":

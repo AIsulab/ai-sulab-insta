@@ -62,8 +62,10 @@ CSS = (
 .src{font-size:22px;color:var(--muted,#78716C);font-weight:500;margin-top:22px}
 .u{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
 .voice-sub-wrap{position:absolute;left:56px;right:56px;bottom:330px;display:flex;justify-content:center;pointer-events:none;z-index:20}
-.voice-sub{position:absolute;bottom:0;max-width:920px;background:rgba(15,23,42,.92);color:#FFFFFF;font-weight:800;font-size:40px;line-height:1.32;letter-spacing:-.025em;padding:18px 34px;border-radius:24px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.14);opacity:0;animation:cue-pop var(--d) linear var(--s) both}
-@keyframes cue-pop{0%{opacity:0;transform:translateY(14px)}8%{opacity:1;transform:translateY(0)}94%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-4px)}}
+.voice-sub{position:absolute;bottom:0;max-width:940px;background:rgba(15,23,42,.93);color:#E2E8F0;font-weight:800;font-size:44px;line-height:1.28;letter-spacing:-.025em;padding:18px 34px;border-radius:24px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.24);border:1.5px solid rgba(255,255,255,.16);opacity:0;animation:cue-pop var(--d) linear var(--s) both;white-space:nowrap}
+.voice-sub .kw-hi{color:#FDBA74;font-weight:900}
+@keyframes cue-pop{0%{opacity:0;transform:translateY(10px) scale(.97)}10%{opacity:1;transform:translateY(0) scale(1)}92%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-4px) scale(.98)}}
+@keyframes kenburns{0%{transform:scale(1.0)}100%{transform:scale(1.05)}}
 @keyframes beat{0%,100%{scale:1}50%{scale:1.05}}
 """
     + _guide_css()
@@ -71,9 +73,10 @@ CSS = (
 
 
 VOICE_PRESETS = {
-    "female": ("ko-KR-SunHiNeural", "+16%", "+0Hz", ""),
-    "male": ("ko-KR-InJoonNeural", "+16%", "+0Hz", ""),
-    "suri": ("ko-KR-SunHiNeural", "+15%", "+28Hz", "aresample=48000,asetrate=48000*1.12,aresample=48000,atempo=0.8929,highpass=f=120"),
+    "female": ("ko-KR-SunHiNeural", "+10%", "+0Hz", "highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=120,loudnorm=I=-16:TP=-1.5:LRA=11"),
+    "male": ("ko-KR-HyunsuMultilingualNeural", "+8%", "+0Hz", "highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=120,loudnorm=I=-16:TP=-1.5:LRA=11"),
+    "male_classic": ("ko-KR-InJoonNeural", "+10%", "+0Hz", "highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11"),
+    "suri": ("ko-KR-SunHiNeural", "+12%", "+0Hz", "highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=120,loudnorm=I=-16:TP=-1.5:LRA=11"),
     "suri_hybrid": "hybrid",
 }
 
@@ -122,37 +125,60 @@ def prog(i, n, dur):
 
 def hdr(c, pal):
     spark = G.spark_svg(pal["accent"])
-    return f'<div class="hdr"><div class="brand" style="font-size:28px;color:var(--ink)">{spark}<b>AI</b> SULAB</div><div class="cat">{esc(c.get("category", "AI GUIDE"))}</div></div>'
+    mascot_uri = G._mascot_uri(c)
+    av = f'<img src="{mascot_uri}" alt="Suri" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);margin-right:10px">' if mascot_uri else ""
+    return f'<div class="hdr"><div class="brand" style="display:inline-flex;align-items:center;font-size:28px;color:var(--ink)">{av}{spark}<b>AI</b> SULAB</div><div class="cat">{esc(c.get("category", "AI GUIDE"))}</div></div>'
 
 
 def scene_hook(s, c, i, n, dur, pal):
     layers = G._cover_layers(c)[:3]
     icon = s.get("icon", "✦")
-    layer_html = "".join(
-        f"""<div class="cover-layer" style="--at:{0.4 + idx * 0.85:.2f}s;padding:24px 28px">
-          <div class="lnum">{num}</div>
-          <div style="flex:1;font-weight:800;font-size:34px;line-height:1.25;color:var(--ink)">{esc(ttl)}</div>
-          <div class="lstat">{esc(tag[:14])}</div>
-        </div>"""
-        for idx, (num, ttl, tag) in enumerate(layers)
-    )
+    art_uri = G._cover_art_uri(s, c)
     subtitle = G.strip_hl(s.get("subtitle") or "")
-    return f"""<div class="reel-root" style="{G.theme_vars(pal)}">
-      <div class="pat"></div>
-      {prog(i, n, dur)}{hdr(c, pal)}
-      <div style="position:absolute;left:64px;right:64px;top:320px">
-        <div style="display:inline-flex;align-items:center;gap:14px;margin-bottom:24px">
-          <span style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:16px;background:var(--surface);border:1.5px solid var(--border);font-size:30px">{icon}</span>
-          <span style="font:700 22px Consolas,Menlo,monospace;color:var(--muted);letter-spacing:.08em">{pal['label']}</span>
+    if art_uri:
+        mini_html = "".join(
+            f"""<div class="cover-layer" style="--at:{0.3 + idx * 0.55:.2f}s;padding:18px 24px;border-radius:20px;gap:16px">
+              <div class="lnum" style="width:46px;height:46px;border-radius:13px;font-size:22px">{num}</div>
+              <div style="flex:1;min-width:0;font-weight:800;font-size:28px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(ttl)}</div>
+              <div class="lstat" style="font-size:19px;padding:7px 14px">{esc(tag[:16])}</div>
+            </div>"""
+            for idx, (num, ttl, tag) in enumerate(layers[:2])
+        )
+        middle = f"""
+      <div style="position:absolute;left:64px;right:64px;top:730px;display:flex;flex-direction:column;gap:20px">
+        <div style="width:100%;height:460px;border-radius:30px;overflow:hidden;border:2px solid var(--border);box-shadow:0 22px 54px #00000018">
+          <img src="{art_uri}" alt="cover" style="width:100%;height:100%;object-fit:cover;animation:kenburns {dur:.2f}s ease-out both">
         </div>
-        <div style="font-weight:900;font-size:94px;line-height:1.14;letter-spacing:-.045em;color:var(--ink)">{G.hl(s.get('title',''))}</div>
-        {f'<div style="font-weight:600;font-size:34px;color:var(--body);margin-top:24px;line-height:1.45">{esc(subtitle)}</div>' if subtitle else ''}
-      </div>
+        {mini_html}
+        <div class="src" style="margin-top:4px">{esc(c.get('source',''))}</div>
+      </div>"""
+    else:
+        layer_html = "".join(
+            f"""<div class="cover-layer" style="--at:{0.4 + idx * 0.85:.2f}s;padding:24px 28px">
+              <div class="lnum">{num}</div>
+              <div style="flex:1;font-weight:800;font-size:34px;line-height:1.25;color:var(--ink)">{esc(ttl)}</div>
+              <div class="lstat">{esc(tag[:16])}</div>
+            </div>"""
+            for idx, (num, ttl, tag) in enumerate(layers)
+        )
+        middle = f"""
       <div style="position:absolute;left:64px;right:64px;top:790px;display:flex;flex-direction:column;gap:22px">
         <div style="font:700 22px Consolas,Menlo,monospace;color:var(--muted);letter-spacing:.08em">STRUCTURE · {len(layers)} KEY STEPS</div>
         {layer_html}
         <div class="src" style="margin-top:12px">{esc(c.get('source',''))}</div>
+      </div>"""
+    return f"""<div class="reel-root" style="{G.theme_vars(pal)}">
+      <div class="pat"></div>
+      {prog(i, n, dur)}{hdr(c, pal)}
+      <div style="position:absolute;left:64px;right:64px;top:305px">
+        <div style="display:inline-flex;align-items:center;gap:14px;margin-bottom:20px">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:16px;background:var(--surface);border:1.5px solid var(--border);font-size:30px">{icon}</span>
+          <span style="font:700 22px Consolas,Menlo,monospace;color:var(--muted);letter-spacing:.08em">{pal['label']}</span>
+        </div>
+        <div style="font-weight:900;font-size:86px;line-height:1.14;letter-spacing:-.045em;color:var(--ink)">{G.hl(s.get('title',''))}</div>
+        {f'<div style="font-weight:600;font-size:32px;color:var(--body);margin-top:20px;line-height:1.45">{esc(subtitle)}</div>' if subtitle else ''}
       </div>
+      {middle}
     </div>"""
 
 
@@ -230,17 +256,86 @@ def slide_narration_items(s):
     return items or [{"say": "AI SULAB 가이드", "sub": "AI SULAB 가이드", "hl": ""}]
 
 
+_EMOJI_SYMBOL_RE = re.compile(
+    r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2300-\u23FF\u2B00-\u2BFF\u2190-\u21FF\u25A0-\u25FF\uFE0E\uFE0F\u200D\u20E3]+"
+)
+
+
+def _clean_sub_text(text):
+    """자막용 정제: 이모지·기호 제거해 깔끔한 한 줄 자막 유지."""
+    cleaned = _EMOJI_SYMBOL_RE.sub("", str(text or ""))
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _clean_tts_text(text):
+    """TTS 발화용 정제: 이모지·특수기호·중복 영문 괄호를 자연스러운 한국어 구어체로 변환.
+    예: '📋' -> 제거(클립보드 낭독 방지), '서브에이전트(Subagents)' -> '서브에이전트',
+        'A · B' -> 'A, B', '제목: 내용' -> '제목, 내용', '@ai.sulab' -> '에이아이 수랩'.
+    """
+    t = G.strip_hl(text or "")
+    t = _EMOJI_SYMBOL_RE.sub(" ", t)
+    # Remove redundant English gloss inside parentheses right after Korean word
+    t = re.sub(r"(?<=[가-힣])\s*\([A-Za-z0-9._\-\s/·+]+\)", "", t)
+    # Brand & common tech shorthand read naturally in Korean
+    t = re.sub(r"@ai\.sulab\b", "에이아이 수랩", t, flags=re.I)
+    t = re.sub(r"\bAI\s*SULAB\b", "에이아이 수랩", t, flags=re.I)
+    t = re.sub(r"\.md\b", " 마크다운", t, flags=re.I)
+    t = re.sub(r"\bYAML\b", "야믈", t, flags=re.I)
+    # Punctuation & symbols that Edge-TTS reads awkwardly ("플러스", "콜론", "점")
+    t = re.sub(r"\s*\+\s*", " 그리고 ", t)
+    t = re.sub(r"\s*[·•・|]\s*", ", ", t)
+    t = re.sub(r"(?<!\d):(?!\d)\s*", ", ", t)
+    t = re.sub(r"[“”\"'`~*#<>]", " ", t)
+    t = re.sub(r"\s*,\s*,+", ", ", t)
+    t = re.sub(r"\s+", " ", t).strip(" ,")
+    return t
+
+
+def _karaoke_chunks(text, start_t, end_t):
+    """문장을 2~4단어 묶음으로 쪼개고 0.7~1.4초 단위로 현재 읽는 핵심어를 강조하는 노래방식 자막 큐."""
+    clean = _clean_sub_text(text)
+    words = clean.split()
+    if not words:
+        return []
+    groups = []
+    cur = []
+    for w in words:
+        cand = " ".join(cur + [w])
+        if cur and (len(cur) >= 3 or len(cand) > 15):
+            groups.append(cur)
+            cur = [w]
+        else:
+            cur.append(w)
+    if cur:
+        groups.append(cur)
+    total_chars = max(1, sum(len("".join(g)) for g in groups))
+    span = max(0.45, end_t - start_t)
+    t = start_t
+    out = []
+    for g in groups:
+        gdur = max(0.35, span * (len("".join(g)) / total_chars))
+        # Highlight the last/most informative word inside each 2~3 word chunk
+        hi_idx = max(range(len(g)), key=lambda k: len(g[k]))
+        rendered = " ".join(
+            f'<span class="kw-hi">{esc(w)}</span>' if k == hi_idx else esc(w)
+            for k, w in enumerate(g)
+        )
+        out.append((t, min(end_t, t + gdur), rendered))
+        t += gdur
+    return out
+
+
 def voice_sub_html(cues):
     if not cues:
         return ""
     items = []
     for st, en, sub, hl_kw in cues:
-        dur = max(0.2, en - st)
-        if hl_kw and hl_kw in sub:
-            txt = esc(sub).replace(html.escape(hl_kw), f'<span style="color:#7DD3FC">{html.escape(hl_kw)}</span>', 1)
-        else:
-            txt = esc(sub)
-        items.append(f'<div class="voice-sub" style="--s:{st:.3f}s;--d:{dur:.3f}s">{txt}</div>')
+        chunks = _karaoke_chunks(sub, st, en)
+        if not chunks:
+            continue
+        for cst, cen, rendered in chunks:
+            dur = max(0.25, cen - cst)
+            items.append(f'<div class="voice-sub" style="--s:{cst:.3f}s;--d:{dur:.3f}s">{rendered}</div>')
     return f'<div class="voice-sub-wrap">{"".join(items)}</div>'
 
 
@@ -248,7 +343,7 @@ async def _synth_all(td, slides, voice_spec):
     import edge_tts
     vdir = pathlib.Path(td) / "voice"
     vdir.mkdir(exist_ok=True)
-    lead, gap, tail = 0.15, 0.16, 0.38
+    lead, gap, tail = 0.10, 0.18, 0.26
     results = []
     for i, s in enumerate(slides):
         spec = (VOICE_PRESETS["suri"] if s.get("type") in ("cover", "cta") else VOICE_PRESETS["female"]) if voice_spec[0] == "suri_hybrid" else voice_spec
@@ -258,12 +353,15 @@ async def _synth_all(td, slides, voice_spec):
         chunks = [np.zeros((int(SR * lead), 2), dtype=np.int16)]
         cur = lead
         for j, it in enumerate(items):
+            say_text = _clean_tts_text(it["say"])
+            if not say_text:
+                continue
             mp3 = vdir / f"s{i}_{j}.mp3"
             wav = vdir / f"s{i}_{j}.wav"
             last_err = None
             for _ in range(3):
                 try:
-                    await asyncio.wait_for(edge_tts.Communicate(it["say"], voice=vname, rate=rate, pitch=pitch).save(str(mp3)), timeout=45)
+                    await asyncio.wait_for(edge_tts.Communicate(say_text, voice=vname, rate=rate, pitch=pitch).save(str(mp3)), timeout=45)
                     last_err = None
                     break
                 except Exception as exc:
@@ -280,7 +378,7 @@ async def _synth_all(td, slides, voice_spec):
             with wave.open(str(wav), "rb") as wf:
                 raw = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).reshape(-1, 2)
             dur = len(raw) / SR
-            cues.append((cur, cur + dur + 0.12, it["sub"], it["hl"]))
+            cues.append((cur, cur + dur + 0.06, it["sub"], it["hl"]))
             chunks.append(raw)
             cur += dur
             if j < len(items) - 1:
@@ -288,7 +386,7 @@ async def _synth_all(td, slides, voice_spec):
                 cur += gap
         chunks.append(np.zeros((int(SR * tail), 2), dtype=np.int16))
         cur += tail
-        results.append((max(3.2, round(cur, 2)), np.vstack(chunks), cues))
+        results.append((max(2.6, round(cur, 2)), np.vstack(chunks), cues))
     return results
 
 
@@ -330,6 +428,7 @@ def main(post_dir, bgm=None, voice=None, out_name="reel.mp4"):
     globals()["html"] = _html
     post = pathlib.Path(post_dir)
     c = json.loads((post / "content.json").read_text(encoding="utf-8"))
+    c["_post_dir"] = str(post.resolve())
     pal = G.resolve_palette(c)
     bgm_mode, bgm_path = resolve_bgm(post, c, bgm_arg=bgm)
     voice_spec = resolve_voice(c, voice_arg=voice)

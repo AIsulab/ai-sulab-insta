@@ -1,0 +1,145 @@
+{
+  "id": "2026-12-14-claude-subagents-pm",
+  "theme": "guide",
+  "palette": "editorial",
+  "cover_image": "cover_art.png",
+  "mascot": true,
+  "pillar": "GUIDE",
+  "brand": "AI SULAB",
+  "tool": "클로드 코드",
+  "category": "AI GUIDE | 클로드 코드",
+  "source": "출처 · Anthropic 공식 문서 'Create custom subagents' (2026-12-14)",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "🗂️",
+      "title": "매번 같은 지시 그만\n==파일 1장==으로 AI 직원 만들기",
+      "narration_lines": [
+        {"say": "매번 같은 지시 그만, 파일 한 장으로 AI 직원 만드는 법 알려드릴게요.", "sub": "파일 1장으로 AI 직원 만들기"}
+      ]
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "compare",
+      "title": "한 창에 다 시키면 ==기억이 섞여요==",
+      "sub": "==독립 창==에서 따로 일해요",
+      "app": "Claude Code · 기존 vs 서브에이전트",
+      "before_label": "기존 방식 (한 창에 몰아넣기)",
+      "before": "로그 다 읽고 검수까지 한 번에 알아서 해 줘",
+      "before_note": "대화창 오염 · 매번 재지시",
+      "after_label": "서브에이전트 (역할 전담)",
+      "after": "검수 직원에게 따로 맡기고 ==핵심 요약 3줄==만 보고",
+      "after_note": "독립 창 처리 · 품질 일정",
+      "body": "1개 창에 검색·로그를 다 넣으면 맥락이 흐려져요.\n서브에이전트(Subagents)는 독립 창에서 일해요.\n끝나면 핵심 요약 3줄만 메인 대화로 돌려보내요.\n탐색 로그가 메인 대화를 덮지 않아 훨씬 깔끔해요.",
+      "narration_lines": [
+        {"say": "한 창에 다 시키면 기억이 섞이죠. 서브에이전트는 독립 창에서 일하고 핵심 세 줄만 보고해요.", "sub": "독립 창에서 일하고 핵심 3줄만 보고"}
+      ]
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "window",
+      "title": "핵심은 ==설정 4줄== + 지침 본문",
+      "sub": "==.md 파일 1장==이면 끝",
+      "app": ".claude/agents/reviewer.md",
+      "pick": 1,
+      "menu": [
+        "📁 .claude/agents/",
+        "📄 reviewer.md",
+        "📄 researcher.md",
+        "📄 writer.md"
+      ],
+      "panel": [
+        "==name== : 직원 고유 이름 (예: reviewer)",
+        "==description== : 언제 부를지 자동 판단 기준",
+        "==tools== : Read, Grep, Glob (읽기 전용 잠금)",
+        "==model== : haiku·sonnet·opus·inherit 선택"
+      ],
+      "body": "파일 맨 위 YAML 영역에 핵심 항목 4가지를 적어요.\ndescription을 보고 클로드가 자동 위임을 결정해요.\ntools를 Read·Grep만 열면 수정 실수를 막아요.\n단순 작업은 model: haiku로 지정해 비용을 아껴요.",
+      "narration_lines": [
+        {"say": "설정 네 줄과 지침만 적으면 끝이에요. 읽기 전용으로 잠그면 수정 실수도 막아줘요.", "sub": "설정 4줄 + 읽기 전용 잠금"}
+      ]
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "steps",
+      "title": "만드는 법은 딱 ==3단계==",
+      "sub": "저장 위치 ==2곳==만 알면 돼요",
+      "app": "Claude Code · 생성 순서",
+      "steps": [
+        "1. 말로 원하는 역할·도구·모델 요청",
+        "2. ==.claude/agents/== 또는 ==~/.claude/agents/== 확인",
+        "3. ==\"reviewer 에이전트로 검토해 줘\"== 호출"
+      ],
+      "body": "직접 코딩 없이 클로드에게 말로 생성을 시키면 돼요.\n프로젝트용 .claude/agents/는 Git으로 공유돼요.\n전체 프로젝트 공용은 ~/.claude/agents/에 둬요.\n이름이 겹치면 프로젝트(3순위)가 개인(4순위)에 앞서요.",
+      "narration_lines": [
+        {"say": "만드는 법은 딱 세 단계, 코딩 없이 클로드에게 말로 시키면 바로 생성돼요.", "sub": "코딩 없이 말로 요청하면 3단계 끝"}
+      ]
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "prompt",
+      "app": "Claude Code · 바로 복붙 요청",
+      "title": "이 문장 ==그대로== 붙여 넣으세요",
+      "sub": "==검수 직원== 즉시 생성",
+      "prompt": "~/.claude/agents/에 code-improver 서브에이전트를 만들어 줘.\n가독성·성능·개선점을 찾아 문제와 수정안을 설명해.\n도구는 Read, Grep, Glob만 허용하고 모델은 sonnet으로 해 줘.",
+      "body": "Anthropic 공식 빠른 시작 예시에 나온 흐름이에요.\n요청 1번이면 YAML 4줄과 시스템 지침을 자동 생성해요.\n파일을 열어 tools가 읽기 전용인지 한 번 확인하세요.\n안 보이면 클로드 코드를 껐다 켜면 바로 인식돼요.",
+      "narration_lines": [
+        {"say": "이 문장 그대로 붙여 넣으세요. 요청 한 번이면 검수 직원이 바로 생겨요.", "sub": "이 문장 그대로 복붙하면 즉시 생성"}
+      ]
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "terminal",
+      "title": "바로 쓰는 ==AI 직원 3명== 조합",
+      "sub": "기본 내장 ==Explore·Plan==도 있어요",
+      "app": "Claude Code · 실전 팀 실행",
+      "badge": "검토 완료!",
+      "command": "> code-improver 에이전트로 검토해 줘",
+      "status": "전담 직원이 독립 창에서 분석 중...",
+      "output": [
+        "Explore(내장): 수정 없이 ==코드 탐색==",
+        "검수원(Read·Grep): ==오타·이슈 3건== 탐지",
+        "요약원(haiku): 긴 로그 ==5줄 압축=="
+      ],
+      "done": "→ 메인 대화 오염 0 · 승인 대기",
+      "cards": ["Explore (내장)", "reviewer.md", "summarizer.md"],
+      "body": "Explore·Plan·General-purpose 3종이 내장돼요.\nExplore와 Plan은 수정 없이 탐색·설계만 맡아요.\n여기에 검수원·요약원 파일 2장만 더하면 1인 팀이에요.\n반복은 직원이, 최종 발행·승인은 사람이 직접 해요.",
+      "narration_lines": [
+        {"say": "기본 탐색과 설계에 검수원, 요약원 두 명만 더하면 일인 팀 완성, 최종 승인만 직접 하세요.", "sub": "검수원·요약원 추가해 1인 팀 완성"}
+      ]
+    },
+    {
+      "type": "body",
+      "num": 6,
+      "visual": "stat",
+      "title": "저장 필수: ==실수 막는 4원칙==",
+      "sub": "쓰기 전에 ==제한 사항== 꼭 체크",
+      "stat": "15,000",
+      "unit": "토큰",
+      "label": "사용자 정의 description 합계 경고 기준",
+      "chips": ["설명 짧게", "사용 한도 공유", "이름 중복 금지"],
+      "body": "description 합계 15,000토큰 넘으면 경고가 떠요.\n설명은 짧게 쓰고 세부 규칙은 본문에 내려 적으세요.\n서브에이전트도 메인과 같은 Claude 사용 한도를 써요.\n같은 폴더 내 name 중복은 /doctor로 바로 점검해요.",
+      "narration_lines": [
+        {"say": "설명은 짧게 쓰고, 메인과 같은 사용 한도를 공유한다는 점만 꼭 기억하세요.", "sub": "설명은 짧게, 사용 한도는 공유"}
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "매번 같은 지시,\n오늘 끝내 볼까요?",
+      "body": "복붙용 YAML 템플릿·프롬프트 전문은 캡션에 있어요 📋\n클로드 코드 쓰는 동료에게 공유해 주세요 📤\n매일 실전 AI 가이드는 @ai.sulab에서",
+      "narration_lines": [
+        {"say": "복붙용 템플릿 전문은 아래 캡션에 있어요. 저장해 두시고 에이아이 수랩 팔로우해 주세요.", "sub": "템플릿은 캡션에 · 저장 & 팔로우"}
+      ]
+    }
+  ],
+  "caption_ko": "매번 \"읽기 전용으로 꼼꼼히 봐 줘\" 다시 치고 계셨나요? 🗂️\n\n클로드 코드의 공식 기능 '서브에이전트(Subagents)'를 쓰면 마크다운(.md) 파일 1장으로 나만의 AI 전담 직원을 만들 수 있어요.\n각 직원이 독립 컨텍스트 창에서 일하고 요약만 보고해서 메인 대화가 훨씬 깔끔해집니다.\n\n1️⃣ 말로 요청해 ~/.claude/agents/ 또는 .claude/agents/에 .md 파일 생성\n2️⃣ YAML 4줄(name · description · tools · model)과 지침 확인\n3️⃣ \"code-improver 에이전트로 검토해 줘\"로 바로 호출\n4️⃣ 내장 Explore·Plan에 커스텀 검수원·요약원 2명만 더해도 1인 팀 완성\n\n⚠️ 알아 둘 것\n· 서브에이전트 요청도 메인 대화와 같은 Claude 구독·사용 한도를 함께 씁니다.\n· 사용자 정의 description 전체 합계가 15,000토큰을 넘기면 시작 시 경고가 뜨므로, description은 짧게 쓰고 상세 규칙은 본문에 넣으세요.\n· 같은 .claude/agents/ 폴더(하위 폴더 포함) 안에서 name이 중복되면 1개만 로드됩니다(/doctor 명령으로 점검 가능).\n· 반복 조사·초안은 AI에게 맡기되, 최종 수정·발행 승인은 꼭 직접 확인하세요.\n\n📋 복사용 (프롬프트 + YAML 템플릿)\n[생성 요청 프롬프트]\n~/.claude/agents/에 code-improver 서브에이전트를 만들어 줘. 가독성·성능·개선점을 찾아 문제와 수정안을 설명하고, 도구는 Read, Grep, Glob만 허용하며 모델은 sonnet으로 설정해 줘.\n\n[파일 예시: .claude/agents/code-improver.md]\n---\nname: code-improver\ndescription: 파일 가독성과 개선점을 검토해 문제와 수정안을 제안한다.\ntools: Read, Grep, Glob\nmodel: sonnet\n---\n각 이슈의 문제점, 현재 내용, 개선안을 항목별로 정리해 보고하라.\n\n공식 문서: https://code.claude.com/docs/en/sub-agents\n\n📌 나중에 바로 복사해서 쓰려면 저장해 두시고, 클로드 코드 쓰는 동료에게 공유해 주세요!",
+  "caption_en": "Stop repeating the same instructions in Claude Code 🗂️\n\nCreate custom subagents with a single Markdown file in .claude/agents/ or ~/.claude/agents/. Each subagent runs in its own context window with custom tools (e.g., Read, Grep, Glob) and model (haiku/sonnet/opus).\n\nSource: Anthropic Claude Code Docs (code.claude.com/docs/en/sub-agents)",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Anthropic Claude Code Docs\nContent curated by @ai.sulab",
+  "hashtags": "#클로드코드 #ClaudeCode #서브에이전트 #AI에이전트 #AI활용 #업무자동화 #수랩",
+  "topic": "claude/code-custom-subagents-guide"
+}
