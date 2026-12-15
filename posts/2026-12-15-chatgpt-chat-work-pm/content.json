@@ -1,0 +1,98 @@
+{
+  "id": "2026-12-15-chatgpt-chat-work-pm",
+  "theme": "guide",
+  "palette": "clean",
+  "pillar": "PROMPT",
+  "brand": "AI SULAB",
+  "tool": "챗GPT",
+  "topic": "chatgpt/chat-work-unified-prompts",
+  "category": "AI PROMPT | 챗GPT",
+  "source": "출처 · OpenAI ChatGPT 릴리스 노트 (2026-12-14)",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "💬",
+      "title": "챗GPT 탭 ==1개==로 합쳐졌어요\n복붙 프롬프트 4개"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "탭 ==2개==가 하나로",
+      "sub": "12월 14일 ==통합==",
+      "stat": "2→1",
+      "unit": "",
+      "label": "Chat·Work 탭 → 대화 1개",
+      "chips": [
+        "12/14 발표",
+        "Plus·Pro·Business",
+        "모바일·웹·데스크톱"
+      ],
+      "body": "'Chat'과 'Work' 탭이 사라지고 한 대화로 합쳐졌어요.\n가벼운 질문도 큰 작업도 같은 대화에서 해요.\nPlus·Pro·Business부터 순차 제공돼요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "prompt",
+      "title": "프롬프트 ==1==: 질문→작업",
+      "sub": "한 대화에서 ==이어서==",
+      "app": "ChatGPT",
+      "prompt": "이번 달 지출 내역을 붙여 넣을게. 항목별로 분류해서 표로 만들고, 줄일 만한 3가지를 알려 줘.",
+      "body": "탭을 옮기지 않고 질문에서 작업까지 이어가요.\n'표로', '3가지'처럼 결과 모양과 개수를 정해요.\n복잡하면 추론 단계를 높여 보세요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "prompt",
+      "title": "프롬프트 ==2==: 파일 만들기",
+      "sub": "클라우드 ==파일==로 받기",
+      "app": "ChatGPT",
+      "prompt": "다음 주 팀 회의 안건 5개를 정리해서 한 장짜리 문서 파일로 만들어 줘.",
+      "body": "추론을 '중간' 이상으로 두면 어떤 모델이든 클라우드 파일을 만들고 고칠 수 있어요.\n안건 수와 분량을 적으면 결과가 또렷해져요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "prompt",
+      "title": "프롬프트 ==3==: 브라우저 조사",
+      "sub": "찾아서 ==비교==까지",
+      "app": "ChatGPT",
+      "prompt": "무료로 쓸 수 있는 메모 앱 3개를 찾아서 가격, 장점, 단점을 표로 비교해 줘. 출처 주소도 붙여 줘.",
+      "body": "추론 '중간' 이상이면 내장 브라우저도 쓸 수 있어요.\n비교할 개수와 항목을 정해 주면 표가 깔끔해요.\n'출처 주소'를 요청해 직접 확인하세요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "prompt",
+      "title": "프롬프트 ==4==: 속도 되돌리기",
+      "sub": "간단한 건 ==Instant==로",
+      "app": "ChatGPT",
+      "prompt": "방금 작업은 끝났어. 이제부터는 짧게 한두 문장으로만 답해 줘.",
+      "body": "언제든 'Instant'로 돌아갈 수 있어요.\n모델 이름을 눌러 열리는 슬라이더로 고르면 돼요.\n짧은 질문은 빠른 답이 더 편해요."
+    },
+    {
+      "type": "body",
+      "num": 6,
+      "visual": "stat",
+      "title": "==알아 둘== 한도 2가지",
+      "sub": "사용량은 ==함께==",
+      "stat": "2",
+      "unit": "가지",
+      "label": "먼저 확인할 것",
+      "chips": [
+        "Codex와 공유",
+        "설정→사용량"
+      ],
+      "body": "챗GPT와 Codex가 사용량 한도 하나를 함께 써요.\nInstant 텍스트 대화는 한도에 걸려도 무제한이에요.\n남은 양은 '설정 → 사용량'에서 봐요."
+    },
+    {
+      "type": "cta",
+      "title": "프롬프트 4개,\n하나만 먼저 써 볼까요?",
+      "body": "저장해 두고 챗GPT에 붙여 넣어 보세요 📌\n챗GPT 쓰는 친구에게도 공유해 주세요"
+    }
+  ],
+  "caption_ko": "탭을 오가던 습관, 이제 필요 없어요 💬\n\nOpenAI가 12월 14일 챗GPT의 Chat·Work 탭을 하나로 합쳤어요. 가벼운 질문도 큰 작업도 한 대화에서 이어서 할 수 있어요.\n\n복붙해서 써 볼 프롬프트 4개예요.\n1️⃣ 질문→작업: 지출 내역을 표로 분류\n2️⃣ 파일 만들기: 회의 안건 한 장 문서\n3️⃣ 브라우저 조사: 무료 앱 3개 비교표\n4️⃣ 속도 되돌리기: 짧은 답으로 전환\n\n⚠️ 알아 둘 것\n· Plus·Pro·Business에 순차 제공 중이고, Enterprise는 베타예요.\n· 추론을 '중간' 이상으로 두면 파일 만들기·내장 브라우저를 쓸 수 있어요.\n· 챗GPT와 Codex가 사용량 한도를 함께 써요. 남은 양은 설정 → 사용량.\n· 내 계정에 언제 열리는지는 OpenAI 릴리스 노트를 확인하세요.\n· 위 프롬프트는 공식 설명을 바탕으로 우리가 만든 문장이에요.\n\n📋 복사용\n다음 주 팀 회의 안건 5개를 정리해서 한 장짜리 문서 파일로 만들어 줘.\n\n📌 저장해 두고, 챗GPT 쓰는 친구에게 공유해 주세요.",
+  "caption_en": "ChatGPT's Chat and Work tabs are now one 💬\n\nOn Dec 14 OpenAI merged them into a single conversation, rolling out to Plus, Pro and Business (Enterprise in beta). At medium reasoning or higher, any model can create cloud files and use the built-in browser. ChatGPT and Codex share one usage allowance. Four copy-paste prompts inside.",
+  "caption_footer": "Editor ・ SULAB\nSource ・ OpenAI ChatGPT release notes (2026.12.14)\nContent curated by @ai.sulab",
+  "hashtags": "#챗GPT #ChatGPT #프롬프트 #AI활용 #AI툴 #인공지능 #생산성 #수랩"
+}
