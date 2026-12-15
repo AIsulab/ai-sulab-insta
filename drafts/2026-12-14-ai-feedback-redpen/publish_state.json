@@ -17,15 +17,21 @@
     },
     "instagram_reel": {
       "status": "success",
-      "attempts": 1,
-      "at": "2026-12-15T12:47:22+09:00",
-      "url": "https://www.instagram.com/reel/Dg9FEIYhsAT/",
+      "attempts": 2,
+      "at": "2026-12-15T15:29:10+09:00",
+      "url": "https://www.instagram.com/reel/Dg9YYl3humm/",
       "history": [
         {
           "status": "success",
           "attempts": 1,
           "at": "2026-12-15T12:47:22+09:00",
           "url": "https://www.instagram.com/reel/Dg9FEIYhsAT/"
+        },
+        {
+          "status": "success",
+          "attempts": 2,
+          "at": "2026-12-15T15:29:10+09:00",
+          "url": "https://www.instagram.com/reel/Dg9YYl3humm/"
         }
       ]
     },
