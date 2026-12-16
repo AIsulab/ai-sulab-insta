@@ -1,0 +1,114 @@
+{
+  "id": "2026-12-17-anthropic-mhs-arm",
+  "theme": "guide",
+  "palette": "studio",
+  "pillar": "NEWS",
+  "brand": "AI SULAB",
+  "tool": "클로드",
+  "category": "AI NEWS | 앤트로픽",
+  "source": "출처 · Anthropic 뉴스 (2026-12-16)",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "🦾",
+      "title": "AI가 ==로봇 팔==까지 조종?\n앤트로픽·Arm 새 표준"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "AI가 ==실물 기기==를 다뤄요",
+      "sub": "12월 16일 ==MHS== 공개",
+      "stat": "5곳",
+      "unit": "",
+      "label": "도입·검토를 밝힌 파트너",
+      "chips": [
+        "12/16 발표",
+        "리서치 프리뷰",
+        "Arm 공동 개발"
+      ],
+      "body": "앤트로픽이 \"Model Hardware Standard(MHS)\"를 소개했어요.\nAI 에이전트가 실제 기기를 안전하게 다루는 규격이에요.\n기기마다 안전 한도를 따로 정해 둘 수 있어요.\n지금은 리서치 프리뷰 단계예요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "steps",
+      "title": "MHS는 ==이런 규격==이에요",
+      "sub": "핵심 ==3가지==",
+      "app": "Anthropic · MHS",
+      "steps": [
+        "AI 에이전트가 기기를 조작",
+        "여러 기기를 한 창구로 제어",
+        "기기별 안전 한도 설정"
+      ],
+      "body": "\"MHS\"는 에이전트가 물리 기기를 조작하는 규격이에요.\n서로 다른 기기도 하나의 창구로 다뤄요.\n기기마다 안전 한도가 따로 걸려요.\n지금은 \"리서치 프리뷰\"로 시험 중이에요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "steps",
+      "title": "Arm이 ==넓혀 준== 부분",
+      "sub": "공동 개발 ==3가지==",
+      "app": "Anthropic · Arm",
+      "steps": [
+        "네트워크 기능 구축",
+        "기기 한 대에서 수많은 기기로 확장",
+        "온도 센서 칩 같은 저전력 기기까지"
+      ],
+      "body": "Arm은 MHS의 공동 개발사로 \"네트워크 기능\"을 만들었어요.\n기기 1대에서 대규모 기기 묶음까지 키웠어요.\n허가된 에이전트만 네트워크 속 기기를 찾아 다뤄요.\n메모리가 작은 센서 칩에서도 돌아가요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "steps",
+      "title": "파트너 ==5곳==의 움직임",
+      "sub": "칩부터 클라우드까지",
+      "app": "Anthropic · 파트너",
+      "steps": [
+        "Infineon · 칩을 MHS와 호환",
+        "NXP·Oracle · 도입 방법 검토",
+        "Universal Robots · 로봇 팔 프로그래밍",
+        "AWS · Strands Agents에 지원 추가"
+      ],
+      "body": "Infineon은 자사 칩을 MHS와 호환되게 만들어요.\nNXP와 Oracle은 도입 방법을 살펴보는 중이에요.\nAWS는 \"Strands Agents\"에 지원을 넣고 있어요.\nUniversal Robots는 로봇 팔에 써 봤어요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "steps",
+      "title": "로봇 팔은 ==안전 한도== 안에서",
+      "sub": "Universal Robots ==사례==",
+      "app": "Anthropic · 사례",
+      "steps": [
+        "AI 에이전트가 협동 로봇 팔 프로그래밍",
+        "각 로봇의 안전 한도는 그대로 유지",
+        "고객용 로봇 소프트웨어에 제공 추진"
+      ],
+      "body": "Universal Robots는 MHS로 협동 로봇 팔을 짰어요.\n각 로봇에 걸린 안전 한도는 그대로 지켜져요.\n고객용 로봇 소프트웨어에 넣는 걸 목표로 해요.\n아직 시험 단계라 일반 사용자는 못 써요."
+    },
+    {
+      "type": "body",
+      "num": 6,
+      "visual": "steps",
+      "title": "앞으로 ==알아 둘== 3가지",
+      "sub": "공식 안내 ==그대로==",
+      "app": "Anthropic · 일정",
+      "steps": [
+        "지금은 리서치 프리뷰",
+        "앤트로픽·Arm·Janelia가 오픈소스 준비",
+        "공개 일정은 아직 미정"
+      ],
+      "body": "MHS는 아직 \"리서치 프리뷰\" 단계예요.\n앤트로픽·Arm·Janelia가 오픈소스를 준비 중이에요.\n공개 날짜는 없고 \"곧 더 알리겠다\"고만 했어요.\n사례는 anthropic.com/physical-ai 에 있어요."
+    },
+    {
+      "type": "cta",
+      "title": "AI 로봇 궁금한\n친구에게 보내 줄까요?",
+      "body": "AI 소식 좋아하는 친구에게 보내 주세요 📤\n나중에 다시 보려면 저장해 두세요 📌\n매일 쉬운 AI 정보는 @ai.sulab에서"
+    }
+  ],
+  "caption_ko": "AI가 컴퓨터 화면을 넘어 실제 기기까지 다루는 시대, 첫 표준이 나왔어요 🦾\n\n앤트로픽이 12월 16일 Arm·HHMI Janelia와 함께 \"Model Hardware Standard(MHS)\"를 소개했어요. AI 에이전트가 물리 기기를 안전하게 조작하도록 하는 규격이에요.\n\n1️⃣ 서로 다른 기기를 하나의 인터페이스로 제어\n2️⃣ 기기마다 안전 한도를 따로 설정\n3️⃣ Arm이 네트워크 기능과 저전력 센서 칩 지원을 확장\n\nInfineon은 칩을 MHS와 호환되게 만들고, AWS는 Strands Agents에 지원을 넣고 있어요. Universal Robots는 MHS로 협동 로봇 팔을 프로그래밍해 봤고, NXP와 Oracle은 도입 방법을 살펴보는 중이에요.\n\n⚠️ 알아 둘 것\n· MHS는 아직 리서치 프리뷰이고 일반 사용자가 바로 쓰는 기능이 아니에요.\n· 오픈소스 공개를 준비 중이지만 날짜는 정해지지 않았어요.\n· 파트너 일부는 도입을 '검토 중'인 단계예요.\n\n📋 복사용\nanthropic.com/physical-ai\n\n📌 AI 소식 좋아하는 친구에게 공유해 주세요.",
+  "caption_en": "Anthropic introduced the Model Hardware Standard (MHS) with Arm and HHMI Janelia (Dec 16) 🦾\n\nA research-preview spec that lets AI agents safely operate physical devices through one interface, with per-device safety limits. Arm helped build networking and low-power device support; Infineon, NXP, Universal Robots, AWS and Oracle are adopting or exploring it. Open-sourcing is being prepared, no date yet.",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Anthropic News\nContent curated by @ai.sulab",
+  "hashtags": "#클로드 #앤트로픽 #AI에이전트 #로봇 #Arm #AI소식 #AI활용 #수랩",
+  "topic": "anthropic/model-hardware-standard"
+}

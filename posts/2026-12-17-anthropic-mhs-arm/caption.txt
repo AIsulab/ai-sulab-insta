@@ -1,0 +1,35 @@
+AI가 컴퓨터 화면을 넘어 실제 기기까지 다루는 시대, 첫 표준이 나왔어요 🦾
+
+앤트로픽이 12월 16일 Arm·HHMI Janelia와 함께 "Model Hardware Standard(MHS)"를 소개했어요. AI 에이전트가 물리 기기를 안전하게 조작하도록 하는 규격이에요.
+
+1️⃣ 서로 다른 기기를 하나의 인터페이스로 제어
+2️⃣ 기기마다 안전 한도를 따로 설정
+3️⃣ Arm이 네트워크 기능과 저전력 센서 칩 지원을 확장
+
+Infineon은 칩을 MHS와 호환되게 만들고, AWS는 Strands Agents에 지원을 넣고 있어요. Universal Robots는 MHS로 협동 로봇 팔을 프로그래밍해 봤고, NXP와 Oracle은 도입 방법을 살펴보는 중이에요.
+
+⚠️ 알아 둘 것
+· MHS는 아직 리서치 프리뷰이고 일반 사용자가 바로 쓰는 기능이 아니에요.
+· 오픈소스 공개를 준비 중이지만 날짜는 정해지지 않았어요.
+· 파트너 일부는 도입을 '검토 중'인 단계예요.
+
+📋 복사용
+anthropic.com/physical-ai
+
+📌 AI 소식 좋아하는 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ Anthropic News
+Content curated by @ai.sulab
+
+-
+
+Anthropic introduced the Model Hardware Standard (MHS) with Arm and HHMI Janelia (Dec 16) 🦾
+
+A research-preview spec that lets AI agents safely operate physical devices through one interface, with per-device safety limits. Arm helped build networking and low-power device support; Infineon, NXP, Universal Robots, AWS and Oracle are adopting or exploring it. Open-sourcing is being prepared, no date yet.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#클로드 #앤트로픽 #AI에이전트 #로봇 #Arm #AI소식 #AI활용 #수랩
