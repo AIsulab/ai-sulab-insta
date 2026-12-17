@@ -1,0 +1,115 @@
+{
+  "id": "2026-12-18-claude-conjectures",
+  "theme": "guide",
+  "palette": "blueprint",
+  "pillar": "NEWS",
+  "brand": "AI SULAB",
+  "tool": "클로드",
+  "category": "AI NEWS | 앤트로픽",
+  "source": "출처 · Anthropic (2026-12-17)",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "🧬",
+      "title": "클로드가 찾은 ==생물학 가설==\n수백 개를 한 번에 공개"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "AI가 ==가설 후보==를 캤어요",
+      "sub": "12월 17일 ==Conjectures== 공개",
+      "stat": "수백 개",
+      "unit": "",
+      "label": "공개된 유망 가설",
+      "chips": [
+        "12/17 발표",
+        "생물학",
+        "공개 카탈로그"
+      ],
+      "body": "앤트로픽이 \"Claude Conjectures\"를 공개했어요.\n클로드로 공개 과학 데이터에서 특이한 패턴을 찾았어요.\n수만 건의 후보 중 유망한 수백 개를 골랐어요.\n사람 과학자가 다듬어 공개 카탈로그에 담았어요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "steps",
+      "title": "이렇게 ==찾았어요==",
+      "sub": "작업 방식 ==3가지==",
+      "app": "Anthropic · Conjectures",
+      "steps": [
+        "약 2개월간 클로드 에이전트 가동",
+        "공개 유전체·단백질 구조 데이터 분석",
+        "다른 에이전트가 검증·비판"
+      ],
+      "body": "약 2개월 동안 클로드 에이전트 팀이 일했어요.\n공개된 유전체와 단백질 구조 데이터만 분석했어요.\n다른 에이전트가 새로운지, 재현되는지 따졌어요.\n마지막은 앤트로픽 과학팀이 다시 검토했어요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "steps",
+      "title": "어떤 ==가설==이 있나",
+      "sub": "카탈로그 속 ==예시 4가지==",
+      "app": "Anthropic · 카탈로그",
+      "steps": [
+        "3글자가 아닌 4·8·16글자 유전 암호",
+        "사람 뇌에서 활동하는 미확인 유전자",
+        "\"Nature's gene editors\" 약 60개",
+        "상어 후각 수용체의 새 계열"
+      ],
+      "body": "유전 암호를 3글자가 아닌 4·8·16글자로 읽는 가설이 있어요.\n뇌에서 활동하는 미확인 유전자 후보도 있어요.\n\"Nature's gene editors\"에는 약 60개가 묶여 있어요.\n상어 후각 수용체의 새 계열 가설도 있어요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "steps",
+      "title": "실험으로 ==힌트==가 나왔어요",
+      "sub": "초기 증거 ==4건==",
+      "app": "Anthropic · 초기 실험",
+      "steps": [
+        "RNA 유도 DNA 절단 효소 새 계열 \"FRIDGE\"",
+        "50년간 수수께끼였던 세균 효소",
+        "산호의 DNA 절단 효소",
+        "동물 최초일 수 있는 자가 스플라이싱 단백질"
+      ],
+      "body": "가설 4건에서 초기 실험 증거가 나왔다고 해요.\n새 DNA 절단 효소 계열 \"FRIDGE\"가 그 하나예요.\n50년 된 세균 효소 수수께끼도 포함돼요.\n아직 \"예비\" 단계라 확정은 아니에요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "steps",
+      "title": "연구비는 ==최대 1억 달러==",
+      "sub": "과제당 ==2가지== 지원",
+      "app": "Anthropic · 지원금",
+      "steps": [
+        "현금 12만 달러 (간접비 최대 2만 달러 포함)",
+        "클로드 크레딧 10만 달러",
+        "대학·비영리 소속 연구자 대상"
+      ],
+      "body": "채택된 과제는 현금 12만 달러를 받아요.\n클로드 크레딧 10만 달러도 함께 받아요.\n대학·비영리 소속이고 Claude Team·Enterprise가 필요해요.\n접수는 지금 열려 있고 심사는 1월 첫 주부터예요."
+    },
+    {
+      "type": "body",
+      "num": 6,
+      "visual": "steps",
+      "title": "꼭 알아 둘 ==3가지==",
+      "sub": "공식 안내 ==그대로==",
+      "app": "Anthropic · 한계",
+      "steps": [
+        "컴퓨터 분석이라 실험 확인이 필요",
+        "일부는 틀렸거나 이미 알려진 내용일 수 있음",
+        "공개 데이터만 사용"
+      ],
+      "body": "가설은 컴퓨터로 찾은 것이라 실험이 꼭 필요해요.\n\"일부는 틀릴 수 있다\"고 앤트로픽도 밝혔어요.\n이미 알려진 내용일 수도 있어요.\n사용한 데이터는 모두 공개 자료예요."
+    },
+    {
+      "type": "cta",
+      "title": "AI 과학 소식 궁금한\n친구에게 보내 줄까요?",
+      "body": "AI 소식 좋아하는 친구에게 보내 주세요 📤\n나중에 다시 보려면 저장해 두세요 📌\n매일 쉬운 AI 정보는 @ai.sulab에서"
+    }
+  ],
+  "caption_ko": "AI가 논문을 읽는 단계를 넘어, 직접 과학 가설을 찾기 시작했어요 🧬\n\n앤트로픽이 12월 17일 \"Claude Conjectures\"를 공개했어요. 클로드로 공개 유전체·단백질 데이터에서 눈에 띄는 패턴을 찾아, 수만 건의 후보 중 유망한 수백 개를 카탈로그로 올렸어요.\n\n1️⃣ 약 2개월간 클로드 에이전트 팀이 공개 데이터를 분석\n2️⃣ 다른 에이전트가 새로운지·재현되는지 검증, 과학팀이 최종 검토\n3️⃣ 지원금: 과제당 현금 12만 달러 + 클로드 크레딧 10만 달러 (총 최대 1억 달러 규모)\n\n카탈로그에는 4·8·16글자로 읽는 유전 암호 가설, 사람 뇌의 미확인 유전자 후보, \"Nature's gene editors\" 약 60개 묶음 등이 있어요.\n\n⚠️ 알아 둘 것\n· 컴퓨터로 찾은 가설이라 실험 확인이 필요해요. 일부는 틀리거나 이미 알려진 내용일 수 있다고 앤트로픽도 밝혔어요.\n· 지원금은 대학·비영리 소속 연구자 대상이고 Claude Team·Enterprise가 필요해요.\n· 접수는 열려 있고 심사는 1월 첫 주부터 시작해요.\n\n📋 복사용\nconjectures.claude.com\n\n📌 AI 소식 좋아하는 친구에게 공유해 주세요.",
+  "caption_en": "Anthropic released Claude Conjectures (Dec 17) 🧬\n\nClaude agents searched public genomics and protein data for ~2 months, producing tens of thousands of candidate discoveries; several hundred of the most promising are now in an open catalog. Computational and unconfirmed, so experiments are needed. Grants: $120,000 cash + $100,000 in Claude credits per project (up to $100M total).",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Anthropic\nContent curated by @ai.sulab",
+  "hashtags": "#클로드 #앤트로픽 #AI과학 #생물학 #AI에이전트 #AI소식 #AI활용 #수랩",
+  "topic": "anthropic/claude-conjectures"
+}
