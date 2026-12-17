@@ -1,0 +1,118 @@
+{
+  "id": "2026-12-17-gemini-windows-mini-chat-pm",
+  "theme": "guide",
+  "palette": "blueprint",
+  "pillar": "GUIDE",
+  "brand": "AI SULAB",
+  "tool": "제미나이",
+  "topic": "gemini/windows-mini-chat",
+  "category": "AI GUIDE | 제미나이",
+  "source": "출처 · Gemini 앱 릴리스 노트(2026-12-15) · gemini.google/desktop",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "⌨️",
+      "title": "윈도우 제미나이,\n==Alt+G== 하나로 쓰는 법"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "작업 중인 창 ==위에서== 바로",
+      "sub": "12/15 ==Windows== 앱",
+      "stat": "2",
+      "unit": "개 단축키",
+      "label": "Alt+G 미니 채팅 · Alt+Space 호출",
+      "chips": [
+        "Windows 10 이상",
+        "x64·ARM64",
+        "미니 채팅은 전 사용자"
+      ],
+      "body": "Alt+G를 누르면 떠 있는 작은 채팅창이 열려요.\n보던 창을 닫지 않고 바로 물어볼 수 있어요.\n더 길게 쓰고 싶으면 전체 앱으로 키우면 돼요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "steps",
+      "title": "시작은 ==4단계==",
+      "sub": "설치부터 ==미니 채팅==까지",
+      "app": "Gemini for Windows",
+      "steps": [
+        "gemini.google/desktop 열기",
+        "Download for Windows 누르기",
+        "Alt+Space로 제미나이 부르기",
+        "Alt+G로 미니 채팅 열기"
+      ],
+      "body": "작업 표시줄이나 시스템 트레이에서도 켤 수 있어요.\n단축키는 앱 설정에서 바꿀 수 있어요.\n설치 방법이 막히면 공식 도움말을 보세요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "window",
+      "title": "화면을 ==같이== 보여 주세요",
+      "sub": "열린 창을 ==골라서== 공유",
+      "app": "Gemini · 창 공유",
+      "menu": [
+        "미니 채팅",
+        "창 공유",
+        "폴더 연결"
+      ],
+      "pick": 1,
+      "panel": [
+        "열린 창을 제미나이에게 공유",
+        "단계별 안내·검토·피드백",
+        "==작업하면서 바로 물어봐요=="
+      ],
+      "body": "열린 창을 골라 제미나이에게 보여 줘요.\n단계별 안내, 검토, 창작 피드백에 쓰면 좋아요.\n전 사용자(Workspace 포함)에게 순차 제공 중이에요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "prompt",
+      "title": "창 공유할 때 ==쓰는 한 줄==",
+      "sub": "복붙해서 ==바로==",
+      "app": "Gemini · 미니 채팅",
+      "prompt": "지금 공유한 창을 보고, 어색한 문장과 빠진 내용을 3가지만 짚어 줘. 고친 문장도 같이 보여 줘.",
+      "body": "'3가지만'처럼 개수를 정하면 답이 짧아져요.\n고칠 곳과 고친 문장을 함께 요청하세요.\n민감한 정보가 보이는 창은 공유하지 마세요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "stat",
+      "title": "폴더는 ==Task 모드==에서",
+      "sub": "승인은 ==한 번 탭==",
+      "stat": "1",
+      "unit": "탭 승인",
+      "label": "작업마다 내가 눌러 허락",
+      "chips": [
+        "로컬 폴더 연결",
+        "보안 샌드박스",
+        "개인 계정 18세+"
+      ],
+      "body": "Task 모드에서 내 PC 폴더를 연결할 수 있어요.\n폴더 정리, 파일 수정, 문서·표·PDF 정리를 맡겨요.\n유럽·영국 등은 제외라 내 계정에 열렸는지 확인하세요."
+    },
+    {
+      "type": "body",
+      "num": 6,
+      "visual": "steps",
+      "title": "이럴 때 ==써 보세요==",
+      "sub": "'Alt+G' 하나로 ==3가지==",
+      "app": "활용 예시",
+      "steps": [
+        "Alt+G로 보고서 초안 문장 검토",
+        "Task 모드로 메모 폴더를 한 문서로 요약",
+        "창 공유로 낯선 화면 단계별 안내"
+      ],
+      "body": "창을 공유하고 어색한 문장을 같이 고쳐요.\nTask 모드에서 흩어진 메모를 문서나 표로 정리해요.\n막힌 화면을 보여 주고 다음 단계를 물어봐요."
+    },
+    {
+      "type": "cta",
+      "title": "윈도우 쓰는 친구에게\nAlt+G 알려 주세요",
+      "body": "저장해 두고 설치할 때 꺼내 보세요 📌\n윈도우로 일하는 동료에게도 공유해 주세요"
+    }
+  ],
+  "caption_ko": "작업하던 창을 닫지 말고 Alt+G만 누르세요 ⌨️\n\n12월 15일 Gemini 앱 릴리스 노트에 윈도우 앱 업데이트가 올라왔어요. 떠 있는 미니 채팅, 열린 창 공유, Task 모드의 로컬 폴더 연결이 들어왔어요.\n\n시작은 4단계예요.\n1️⃣ gemini.google/desktop 열기\n2️⃣ Download for Windows 누르기\n3️⃣ Alt+Space로 제미나이 부르기\n4️⃣ Alt+G로 미니 채팅 열기\n\n⚠️ 알아 둘 것\n· 미니 채팅·창 공유는 Workspace 계정 포함 전 사용자에게 순차 제공 중이에요.\n· 로컬 폴더 연결은 만 18세 이상 개인 계정에서만, 유럽경제지역·나이지리아·스위스·영국은 제외예요.\n· 윈도우 10 이상, x64·ARM64 기기에서 쓸 수 있어요.\n· 단계적 출시라 내 계정에 아직 안 보일 수 있어요.\n· 개인정보나 비밀번호가 보이는 창은 공유하지 마세요.\n\n📋 복사용\n지금 공유한 창을 보고, 어색한 문장과 빠진 내용을 3가지만 짚어 줘. 고친 문장도 같이 보여 줘.\n\n📌 저장해 두고, 윈도우 쓰는 친구에게 공유해 주세요.",
+  "caption_en": "Gemini for Windows now has a floating mini chat (Alt+G) 📌\n\nThe Dec 15 release notes add mini chat, window sharing and connected local folders in Task mode. Install from gemini.google/desktop, summon with Alt+Space. Local folders are for personal accounts 18+ and not in the EEA, Nigeria, Switzerland or the UK.",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Gemini app release notes (2026.12.15) · gemini.google/desktop\nContent curated by @ai.sulab",
+  "hashtags": "#제미나이 #Gemini #윈도우 #AI활용 #AI툴 #인공지능 #생산성 #수랩"
+}

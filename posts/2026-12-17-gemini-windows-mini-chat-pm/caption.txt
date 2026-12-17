@@ -1,0 +1,37 @@
+작업하던 창을 닫지 말고 Alt+G만 누르세요 ⌨️
+
+12월 15일 Gemini 앱 릴리스 노트에 윈도우 앱 업데이트가 올라왔어요. 떠 있는 미니 채팅, 열린 창 공유, Task 모드의 로컬 폴더 연결이 들어왔어요.
+
+시작은 4단계예요.
+1️⃣ gemini.google/desktop 열기
+2️⃣ Download for Windows 누르기
+3️⃣ Alt+Space로 제미나이 부르기
+4️⃣ Alt+G로 미니 채팅 열기
+
+⚠️ 알아 둘 것
+· 미니 채팅·창 공유는 Workspace 계정 포함 전 사용자에게 순차 제공 중이에요.
+· 로컬 폴더 연결은 만 18세 이상 개인 계정에서만, 유럽경제지역·나이지리아·스위스·영국은 제외예요.
+· 윈도우 10 이상, x64·ARM64 기기에서 쓸 수 있어요.
+· 단계적 출시라 내 계정에 아직 안 보일 수 있어요.
+· 개인정보나 비밀번호가 보이는 창은 공유하지 마세요.
+
+📋 복사용
+지금 공유한 창을 보고, 어색한 문장과 빠진 내용을 3가지만 짚어 줘. 고친 문장도 같이 보여 줘.
+
+📌 저장해 두고, 윈도우 쓰는 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ Gemini app release notes (2026.12.15) · gemini.google/desktop
+Content curated by @ai.sulab
+
+-
+
+Gemini for Windows now has a floating mini chat (Alt+G) 📌
+
+The Dec 15 release notes add mini chat, window sharing and connected local folders in Task mode. Install from gemini.google/desktop, summon with Alt+Space. Local folders are for personal accounts 18+ and not in the EEA, Nigeria, Switzerland or the UK.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#제미나이 #Gemini #윈도우 #AI활용 #AI툴 #인공지능 #생산성 #수랩
