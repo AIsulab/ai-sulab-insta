@@ -1,0 +1,99 @@
+{
+  "id": "2026-12-18-claude-sheets-pm",
+  "theme": "guide",
+  "palette": "editorial",
+  "pillar": "PROMPT",
+  "brand": "AI SULAB",
+  "tool": "클로드",
+  "topic": "claude/sheets-prompts",
+  "category": "AI PROMPT | 클로드",
+  "source": "출처 · Claude 변경 기록(2026-12-17) · Claude 도움말 'Get started with Claude Sheets'",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "📊",
+      "title": "클로드 시트 정식 출시\n복붙 프롬프트 ==4개=="
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "표 만들기, 이제 ==말로==",
+      "sub": "12월 17일 ==정식 출시==",
+      "stat": "350+",
+      "unit": "개 함수",
+      "label": "Claude Sheets 지원 함수",
+      "chips": [
+        "12/17 정식 출시",
+        "Free 포함 전 플랜",
+        "웹·앱·모바일"
+      ],
+      "body": "350개 넘는 함수로 탭·수식·서식을 갖춘 시트를 만들어요.\n나와 팀, 클로드가 같은 시트를 함께 고쳐요.\n단계적으로 열려서 내 계정엔 아직일 수 있어요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "prompt",
+      "title": "프롬프트 ==1==: 가계부",
+      "sub": "탭·수식까지 ==한 번에==",
+      "app": "Claude · Sheets",
+      "prompt": "월별 지출 가계부 시트를 만들어 줘. 탭은 '입력'과 '요약' 2개, 항목은 식비·교통·구독·기타로 하고 요약 탭에 합계 수식을 넣어 줘.",
+      "body": "탭 이름과 항목 수를 정하면 결과가 또렷해요.\n합계 수식까지 요청하면 바로 쓸 수 있어요.\n채팅에서 요청하거나 Sheets 타일을 눌러요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "prompt",
+      "title": "프롬프트 ==2==: 할 일 추적표",
+      "sub": "드롭다운·체크박스 ==넣기==",
+      "app": "Claude · Sheets",
+      "prompt": "팀 프로젝트 할 일 추적표를 만들어 줘. 열은 업무·담당·마감일·상태로 하고, 상태는 드롭다운 3개(대기·진행·완료)로 만들어 줘.",
+      "body": "드롭다운·체크박스·차트를 넣을 수 있어요.\n열 이름과 선택지 개수를 직접 정해 주세요.\n'공유'를 눌러 편집 권한을 줄 수 있어요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "prompt",
+      "title": "프롬프트 ==3==: 수식 오류 고치기",
+      "sub": "오류 칸 ==선택==하고 요청",
+      "app": "Claude · Sheets",
+      "prompt": "선택한 셀의 수식 오류 원인을 한 줄로 설명하고, 고친 수식을 알려 줘.",
+      "body": "오류가 난 칸을 고르면 'Fix with Claude'가 보여요.\n'=' 뒤에 원하는 계산을 말로 적어도 돼요.\n바뀐 칸은 테두리로 표시돼 확인하기 쉬워요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "prompt",
+      "title": "프롬프트 ==4==: 차트 만들기",
+      "sub": "데이터를 ==그림으로==",
+      "app": "Claude · Sheets",
+      "prompt": "요약 탭 데이터로 월별 지출 막대 차트를 만들어 줘. 가장 많이 쓴 달은 제목에 표시해 줘.",
+      "body": "막대·선·원형 차트를 만들 수 있어요.\n'Make this chart' 버튼으로도 시작해요.\n마음에 안 들면 'Undo'로 그 변경만 되돌려요."
+    },
+    {
+      "type": "body",
+      "num": 6,
+      "visual": "stat",
+      "title": "써 보기 전 ==알아 둘== 한도",
+      "sub": "한계 ==3가지==",
+      "stat": "100만",
+      "unit": "칸까지",
+      "label": "시트 한 장 채울 수 있는 셀 수",
+      "chips": [
+        "매크로·VBA 없음",
+        "PDF 내보내기 없음",
+        "xlsx·CSV 내보내기"
+      ],
+      "body": "한 시트는 100만 칸까지 채울 수 있어요.\n매크로·VBA·파워쿼리는 지원하지 않아요.\n클로드 사용량 한도에 함께 포함돼요."
+    },
+    {
+      "type": "cta",
+      "title": "프롬프트 4개,\n가계부부터 만들어 볼까요?",
+      "body": "저장해 두고 클로드에 붙여 넣어 보세요 📌\n표 정리가 귀찮은 친구에게 공유해 주세요"
+    }
+  ],
+  "caption_ko": "표 만들 때 수식 검색하던 시간, 이제 말로 끝내요 📊\n\nAnthropic이 12월 17일 클로드 시트(Claude Sheets)를 정식 출시했어요. 트래커·예산표·재무 모델을 말로 요청하면 클로드가 탭과 수식이 있는 시트를 만들고, 나와 팀이 함께 고칠 수 있어요.\n\n복붙해서 써 볼 프롬프트 4개예요.\n1️⃣ 월별 지출 가계부(탭 2개+합계 수식)\n2️⃣ 팀 할 일 추적표(드롭다운 상태)\n3️⃣ 수식 오류 원인 설명·수정\n4️⃣ 월별 지출 막대 차트\n\n⚠️ 알아 둘 것\n· 도움말 기준 Free 포함 전 플랜에서 순차 제공 중이라 내 계정에 아직 안 보일 수 있어요.\n· Enterprise는 관리자 설정에 따라 다르고, 대부분 2027년 1월 6일부터 기본 켜짐이에요.\n· 한 시트는 100만 칸까지, 매크로·VBA·파워쿼리·PDF 내보내기는 지원하지 않아요.\n· 클로드가 한 작업은 사용량 한도에 포함돼요. 내보내기는 xlsx·CSV예요.\n· 위 프롬프트는 공식 설명을 바탕으로 우리가 만든 문장이에요.\n\n📋 복사용\n월별 지출 가계부 시트를 만들어 줘. 탭은 '입력'과 '요약' 2개, 항목은 식비·교통·구독·기타로 하고 요약 탭에 합계 수식을 넣어 줘.\n\n📌 저장해 두고, 표 정리가 귀찮은 친구에게 공유해 주세요.",
+  "caption_en": "Claude Sheets is now generally available 📊\n\nOn Dec 17 Anthropic announced GA: ask for a tracker, budget or financial model and Claude builds a working sheet that you, your team and Claude can edit together. Per the help center it has 350+ functions, supports up to 1M filled cells, and exports to .xlsx/CSV. Four copy-paste prompts inside.",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Claude changelog (2026.12.17) · Claude Help Center\nContent curated by @ai.sulab",
+  "hashtags": "#클로드 #Claude #프롬프트 #엑셀 #AI활용 #AI툴 #인공지능 #수랩"
+}
