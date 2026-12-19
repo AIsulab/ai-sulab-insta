@@ -1,0 +1,111 @@
+{
+  "id": "2026-12-20-weekly-ai5",
+  "theme": "guide",
+  "pillar": "WEEKLY",
+  "brand": "AI SULAB",
+  "tool": "AI 뉴스",
+  "topic": "weekly/2026-12-w3",
+  "category": "AI NEWS | 이번 주 TOP 5",
+  "source": "출처 · Claude 변경 기록 · Google Gemini 릴리스 노트 (2026.12.14~12.18)",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "🗞️",
+      "title": "이번 주 AI 소식\n==5가지==, 1분 정리"
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "stat",
+      "title": "5위 로그인 ==한 번만==",
+      "sub": "클로드 브라우저 작업 ==저장 로그인==",
+      "stat": "1",
+      "unit": "번만 저장",
+      "label": "Saved logins for browser tasks (베타, 12/18)",
+      "chips": [
+        "클라우드 브라우저",
+        "다음 방문부터 자동",
+        "베타"
+      ],
+      "body": "클로드의 브라우저 작업에 로그인 저장이 생겼어요.\n한 번 저장해 두면 다음 방문 때 클로드가 로그인해요.\n같은 날 PIN·API 키를 입력하는 보안 폼도 나왔어요.\n둘 다 베타라서 제공 범위는 계속 달라질 수 있어요.",
+      "source": "출처 · Claude 변경 기록 (2026.12.18)"
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "stat",
+      "title": "4위 말하면 ==글자로==, 통역도",
+      "sub": "클로드 ==받아쓰기·실시간 통역==",
+      "stat": "2",
+      "unit": "가지 베타 기능",
+      "label": "Quick write dictation · Live translation (12/17)",
+      "chips": [
+        "macOS·Windows·Linux",
+        "폰 하나로 통역",
+        "베타"
+      ],
+      "body": "Quick write는 말한 내용을 커서 위치에 글자로 써 줘요.\nmacOS·Windows·Linux(X11)에서 쓸 수 있어요.\nLive translation은 두 사람이 폰 하나를 나눠 써요.\n서로 다른 언어를 클로드가 소리 내어 통역해요.",
+      "source": "출처 · Claude 변경 기록 (2026.12.17)"
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "stat",
+      "title": "3위 클로드가 ==파일==을 옮겨요",
+      "sub": "커넥터 ==파일 전송 정식 출시==",
+      "stat": "2",
+      "unit": "방향 전송",
+      "label": "Transfer files with connectors (GA, 12/18)",
+      "chips": [
+        "내보내기",
+        "가져오기",
+        "연결 앱"
+      ],
+      "body": "클로드가 연결된 앱으로 파일을 보낼 수 있어요.\n반대로 연결된 앱의 파일을 저장해 올 수도 있어요.\n같은 날 정식 출시(GA)로 바뀌었어요.\n지원하는 앱은 커넥터마다 달라요.",
+      "source": "출처 · Claude 변경 기록 (2026.12.18)"
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "stat",
+      "title": "2위 ==통화 끊어도== 일은 계속",
+      "sub": "차세대 제미나이 ==라이브==",
+      "stat": "1",
+      "unit": "번에 여러 작업",
+      "label": "Gemini Live 차세대 (Android·iOS 무료, 12/14)",
+      "chips": [
+        "여러 작업 위임",
+        "통화 후에도 진행",
+        "만 18세 이상"
+      ],
+      "body": "제미나이 라이브에서 여러 작업을 한 번에 맡길 수 있어요.\n통화를 끝낸 뒤에도 작업은 계속 돌아가요.\nAndroid·iOS에서 무료로 쓸 수 있어요.\nEEA·영국·스위스·나이지리아는 빠져 있어요.",
+      "source": "출처 · Gemini 앱 릴리스 노트 (2026.12.14)"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "1위 제미나이 ==에이전트==, 한국어 무료",
+      "sub": "12월 14일 ==공개==",
+      "stat": "0",
+      "unit": "원 · 한국어 지원",
+      "label": "Gemini 에이전트 (만 18세 이상 개인 계정)",
+      "chips": [
+        "왼쪽 메뉴 Agent",
+        "텍스트·음성",
+        "웹·앱·데스크톱"
+      ],
+      "body": "제미나이가 한 대화 안에서 작업을 이어서 처리해요.\n텍스트와 음성 모두로 시킬 수 있어요.\n한국에서는 한국어로 무료로 써요.\n왼쪽 메뉴의 Agent를 누르면 시작돼요.",
+      "source": "출처 · Gemini 앱 릴리스 노트 (2026.12.14)"
+    },
+    {
+      "type": "cta",
+      "title": "다음 주도\n5가지로 정리할게요",
+      "body": "놓치기 싫다면 저장해두세요 📌\n아직 못 본 친구에게 공유해 주세요\n매일 쉬운 AI 소식은 @ai.sulab에서"
+    }
+  ],
+  "caption_ko": "이번 주 AI 소식, 5가지만 1분에 훑어봐요 🗞️\n\n5위 클로드 브라우저 작업 '저장 로그인' — 한 번 저장하면 다음에 자동 로그인(베타, 12/18)\n4위 클로드 받아쓰기·실시간 통역 — 2가지 베타 기능(12/17)\n3위 클로드 커넥터 '파일 전송' 정식 출시 — 연결 앱과 파일 주고받기(12/18)\n2위 차세대 제미나이 라이브 — 여러 작업을 맡기면 통화 후에도 진행(12/14)\n1위 제미나이 에이전트 — 한국어·무료, 왼쪽 메뉴 'Agent'(12/14)\n\n⚠️ 알아 둘 것\n· 제미나이 에이전트·라이브는 만 18세 이상 이용자 기준이에요. 라이브는 EEA·영국·스위스·나이지리아가 빠져 있어요.\n· 저장 로그인·받아쓰기·실시간 통역은 베타라 제공 범위가 달라질 수 있어요.\n· 클로드 기능의 요금제별 제공 범위는 공식 변경 기록에서 확인하세요.\n\n📋 복사용\n이번 주 나온 AI 소식 중 내가 오늘 바로 써 볼 수 있는 것 3가지만 골라 한 줄씩 알려 줘.\n\n📌 저장해두고, AI 소식 놓치는 친구에게 공유해 주세요.",
+  "caption_en": "This week in AI, 5 things in 1 minute 🗞️\n\n5) Claude saved logins for browser tasks (beta). 4) Claude dictation & live translation (beta). 3) Claude file transfer with connectors, GA. 2) Next-gen Gemini Live. 1) Gemini agent, free in Korean.",
+  "caption_footer": "Editor ・ SULAB\nSource ・ Google, Anthropic 공식 발표\nContent curated by @ai.sulab",
+  "hashtags": "#AI뉴스 #제미나이 #클로드 #AI에이전트 #AI트렌드 #주간AI #수랩 #AI소식"
+}
