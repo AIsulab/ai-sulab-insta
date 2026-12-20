@@ -1,0 +1,92 @@
+{
+ "id": "2026-12-21-chatgpt-live-video",
+ "theme": "guide",
+ "palette": "studio",
+ "pillar": "NEWS",
+ "brand": "AI SULAB",
+ "tool": "챗GPT",
+ "topic": "openai/chatgpt-live-1-2-video-screen-share",
+ "category": "AI NEWS | 챗GPT",
+ "source": "출처 · OpenAI 챗GPT 릴리스 노트(2026-12-18)",
+ "sources": [
+  {"url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes", "checked_at": "2026-12-21T08:20:00+09:00"}
+ ],
+ "slides": [
+  {
+   "type": "cover",
+   "icon": "🎙️",
+   "title": "챗GPT 음성에 ==카메라 공유==\n새 목소리 ==15개=="
+  },
+  {
+   "type": "body",
+   "num": 1,
+   "visual": "stat",
+   "title": "챗GPT 음성이 ==Live 1.2==로",
+   "sub": "12월 18일 ==순차 제공==",
+   "stat": "15",
+   "unit": "개 새 목소리",
+   "label": "Free·Go 포함 해당 플랜에서 고를 수 있는 새 음성",
+   "chips": ["12/18 공개", "새 음성 15개", "순차 제공 중"],
+   "body": "12월 18일 음성 모델이 Live 1.2로 바뀌기 시작했어요.\n새 목소리가 15개 추가됐고 Free·Go도 쓸 수 있어요.\n순차 제공이라 내 계정엔 아직 안 보일 수 있어요."
+  },
+  {
+   "type": "body",
+   "num": 2,
+   "visual": "steps",
+   "title": "요금제별로 ==달라요==",
+   "sub": "누가 무엇을 쓰나 ==3줄 정리==",
+   "app": "ChatGPT · Voice",
+   "steps": [
+    "Free·Go: 음성 대화(오디오만)",
+    "Plus·Pro: Work에서도 음성 사용",
+    "Plus·Pro: 카메라·화면 공유(iOS·Android 앱)"
+   ],
+   "body": "Free·Go는 오디오 대화만 되고 영상 공유는 안 돼요.\n카메라·화면 공유는 Plus와 모든 Pro 플랜 몫이에요.\n공유는 웹이 아니라 iOS·안드로이드 앱에서만 돼요."
+  },
+  {
+   "type": "body",
+   "num": 3,
+   "visual": "prompt",
+   "title": "카메라로 ==메뉴판== 보여 주기",
+   "sub": "말하면서 ==바로 보여 줘요==",
+   "app": "ChatGPT · Voice",
+   "prompt": "지금 카메라로 메뉴판 보여 줄게. 채식으로 먹을 수 있는 메뉴만 골라서 알려 줘.",
+   "body": "앱을 최신으로 업데이트하고 음성 대화를 켜요.\n카메라 공유 버튼을 눌러 메뉴판을 비춘 뒤 물어요.\n공식 노트 예시도 채식 메뉴 찾기, 단 1문장이면 돼요."
+  },
+  {
+   "type": "body",
+   "num": 4,
+   "visual": "steps",
+   "title": "이럴 때 ==써 보세요==",
+   "sub": "활용 예시 ==3가지==",
+   "app": "ChatGPT · Voice",
+   "steps": [
+    "화면 공유: 낯선 앱 설정 메뉴 어디인지 묻기",
+    "카메라: 외국어 안내문 비춰 뜻 물어보기",
+    "카메라: 책상 위 서류 보여 주며 요약 부탁"
+   ],
+   "body": "화면을 보여 주고 \"여기서 뭘 눌러?\"라고 물어보세요.\n외국어 안내문은 카메라로 비추면 바로 풀어 줘요.\n위 3가지는 우리가 만든 활용 예시예요."
+  },
+  {
+   "type": "body",
+   "num": 5,
+   "visual": "stat",
+   "title": "써 보기 전 ==알아 둘== 점",
+   "sub": "한계 ==3가지==",
+   "stat": "1배",
+   "unit": "그대로",
+   "label": "영상을 켜도 사용량이 더 빨리 줄지 않아요(Plus·Pro·Business)",
+   "chips": ["공유는 모바일 앱만", "Free·Go는 오디오만", "순차 제공"],
+   "body": "Plus·Pro·Business는 영상을 켜도 사용량이 그대로예요.\n카메라·화면 공유는 iOS·안드로이드 앱 2곳에서만 돼요.\n화면에 개인정보가 있는지 켜기 전 확인해요."
+  },
+  {
+   "type": "cta",
+   "title": "모르는 화면,\n이제 말로 물어볼까요?",
+   "body": "저장해 두고 앱에서 카메라 공유를 따라 해 보세요 📌\n설정이 헷갈려 하는 친구에게 공유해 주세요"
+  }
+ ],
+ "caption_ko": "모르는 화면 앞에서 검색창에 한참 타이핑하고 있나요? 이제 보여 주면서 말로 물어볼 수 있어요 🎙️\n\nOpenAI가 12월 18일 챗GPT 음성에 Live 1.2를 순차 적용하기 시작했어요. Plus·Pro는 iOS·안드로이드 앱에서 카메라나 화면을 공유하며 대화할 수 있고, 새 목소리 15개가 추가됐어요.\n\n1️⃣ Free·Go: 웹·데스크톱·모바일 음성 대화(오디오만)\n2️⃣ Plus·모든 Pro: Work에서도 음성 사용 + 카메라·화면 공유(모바일 앱)\n3️⃣ 새 목소리 15개 추가(해당 플랜 전체)\n\n⚠️ 알아 둘 것\n· 순차 제공이라 내 계정에 아직 안 보일 수 있어요. 앱을 최신으로 업데이트하세요.\n· 카메라·화면 공유는 Plus·Pro의 iOS·안드로이드 앱에서만 돼요.\n· 영상을 켜도 Plus·Pro·Business 사용량이 더 빨리 줄지 않는다고 공식 노트에 적혀 있어요.\n· 화면에 개인정보가 보이지 않는지 켜기 전에 확인하세요. 아래 문장은 우리가 만든 예시예요.\n\n📋 복사용\n지금 카메라로 메뉴판 보여 줄게. 채식으로 먹을 수 있는 메뉴만 골라서 알려 줘.\n\n출처 · OpenAI 챗GPT 릴리스 노트(2026-12-18)\n\n📌 저장해 두고, 기계 설정이 늘 헷갈리는 친구에게 공유해 주세요.",
+ "caption_en": "ChatGPT Voice is moving to Live 1.2 🎙️\n\nOn Dec 18 OpenAI began rolling out Live 1.2: 15 new voices, audio-only voice for Free and Go, and camera or screen sharing for Plus and Pro in the iOS and Android apps. Per the release notes, turning on video doesn't use up Plus, Pro or Business allowance any faster.\n\nSource · OpenAI ChatGPT release notes (2026-12-18)",
+ "caption_footer": "Editor ・ SULAB\nSource ・ OpenAI ChatGPT release notes (2026.12.18)\nContent curated by @ai.sulab",
+ "hashtags": "#챗GPT #ChatGPT #음성AI #AI뉴스 #AI활용 #오픈AI #인공지능 #수랩"
+}

@@ -1,0 +1,38 @@
+모르는 화면 앞에서 검색창에 한참 타이핑하고 있나요? 이제 보여 주면서 말로 물어볼 수 있어요 🎙️
+
+OpenAI가 12월 18일 챗GPT 음성에 Live 1.2를 순차 적용하기 시작했어요. Plus·Pro는 iOS·안드로이드 앱에서 카메라나 화면을 공유하며 대화할 수 있고, 새 목소리 15개가 추가됐어요.
+
+1️⃣ Free·Go: 웹·데스크톱·모바일 음성 대화(오디오만)
+2️⃣ Plus·모든 Pro: Work에서도 음성 사용 + 카메라·화면 공유(모바일 앱)
+3️⃣ 새 목소리 15개 추가(해당 플랜 전체)
+
+⚠️ 알아 둘 것
+· 순차 제공이라 내 계정에 아직 안 보일 수 있어요. 앱을 최신으로 업데이트하세요.
+· 카메라·화면 공유는 Plus·Pro의 iOS·안드로이드 앱에서만 돼요.
+· 영상을 켜도 Plus·Pro·Business 사용량이 더 빨리 줄지 않는다고 공식 노트에 적혀 있어요.
+· 화면에 개인정보가 보이지 않는지 켜기 전에 확인하세요. 아래 문장은 우리가 만든 예시예요.
+
+📋 복사용
+지금 카메라로 메뉴판 보여 줄게. 채식으로 먹을 수 있는 메뉴만 골라서 알려 줘.
+
+출처 · OpenAI 챗GPT 릴리스 노트(2026-12-18)
+
+📌 저장해 두고, 기계 설정이 늘 헷갈리는 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ OpenAI ChatGPT release notes (2026.12.18)
+Content curated by @ai.sulab
+
+-
+
+ChatGPT Voice is moving to Live 1.2 🎙️
+
+On Dec 18 OpenAI began rolling out Live 1.2: 15 new voices, audio-only voice for Free and Go, and camera or screen sharing for Plus and Pro in the iOS and Android apps. Per the release notes, turning on video doesn't use up Plus, Pro or Business allowance any faster.
+
+Source · OpenAI ChatGPT release notes (2026-12-18)
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#챗GPT #ChatGPT #음성AI #AI뉴스 #AI활용 #오픈AI #인공지능 #수랩
