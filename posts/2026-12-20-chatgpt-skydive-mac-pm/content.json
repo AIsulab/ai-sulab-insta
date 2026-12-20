@@ -1,0 +1,95 @@
+{
+  "id": "2026-12-20-chatgpt-skydive-mac-pm",
+  "theme": "guide",
+  "palette": "blueprint",
+  "pillar": "GUIDE",
+  "brand": "AI SULAB",
+  "tool": "챗GPT",
+  "topic": "chatgpt/skydive-mac",
+  "category": "AI GUIDE | 챗GPT",
+  "source": "출처 · OpenAI 도움말 ChatGPT 릴리스 노트 'Skydive in ChatGPT for Mac'(2026-12-14)",
+  "slides": [
+    {
+      "type": "cover",
+      "icon": "🖥️",
+      "title": "맥 화면을 보며 ==같이 해 주는==\n챗GPT 스카이다이브 4단계"
+    },
+    {
+      "type": "body",
+      "num": 1,
+      "visual": "stat",
+      "title": "알려 주고, ==대신 해 주고==",
+      "sub": "새 기능 ==\"Skydive\"==",
+      "stat": "2",
+      "unit": "가지 방식",
+      "label": "방법 안내 또는 직접 실행",
+      "chips": ["12/14 릴스 노트", "Mac 앱 전용", "말·글 모두 가능"],
+      "body": "'Skydive'는 맥 화면의 알맞은 위치를 짚어 줘요.\n원하면 챗GPT가 직접 바꾸는 모습을 지켜볼 수 있어요.\n예시는 발표 자료의 차트 바꾸기예요."
+    },
+    {
+      "type": "body",
+      "num": 2,
+      "visual": "steps",
+      "title": "켜는 법은 ==4단계==",
+      "sub": "사이드바 ==맨 아래==에서 시작",
+      "app": "ChatGPT for Mac",
+      "steps": ["ChatGPT Mac 앱 열기", "사이드바 맨 아래 Skydive 선택", "화면 보기 권한 허용", "앱 조작 권한 허용"],
+      "body": "안내에 따라 두 가지 권한을 차례로 허용해요.\n화면을 보는 권한과 앱을 조작하는 권한이에요.\n권한은 내 맥에서 직접 확인하며 켜세요."
+    },
+    {
+      "type": "body",
+      "num": 3,
+      "visual": "prompt",
+      "title": "이렇게 ==말로 시켜요==",
+      "sub": "말하거나 ==타자==로 입력",
+      "app": "ChatGPT · Skydive",
+      "prompt": "지금 열린 발표 자료에서 막대 차트를 원형 차트로 바꾸는 방법을 알려 줘. 그다음 직접 바꿔 줘.",
+      "body": "먼저 방법만 물어보고, 이어서 실행을 맡겨도 돼요.\n'지금 열린', '막대에서 원형으로'처럼 범위를 정해 주세요.\n하는 도중 방향을 바꾸라고 말해도 돼요."
+    },
+    {
+      "type": "body",
+      "num": 4,
+      "visual": "window",
+      "title": "언제든 ==멈출 수 있어요==",
+      "sub": "하는 중에도 ==Stop==",
+      "app": "ChatGPT · Skydive",
+      "menu": ["방법 안내", "직접 실행", "Stop"],
+      "pick": 2,
+      "panel": ["작업 중에도 말로 방향 수정", "마음에 안 들면 바로 중단", "==Stop을 누르면 즉시 멈춰요=="],
+      "body": "'직접 실행'을 고르면 과정이 눈에 보여요.\n이상하면 'Stop'을 선택해 바로 멈추세요.\n처음엔 중요하지 않은 파일로 연습해 보세요."
+    },
+    {
+      "type": "body",
+      "num": 5,
+      "visual": "stat",
+      "title": "누가 쓸 수 있을까 ==확인==",
+      "sub": "단계적 ==순차 제공==",
+      "stat": "2",
+      "unit": "개 대상",
+      "label": "Pro · Business Premium 시트",
+      "chips": ["Pro: EEA·영국·스위스 제외", "Business: Premium 시트, 전 지역"],
+      "body": "Pro는 EEA·영국·스위스 밖 사용자부터 열려요.\nBusiness는 Premium 시트라면 ChatGPT 제공 지역 어디서나요.\n내 계정에 열렸는지는 사이드바에서 확인하세요."
+    },
+    {
+      "type": "body",
+      "num": 6,
+      "visual": "stat",
+      "title": "==활용 예시== 3가지",
+      "sub": "일상 ==맥 작업==에 바로",
+      "stat": "3",
+      "unit": "가지 예시",
+      "label": "문서·발표·정리 작업",
+      "chips": ["발표 차트 바꾸기", "낯선 앱 메뉴 찾기", "문서 서식 정리"],
+      "body": "발표 자료의 차트 종류를 바꿔 달라고 해 보세요.\n처음 쓰는 앱의 메뉴 위치를 물어보는 데도 좋아요.\n단, 개인정보가 보이는 창은 닫고 시키세요."
+    },
+    {
+      "type": "cta",
+      "title": "맥 쓰는 친구에게\n스카이다이브 알려 주세요",
+      "body": "저장해 두고 켤 때 꺼내 보세요 📌\n맥에서 챗GPT 쓰는 친구에게 공유해 주세요"
+    }
+  ],
+  "caption_ko": "맥에서 막히면 챗GPT가 화면을 보고 같이 해 줘요 🖥️\n\nOpenAI가 12월 14일 ChatGPT for Mac에 'Skydive'를 내놨어요. 맥에서 하는 방법을 물으면 알려 주고, 원하면 직접 바꾸는 모습을 지켜볼 수 있어요. 예시는 발표 자료의 차트 바꾸기예요.\n\n켜는 법은 4단계예요.\n1️⃣ ChatGPT Mac 앱 열기\n2️⃣ 사이드바 맨 아래 Skydive 선택\n3️⃣ 화면 보기 권한 허용\n4️⃣ 앱 조작 권한 허용\n\n⚠️ 알아 둘 것\n· Pro는 EEA·영국·스위스 밖 사용자, Business는 Premium 시트 사용자에게 순차 제공 중이에요.\n· 화면을 보고 앱을 조작하는 권한을 줘야 해요. 개인정보가 보이는 창은 닫고 쓰세요.\n· 말하거나 입력으로 방향을 바꿀 수 있고, Stop을 선택하면 언제든 멈춰요.\n· 내 계정에 열렸는지는 앱 사이드바에서 확인하세요.\n\n📋 복사용\n지금 열린 발표 자료에서 막대 차트를 원형 차트로 바꾸는 방법을 알려 줘. 그다음 직접 바꿔 줘.\n\n📌 저장해 두고, 맥 쓰는 친구에게 공유해 주세요.",
+  "caption_en": "ChatGPT for Mac can now watch your screen and help 🖥️\n\nOn Dec 14 OpenAI added Skydive: ask how to do something on your Mac, or have ChatGPT do it while you watch. Turn it on from the bottom of the sidebar and grant screen and app permissions. Rolling out to Pro outside EEA/UK/Switzerland and Business Premium seats. Select Stop anytime.",
+  "caption_footer": "Editor ・ SULAB\nSource ・ OpenAI Help Center · ChatGPT release notes (2026.12.14)\nContent curated by @ai.sulab",
+  "hashtags": "#챗GPT #ChatGPT #스카이다이브 #맥 #AI활용 #AI툴 #인공지능 #수랩"
+}

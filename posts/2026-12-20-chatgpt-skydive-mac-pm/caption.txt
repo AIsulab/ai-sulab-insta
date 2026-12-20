@@ -1,0 +1,36 @@
+맥에서 막히면 챗GPT가 화면을 보고 같이 해 줘요 🖥️
+
+OpenAI가 12월 14일 ChatGPT for Mac에 'Skydive'를 내놨어요. 맥에서 하는 방법을 물으면 알려 주고, 원하면 직접 바꾸는 모습을 지켜볼 수 있어요. 예시는 발표 자료의 차트 바꾸기예요.
+
+켜는 법은 4단계예요.
+1️⃣ ChatGPT Mac 앱 열기
+2️⃣ 사이드바 맨 아래 Skydive 선택
+3️⃣ 화면 보기 권한 허용
+4️⃣ 앱 조작 권한 허용
+
+⚠️ 알아 둘 것
+· Pro는 EEA·영국·스위스 밖 사용자, Business는 Premium 시트 사용자에게 순차 제공 중이에요.
+· 화면을 보고 앱을 조작하는 권한을 줘야 해요. 개인정보가 보이는 창은 닫고 쓰세요.
+· 말하거나 입력으로 방향을 바꿀 수 있고, Stop을 선택하면 언제든 멈춰요.
+· 내 계정에 열렸는지는 앱 사이드바에서 확인하세요.
+
+📋 복사용
+지금 열린 발표 자료에서 막대 차트를 원형 차트로 바꾸는 방법을 알려 줘. 그다음 직접 바꿔 줘.
+
+📌 저장해 두고, 맥 쓰는 친구에게 공유해 주세요.
+
+Editor ・ SULAB
+Source ・ OpenAI Help Center · ChatGPT release notes (2026.12.14)
+Content curated by @ai.sulab
+
+-
+
+ChatGPT for Mac can now watch your screen and help 🖥️
+
+On Dec 14 OpenAI added Skydive: ask how to do something on your Mac, or have ChatGPT do it while you watch. Turn it on from the bottom of the sidebar and grant screen and app permissions. Rolling out to Pro outside EEA/UK/Switzerland and Business Premium seats. Select Stop anytime.
+
+Editor ・ SULAB
+Source ・ Credited at the bottom of each image
+Content curated by @ai.sulab
+
+#챗GPT #ChatGPT #스카이다이브 #맥 #AI활용 #AI툴 #인공지능 #수랩
