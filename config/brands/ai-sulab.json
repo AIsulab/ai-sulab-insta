@@ -32,14 +32,14 @@
     "wordpress": null
   },
   "channels": {
-    "instagram_carousel": {"enabled": true,  "delivery": "make",   "make_module": "ig_carousel"},
-    "instagram_reel":     {"enabled": true,  "delivery": "make",   "make_module": "ig_reel"},
-    "facebook_reel":      {"enabled": true,  "delivery": "make",   "make_module": "fb_reel"},
-    "youtube_short":      {"enabled": true,  "delivery": "make",   "make_module": "yt_short"},
-    "x":                  {"enabled": true,  "delivery": "aside"},
-    "threads":            {"enabled": true,  "delivery": "aside"},
-    "tiktok":             {"enabled": true,  "delivery": "aside"},
-    "naver_blog":         {"enabled": true,  "delivery": "aside"},
+    "instagram_carousel": {"enabled": false,  "delivery": "make",   "make_module": "ig_carousel"},
+    "instagram_reel":     {"enabled": false,  "delivery": "make",   "make_module": "ig_reel"},
+    "facebook_reel":      {"enabled": false,  "delivery": "make",   "make_module": "fb_reel"},
+    "youtube_short":      {"enabled": false,  "delivery": "make",   "make_module": "yt_short"},
+    "x":                  {"enabled": false,  "delivery": "aside"},
+    "threads":            {"enabled": false,  "delivery": "aside"},
+    "tiktok":             {"enabled": false,  "delivery": "aside"},
+    "naver_blog":         {"enabled": false,  "delivery": "aside"},
     "wordpress":          {"enabled": false, "delivery": "none", "disabled_reason": "sulab.shop 주소 미연결 (AUTOMATION.md 5장)"}
   },
   "make": {"zone": "eu2.make.com", "scenario_id": 10279287, "scenario_name": "AI SULAB — 멀티채널 게시"},

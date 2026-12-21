@@ -39,8 +39,21 @@ GUIDE_SAMPLE = {
 
 
 @pytest.fixture
-def brand():
-    return load_brand()
+def publishing_allowed(tmp_path, monkeypatch):
+    """종전 변환·기록 동작 검증 전용 설정. 운영 중지 설정은 바꾸지 않는다."""
+    from engine import publishing
+    policy = tmp_path / "publishing.json"
+    policy.write_text('{"enabled": true}', encoding="utf-8")
+    monkeypatch.setattr(publishing, "CONFIG_PATH", policy)
+
+
+@pytest.fixture
+def brand(publishing_allowed):
+    b = load_brand()
+    for name, cfg in b["channels"].items():
+        if name != "wordpress":
+            cfg["enabled"] = True
+    return b
 
 
 @pytest.fixture

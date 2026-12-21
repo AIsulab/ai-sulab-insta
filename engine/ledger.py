@@ -14,6 +14,8 @@ import datetime as dt
 import json
 import pathlib
 
+from . import publishing
+
 STATE_FILE = "publish_state.json"
 LEGACY_FILE = "published.json"
 STATUSES = ("planned", "pending", "success", "failed", "skipped")
@@ -75,6 +77,9 @@ def load(post_dir):
 
 def can_publish(post_dir, channel, max_attempts=MAX_ATTEMPTS):
     """(가능 여부, 이유)."""
+    stopped = publishing.block_reason()
+    if stopped:
+        return False, stopped
     st = load(post_dir).get(channel)
     if not st:
         return True, "기록 없음"
@@ -91,6 +96,8 @@ def can_publish(post_dir, channel, max_attempts=MAX_ATTEMPTS):
 def record(post_dir, channel, status, url=None, error=None, run_id=None, update_legacy=True):
     if status not in STATUSES:
         raise ValueError(f"알 수 없는 상태: {status}")
+    if status == "pending":
+        publishing.require_enabled()
     post_dir = pathlib.Path(post_dir)
     path = post_dir / STATE_FILE
     data = _read(path) or {"version": 2, "channels": {}}
@@ -109,7 +116,7 @@ def record(post_dir, channel, status, url=None, error=None, run_id=None, update_
     entry["history"] = history[-10:]
     data["channels"][channel] = entry
     _write(path, data)
-    if status == "success" and url and update_legacy:
+    if status == "success" and url and update_legacy and not publishing.block_reason():
         _update_legacy(post_dir, channel, url)
     return entry
 

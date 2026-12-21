@@ -20,7 +20,7 @@ import sys
 
 from . import brand as brand_mod
 from . import channels as ch_mod
-from . import ledger, providers, quality
+from . import ledger, providers, quality, publishing
 from .content import iter_posts, load_post, validate
 
 
@@ -166,7 +166,11 @@ def main(argv=None):
     p = sp.add_parser("brands"); p.set_defaults(f=cmd_brands)
     a = ap.parse_args(argv)
     b = brand_mod.load_brand(a.brand)
-    return a.f(a, b)
+    try:
+        return a.f(a, b)
+    except publishing.PublishingStopped as exc:
+        print(str(exc), file=sys.stderr)
+        return 3
 
 
 if __name__ == "__main__":

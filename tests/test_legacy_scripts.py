@@ -1,9 +1,12 @@
 """기존 1.x 스크립트 회귀 테스트: 2.0 작업이 기존 게시 흐름(payload.py·blog.py·build.caption)을 깨지 않는지."""
 import json
+import pytest
 
 import blog
 import build
 import payload
+
+pytestmark = pytest.mark.usefixtures("publishing_allowed")
 
 COMMIT = "3e2f2a4"
 

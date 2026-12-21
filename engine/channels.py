@@ -11,6 +11,7 @@ import re
 import unicodedata
 
 from .brand import cdn_url
+from . import publishing
 
 SPECS = {
     "instagram_carousel": {"label": "인스타 캐러셀", "text_limit": 2200, "media": "slides/NN.mp4 (2~10개)", "max_media": 10},
@@ -92,6 +93,11 @@ def adapt(post, channel, brand, commit=None):
     tags = post.hashtags
     plan = {"channel": channel, "label": spec["label"], "delivery": cfg.get("delivery", "none"),
             "enabled": bool(cfg.get("enabled")), "issues": []}
+    stopped = publishing.block_reason()
+    if stopped:
+        plan.update(enabled=False, delivery="none")
+        plan["issues"].append(stopped)
+        return plan
     if not cfg.get("enabled"):
         plan["issues"].append(cfg.get("disabled_reason", "브랜드 설정에서 꺼져 있음"))
         return plan

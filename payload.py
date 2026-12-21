@@ -14,9 +14,12 @@
 """
 import json, sys, pathlib
 
+from engine.publishing import PublishingStopped, require_enabled
+
 REPO = "AIsulab/ai-sulab-insta"
 
 def build(post_dir, commit, images=False):
+    require_enabled()
     post = pathlib.Path(post_dir)
     base = f"https://raw.githubusercontent.com/{REPO}/{commit}/{post.as_posix()}/slides"
     if images:
@@ -32,4 +35,8 @@ def build(post_dir, commit, images=False):
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    print(json.dumps(build(args[0], args[1], images="--images" in sys.argv), ensure_ascii=False, indent=2))
+    try:
+        print(json.dumps(build(args[0], args[1], images="--images" in sys.argv), ensure_ascii=False, indent=2))
+    except PublishingStopped as exc:
+        print(str(exc), file=sys.stderr)
+        sys.exit(3)

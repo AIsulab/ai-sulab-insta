@@ -1,6 +1,9 @@
 import json
+import pytest
 
 from engine import ledger
+
+pytestmark = pytest.mark.usefixtures("publishing_allowed")
 
 
 def test_legacy_published_json_is_read(repo_post):

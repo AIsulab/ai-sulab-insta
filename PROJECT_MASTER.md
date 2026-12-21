@@ -1,3 +1,7 @@
+# 긴급 발행 중지 — 2026-12-22 대표 지시 (최우선)
+
+모든 SNS 채널 자동 발행 및 Make 시나리오 10279287 호출 금지. 클라우드 예약 에이전트는 즉시 종료한다. 기존 자동 제작·게시·게시물 커밋·푸시·Make 재시도·Aside 인계 권한은 중단되었다. `config/publishing.json`의 전역 차단을 유지하고 대표의 별도 재개 승인 전에는 해제하지 않는다. 외부 Make·클라우드·Aside 예약은 저장소 변경만으로 비활성화되지 않으므로 별도 확인이 필요하다.
+
 # AI SULAB Autonomous Media Engine 2.0 — PROJECT MASTER
 
 > **이 문서가 단일 기준(Single Source of Truth)이다.** 모든 AI(ChatGPT·Codex·Claude·Claude Code·Gemini·AGY)와 사람은
